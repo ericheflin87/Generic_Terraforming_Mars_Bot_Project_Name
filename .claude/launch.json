@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tmsrc",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "process.chdir('C:/tmsrc'); process.env.HOST='127.0.0.1'; process.env.PORT='8765'; process.env.LOCAL_FS_DB='1'; require('C:/tmsrc/build/src/server/server.js');"],
+      "port": 8765
+    }
+  ]
+}

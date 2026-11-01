@@ -102,3 +102,12 @@ The bot asks for a difficulty from 1 to 6 for each seat that doesn't have one ye
 - **Decision journal** logs the bot's `gens_left`, cash, production and hand size on every move.
 - **Bench:** `tests/bench.py N "6,6g,6g"` on the local server with Eric's settings (`tests/localgame.py: eric_preset`). `6g` = frozen Grok engine (`evaluator_v2_grok.py`). Start the server with `bin/tmsrc-start.ps1`.
 - Not yet validated in local games: the server at C:\tmsrc still needs `npm ci` + `npm run build`.
+
+### Nov 1 update, part 2: research + game ga53f06603645 (Eric 149, Katya 107, Dumas 80, Schlit 72)
+- **Economy calibrated** to the community value table for 3p/WGT (`STRATEGY_RESEARCH.md`): GROWTH 0.20, no early-game multiplier, KP 1.0. Card draw is ~3.5 M€. Pinned by `test_value_scale_matches_community_table`.
+- **Eric-style priors** are a tie-breaker (×0.3, applied once). They used to add ~+43 M€ to every card play.
+- **Tier-list prior** from rusliksu/tm-tierlist (MIT; `data/tier_scores.json`, `tmbot/tierlist.py`).
+- **Merger / Double Down** valued from the tier scale, and preludes picked as a pair. Both bots skipped Merger in both games.
+- **The Moon is modeled:** tiles, rate steps (+1 TR) and the three Moon standard projects. The bots placed zero Moon tiles in both games.
+- `PLAYER_NOTES.md`: what Eric and Katya could have done better.
+- Local server: `C:\tmsrc` is built. `bin/tmsrc-start.ps1` starts it (needs `C:\tmsrc\db\files`, now created).
