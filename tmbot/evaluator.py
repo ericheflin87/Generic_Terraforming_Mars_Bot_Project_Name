@@ -63,9 +63,21 @@ def engine_income(p):
             + 0.8 * (p.get("energyProduction") or 0) + 0.5 * (p.get("heatProduction") or 0))
 
 
+def _track_pace(hist, prior):
+    """Steps per generation on one track: prior blended with observed history {gen: steps_left}."""
+    if hist and len(hist) >= 2:
+        gens = sorted(hist)
+        span = gens[-1] - gens[0]
+        if span > 0:
+            obs = (hist[gens[0]] - hist[gens[-1]]) / span
+            w = min(0.75, span / 4.0)  # keep some prior: tracks move in bursts
+            return max(0.4, w * obs + (1 - w) * prior)
+    return max(0.4, prior)
+
+
 class State(v1.State):
     """Live table read. Same fields as v1.State (so shared helpers still work) plus a pace model."""
-    def __init__(self, view, pace_hist=None):
+    def __init__(self, view, pace_hist=None, track_hist=None):
         super().__init__(view)
         g, players = self.g, view["players"]
         gen = g.get("generation", 1)
@@ -98,16 +110,21 @@ class State(v1.State):
             pass  # solo keeps the fixed-length game from v1
         else:
             self.gens_left = max(1.0, (steps - imminent) / pace + 0.5) if steps > 0 else 1.0
-        # Moon rates advance far slower than Mars/Venus parameters. Counting moon_left at the
-        # Mars pace collapses gens_left to ~3 while 20+ moon steps remain, which makes _buy
-        # refuse every card (room = future - hand_cost goes negative). Floor by a slow moon pace.
+        # Moon / Venus completion (when required) each set a floor on the game's length. Pace =
+        # player-count prior blended with what the table actually did. Eric's games: 24 Moon steps in
+        # 16 gens (3p) and 13 gens (4p); Venus done by then too. The old fixed paces (1.1 Moon, 0.85
+        # Venus steps/gen in 3p) had the bots believing 19+ gens were left at gen 7.
+        th = track_hist or {}
+        accel = 1.0 + 0.05 * max(0, gen - 4)
         if getattr(self, "moon_left", 0) > 0:
-            moon_pace = 0.5 + 0.2 * min(self.np, 5)  # ~1.5 rates/gen in 5p, ~0.9 in 2p
-            self.gens_left = max(self.gens_left, self.moon_left / max(0.4, moon_pace) + 0.5)
-        # Venus completion is also slow when still required and unfinished
+            prior_m = (0.6 + 0.3 * min(self.np, 5)) * accel
+            mp = _track_pace(th.get("moon"), prior_m)
+            self.gens_left = max(self.gens_left, self.moon_left / mp + 0.5)
         if (self.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion") and self.venus_left > 0:
-            venus_pace = 0.4 + 0.15 * min(self.np, 5)
-            self.gens_left = max(self.gens_left, self.venus_left / max(0.3, venus_pace) + 0.5)
+            prior_v = (0.6 + 0.2 * min(self.np, 5)) * accel
+            vp_ = _track_pace(th.get("venus"), prior_v)
+            self.gens_left = max(self.gens_left, self.venus_left / vp_ + 0.5)
+        self.gens_left = min(self.gens_left, 20.0)
         self.phase = "engine" if self.gens_left > 3 else "cashout"  # legacy field only (v1 helpers)
         self.u0 = vp_per_mc(self.gens_left)
         self.end_bias = 0.0
@@ -213,7 +230,9 @@ class State(v1.State):
             else:
                 useful = max(0, min(-n, demand - (have + n)))
             frac = useful / abs(n)
-            per = frac * 1.5 + (1 - frac) * self.heat_rate()
+            # energy that completes a colony trade (3 energy ~ one 8-12 M€ trade) is worth ~2.5x
+            # a M€-prod; energy beyond real demand just becomes heat
+            per = frac * 2.5 + (1 - frac) * self.heat_rate()
             vp = self.stream_vp(lambda k: per * vp_per_mc(k))
         else:
             vp = self.stream_vp(vp_per_mc)
@@ -651,7 +670,10 @@ class Brain(v1.Brain):
         gnum = g.get("generation", 1)
         tmp = v1.State(view)
         hist.setdefault(gnum, tmp.steps_left)
-        self.st = State(view, hist if self.k["plan"] else None)
+        th = self.__dict__.setdefault("track_hist", {"moon": {}, "venus": {}})
+        th["moon"].setdefault(gnum, getattr(tmp, "moon_left", 0))
+        th["venus"].setdefault(gnum, getattr(tmp, "venus_left", 0))
+        self.st = State(view, hist if self.k["plan"] else None, th if self.k["plan"] else None)
         st = self.st
         if gnum != self.gen:
             self.gen = gnum
