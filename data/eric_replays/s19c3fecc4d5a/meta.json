@@ -1,0 +1,88 @@
+{
+  "spectatorId": "s19c3fecc4d5a",
+  "seat": "pee55a5c2f000",
+  "max_gen": 12,
+  "eric_color": "blue",
+  "katya_color": "red",
+  "players": [
+    {
+      "name": "Katya",
+      "color": "red",
+      "vp": 88,
+      "tr": 36
+    },
+    {
+      "name": "botGrok",
+      "color": "yellow",
+      "vp": 70,
+      "tr": 25
+    },
+    {
+      "name": "Eric",
+      "color": "blue",
+      "vp": 131,
+      "tr": 39
+    },
+    {
+      "name": "Grokbot",
+      "color": "pink",
+      "vp": 65,
+      "tr": 20
+    }
+  ],
+  "phase": "end",
+  "generation": 12,
+  "gameOptions": {
+    "altVenusBoard": false,
+    "aresExtremeVariant": false,
+    "boardName": "amazonis planitia",
+    "bannedCards": [],
+    "draftVariant": true,
+    "expansions": {
+      "corpera": true,
+      "promo": true,
+      "venus": true,
+      "colonies": true,
+      "prelude": true,
+      "prelude2": true,
+      "turmoil": true,
+      "community": true,
+      "ares": false,
+      "moon": false,
+      "pathfinders": false,
+      "ceo": true,
+      "starwars": false,
+      "underworld": false,
+      "deltaProject": false
+    },
+    "fastModeOption": false,
+    "includedCards": [],
+    "includeFanMA": false,
+    "initialDraftVariant": false,
+    "preludeDraftVariant": false,
+    "ceosDraftVariant": false,
+    "politicalAgendasExtension": "Standard",
+    "removeNegativeGlobalEvents": false,
+    "showOtherPlayersVP": true,
+    "showTimers": true,
+    "shuffleMapOption": false,
+    "solarPhaseOption": true,
+    "soloTR": false,
+    "randomMA": "No randomization",
+    "requiresMoonTrackCompletion": false,
+    "requiresVenusTrackCompletion": true,
+    "twoCorpsVariant": true,
+    "undoOption": true,
+    "aresHazards": true,
+    "customCeos": [],
+    "customColoniesList": [],
+    "customCorporationsList": [],
+    "customPreludes": [],
+    "modularMA": false,
+    "moonStandardProjectVariant": false,
+    "moonStandardProjectVariant1": false,
+    "startingCeos": 6,
+    "startingCorporations": 6,
+    "startingPreludes": 8
+  }
+}

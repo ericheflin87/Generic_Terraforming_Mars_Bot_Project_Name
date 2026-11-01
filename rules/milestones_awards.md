@@ -1,0 +1,7 @@
+# Milestones & Awards variants
+**Applies when:** always (board set). `randomMA` = none / limited (Limited Synergy) / full. `includeFanMA` adds fan M&A to the random pool; `modularMA` = the official Milestones & Awards expansion (its modular set: Merchant, Highlander, Metropolist, etc.; the in-app version is partial and buggy).
+- Count: 5 + 5 per board (+1 each with Venus "Hoverlord/Venuphile", +1 each with Ares, +1 each with Moon). Max 3 claimed/funded regardless.
+- Limited Synergy: total synergy ≤ 20, no pair ≥ 7 (e.g. no Landlord+Desert Settler, no Terraformer+Benefactor), at most 2 pairs ≥ 4.
+- Terraformer: 35 TR, or 26 with Turmoil.
+- Board sets: Tharsis M = Terraformer, Mayor (3 cities), Gardener (3 greeneries), Builder (8 building tags), Planner (16 cards in hand); A = Landlord, Banker, Scientist, Thermalist (heat resource), Miner (steel+Ti resources). Hellas M = Diversifier (8 different tags), Tactician (5 cards with requirements), Polar Explorer (3 tiles on the bottom 2 rows), Energizer (6 energy prod), Rim Settler (3 Jovian tags); A = Cultivator, Magnate (most green cards), Space Baron, Excentric, Contractor. Elysium M = Generalist (+1 of all 6 prods), Specialist (10 of one prod), Ecologist (4 bio tags), Tycoon (15 project cards excl. events), Legend (5 events); A = Celebrity, Industrialist, Desert Settler, Estate Dealer, Benefactor (highest TR).
+- Fan boards have their own sets (see the server's M&A descriptions, which the briefing loads per game).

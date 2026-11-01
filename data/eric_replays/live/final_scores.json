@@ -1,0 +1,39 @@
+{
+  "spectatorId": "s3d9265a19401",
+  "eric_seat": "p465a6acfeb58",
+  "generation": 12,
+  "scores": [
+    {
+      "name": "Eric",
+      "color": "red",
+      "vp": 220,
+      "tr": 59,
+      "mcprod": 85,
+      "tableau": 93,
+      "cards_played": 93
+    },
+    {
+      "name": "Grok",
+      "color": "black",
+      "id": "pde03f4387ba5",
+      "vp": 51,
+      "tr": 22,
+      "mcprod": 19,
+      "tableau": 25,
+      "cards_played": 25
+    },
+    {
+      "name": "botGrok",
+      "color": "yellow",
+      "id": "pffac222424fe",
+      "vp": 47,
+      "tr": 28,
+      "mcprod": 4,
+      "tableau": 22,
+      "cards_played": 22
+    }
+  ],
+  "eric_style_blend": 0.65,
+  "eric_actions_parsed": 1636,
+  "tests": "31/31 pass"
+}

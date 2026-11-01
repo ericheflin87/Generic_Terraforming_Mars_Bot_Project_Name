@@ -1,0 +1,11 @@
+# Other options
+- `undoOption`: can undo the first action of a turn (bot never undoes).
+- `showOtherPlayersVP`: real-time VP visible.
+- `showTimers`: clocks only (no effect, unless Escape Velocity).
+- `randomFirstPlayer`; TR Boost / `handicap` per player (+0..10 TR).
+- `startingCorporations`, `startingPreludes`, `startingCeos` counts.
+- `bannedCards` / `includedCards` / `customCorporationsList` / `customColoniesList` / `customPreludes` / `customCeos`: filter decks. Check the deck contents.
+- `removeNegativeGlobalEventsOption` (Turmoil).
+- `requiresVenusTrackCompletion` / `requiresMoonTrackCompletion`: endgame also needs Venus/Moon (non-solo).
+- Beginner corporation (per player): 42 MC, 10 cards free; only with Corporate Era-only games.
+- Six-player games: no rule changes.

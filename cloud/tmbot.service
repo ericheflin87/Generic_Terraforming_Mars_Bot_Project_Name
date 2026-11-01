@@ -1,0 +1,13 @@
+[Unit]
+Description=TMBot seats + web UI
+After=network-online.target
+[Service]
+User=tmbot
+WorkingDirectory=/opt/tm-bot
+EnvironmentFile=/etc/tmbot.env
+Environment=TMBOT_HOME=/var/lib/tmbot TMBOT_PORT=8080 PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/tm-bot/cloud/webui.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

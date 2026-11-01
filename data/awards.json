@@ -1,0 +1,240 @@
+[
+  {
+    "name": "Landlord",
+    "description": "Own the most tiles"
+  },
+  {
+    "name": "Scientist",
+    "description": "Have the most science tags in play"
+  },
+  {
+    "name": "Banker",
+    "description": "Have the most M€ production"
+  },
+  {
+    "name": "Thermalist",
+    "description": "Have the most heat"
+  },
+  {
+    "name": "Miner",
+    "description": "Have the most steel and titanium"
+  },
+  {
+    "name": "Celebrity",
+    "description": "Have the most project cards in play with a base cost of at least 20 M€ (not events.)"
+  },
+  {
+    "name": "Industrialist",
+    "description": "Have most steel and energy"
+  },
+  {
+    "name": "Desert Settler",
+    "description": "Own the most tiles south of the equator (the rows below the middle row)"
+  },
+  {
+    "name": "Estate Dealer",
+    "description": "Own the most tiles adjacent to ocean tiles"
+  },
+  {
+    "name": "Benefactor",
+    "description": "Have the highest terraform rating"
+  },
+  {
+    "name": "Contractor",
+    "description": "Have the most building tags in play"
+  },
+  {
+    "name": "Cultivator",
+    "description": "Own the most greenery tiles"
+  },
+  {
+    "name": "Excentric",
+    "description": "Have the most resources on cards in play"
+  },
+  {
+    "name": "Magnate",
+    "description": "Have the most automated (green) project cards in play"
+  },
+  {
+    "name": "Space Baron",
+    "description": "Have the most space tags in play"
+  },
+  {
+    "name": "Venuphile",
+    "description": "Have the most Venus tags in play",
+    "requirements": "venus"
+  },
+  {
+    "name": "Entrepreneur",
+    "description": "Own the most tiles that grant adjacency bonuses",
+    "requirements": "ares"
+  },
+  {
+    "name": "Full Moon",
+    "description": "Have the most Moon tags in play",
+    "requirements": "moon"
+  },
+  {
+    "name": "Lunar Magnate",
+    "description": "Own the most tiles on The Moon",
+    "requirements": "moon"
+  },
+  {
+    "name": "Curator",
+    "description": "Have the most tags of any one type in play"
+  },
+  {
+    "name": "A. Engineer",
+    "description": "Have the most cards in play that directly alter your own production"
+  },
+  {
+    "name": "Tourist",
+    "description": "Have the most empty spaces adjacent to your tiles"
+  },
+  {
+    "name": "A. Zoologist",
+    "description": "Own the most animal and microbe resources"
+  },
+  {
+    "name": "Cosmic Settler",
+    "description": "Own the most cities not on Mars"
+  },
+  {
+    "name": "Botanist",
+    "description": "Have the most plant production"
+  },
+  {
+    "name": "Promoter",
+    "description": "Have the most cards in your event pile"
+  },
+  {
+    "name": "A. Manufacturer",
+    "description": "Have the most active (blue) project cards in play"
+  },
+  {
+    "name": "Zoologist",
+    "description": "Have the most animal resources"
+  },
+  {
+    "name": "Biologist",
+    "description": "Have the most animal, plant, and microbe tags in play"
+  },
+  {
+    "name": "T. Politician",
+    "description": "Place the most delegates",
+    "requirements": "turmoil"
+  },
+  {
+    "name": "Urbanist",
+    "description": "Have the most VP from city tile adjacencies on Mars"
+  },
+  {
+    "name": "Warmonger",
+    "description": "Have the most cards in play that reduce other players' resources or production, INCLUDING EVENTS"
+  },
+  {
+    "name": "Forecaster",
+    "description": "Have the most cards with requirements in play"
+  },
+  {
+    "name": "Visionary",
+    "description": "Have the most cards in hand"
+  },
+  {
+    "name": "Naturalist",
+    "description": "Have the most plant and heat production"
+  },
+  {
+    "name": "Voyager",
+    "description": "Have the most Jovian tags in play"
+  },
+  {
+    "name": "Traveller",
+    "description": "Have the most Jovian and Earth tags in play combined"
+  },
+  {
+    "name": "Landscaper",
+    "description": "Most tiles connected together (each player counts largest group of tiles)"
+  },
+  {
+    "name": "Highlander",
+    "description": "Own the most tiles that are NOT adjacent to ocean tiles"
+  },
+  {
+    "name": "Manufacturer",
+    "description": "Have the highest production of steel and heat combined."
+  },
+  {
+    "name": "Blacksmith",
+    "description": "Have the highest production of steel and titanium combined"
+  },
+  {
+    "name": "Kingpin",
+    "description": "Have the most crime tags. (Event cards count)",
+    "requirements": "underworld"
+  },
+  {
+    "name": "Excavator",
+    "description": "Have the most claimed underground resource tokens",
+    "requirements": "underworld"
+  },
+  {
+    "name": "Rugged",
+    "description": "Have the most tiles adjacent to hazards",
+    "requirements": "ares"
+  },
+  {
+    "name": "Administrator",
+    "description": "Have the most cards with no tags"
+  },
+  {
+    "name": "Collector",
+    "description": "Have the most different types of resources, both on your player board and on your cards."
+  },
+  {
+    "name": "Constructor",
+    "description": "Have the most Colonies and Cities combined",
+    "requirements": "colonies"
+  },
+  {
+    "name": "Electrician",
+    "description": "Have the most power tags in play."
+  },
+  {
+    "name": "Founder",
+    "description": "Have the most tiles adjacent to special tiles."
+  },
+  {
+    "name": "Incorporator",
+    "description": "Have the most project cards in play with a base cost of at most 10 M€ (not events.)"
+  },
+  {
+    "name": "Innovator",
+    "description": "Have played the most green, blue, and red cards (events included)."
+  },
+  {
+    "name": "Investor",
+    "description": "Have the most Earth tags in play"
+  },
+  {
+    "name": "Metropolist",
+    "description": "Own the most cities"
+  },
+  {
+    "name": "Mogul",
+    "description": "Have the highest production (excluding M€) combined"
+  },
+  {
+    "name": "Physicist",
+    "description": "Have the most science and space tags in play, combined."
+  },
+  {
+    "name": "Politician",
+    "description": "Have the most party leaders and influence combined.",
+    "requirements": "turmoil"
+  },
+  {
+    "name": "Suburbian",
+    "description": "Most tiles on areas along the edges of the map"
+  }
+]

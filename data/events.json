@@ -1,0 +1,2334 @@
+[
+  {
+    "module": "turmoil",
+    "name": "Jovian Tax Rights",
+    "description": "Increase M€ production 1 step for each colony. Gain 1 titanium for each influence.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "megacredits",
+                  "amount": 1,
+                  "is": "item",
+                  "amountInside": true,
+                  "size": "M"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "colonies",
+            "amount": 1,
+            "is": "item",
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "titanium",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Microgravity Health Problems",
+    "description": "Lose 3 M€ for each colony (max 5, then reduced by influence).",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Scientists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": -3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "colonies",
+            "amount": 1,
+            "is": "item",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Cloud Societies",
+    "description": "Add a floater to each card that can collect floaters. Add 1 floater for each influence to a card.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item",
+            "secondaryTag": "floater"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          },
+          {
+            "type": "resource",
+            "is": "item",
+            "resource": "Floater"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "resource",
+            "is": "item",
+            "resource": "Floater"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Corrosive Rain",
+    "description": "Lose 2 floaters from a card or 10 M€. Draw 1 card for each influence.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "resource",
+            "amount": 2,
+            "is": "item",
+            "resource": "Floater"
+          },
+          {
+            "is": "symbol",
+            "type": "OR",
+            "size": "S"
+          },
+          {
+            "type": "megacredits",
+            "amount": -10,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Venus Infrastructure",
+    "description": "Gain 2 M€ per Venus tag (max 5) and influence.",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "venus"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Sponsored Projects",
+    "description": "All cards with resources on them gain 1 resource. Draw 1 card for each influence.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item",
+            "secondaryTag": "wild-resource"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          },
+          {
+            "type": "wild",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Asteroid Mining",
+    "description": "Gain 1 titanium for each Jovian tag (max 5) and influence.",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "titanium",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "jovian"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Generous Funding",
+    "description": "Gain 2 M€ for each influence and set of 5 TR over 15 (max 5 sets).",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "+",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "tr",
+            "amount": 5,
+            "is": "item",
+            "showDigit": true,
+            "over": 15
+          }
+        ],
+        [],
+        []
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Successful Organisms",
+    "description": "Gain 1 plant per plant production (max 5) and influence.",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Scientists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "plants",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "plants",
+                  "amount": 1,
+                  "is": "item"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Productivity",
+    "description": "Gain 1 steel for each steel production (max 5) and influence.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "steel",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "steel",
+                  "amount": 1,
+                  "is": "item"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Homeworld Support",
+    "description": "Gain 2 M€ for each Earth tag (max 5) and influence.",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "earth"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Volcanic Eruptions",
+    "description": "Increase temperature 2 steps. Increase heat production 1 step per influence.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Kelvinists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "temperature",
+            "amount": 2,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "heat",
+                  "amount": 1,
+                  "is": "item"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Diversity",
+    "description": "Gain 10 M€ if you have 9 or more different tags. Influence counts as unique tags.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Scientists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "text",
+            "is": "item",
+            "text": "9",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "diverse_tag",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          },
+          {
+            "type": "megacredits",
+            "amount": 10,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Improved Energy Templates",
+    "description": "Increase energy production 1 step per 2 power tags (no limit). Influence counts as power tags.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Kelvinists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "energy",
+                  "amount": 1,
+                  "is": "item"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "amount": 2,
+            "is": "item",
+            "tag": "power"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Interplanetary Trade",
+    "description": "Gain 2 M€ for each space tag (max 5) and influence.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "space"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Celebrity Leaders",
+    "description": "Gain 2 M€ for each event played (max 5) and influence.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "event"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Spin-Off Products",
+    "description": "Gain 2 M€ for each science tag (max 5) and influence.",
+    "revealedDelegate": "Greens",
+    "currentDelegate": "Scientists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "science"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Election",
+    "description": "Count your influence plus building tags and city tiles (no limits). The player with most (or 10 in solo) gains 2 TR, the 2nd (or 5 in solo) gains 1 TR (ties are friendly).",
+    "revealedDelegate": "Greens",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "+",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "size": "S",
+            "tag": "building"
+          },
+          {
+            "is": "symbol",
+            "type": "+",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "city",
+            "is": "item",
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "is": "item",
+            "text": "1st:",
+            "size": "S",
+            "isBold": true
+          },
+          {
+            "type": "tr",
+            "amount": 2,
+            "is": "item",
+            "size": "XS"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "2nd:",
+            "size": "S",
+            "isBold": true
+          },
+          {
+            "type": "tr",
+            "amount": 1,
+            "is": "item",
+            "size": "XS"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Aquifer Released by Public Council",
+    "description": "First player places an ocean tile. Gain 1 plant and 1 steel per influence.",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "oceans",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "plants",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "steel",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Scientific Community",
+    "description": "Gain 1 M€ for each card in hand (no limit) and influence.",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Scientists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 1,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Strong Society",
+    "description": "Gain 2 M€ for each city tile (max 5) and influence.",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "city",
+            "is": "item",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Global Dust Storm",
+    "description": "Lose all heat. Lose 2 M€ for each building tag (max 5, then reduced by influence).",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "text",
+            "is": "item",
+            "text": "Lose all",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "heat",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": -2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "building"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Eco Sabotage",
+    "description": "Lose all plants except 3 + influence.",
+    "revealedDelegate": "Greens",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "text",
+            "is": "item",
+            "text": "max 3",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "plants",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Miners On Strike",
+    "description": "Lose 1 titanium for each Jovian tag (max 5, then reduced by influence).",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "titanium",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "jovian"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Mud Slides",
+    "description": "Lose 4 M€ for each tile adjacent to ocean (max 5, then reduced by influence).",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": 4,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "oceans",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "empty_tile",
+            "is": "item",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Revolution",
+    "description": "Count Earth tags and ADD(!) influence. The player(s) with most (at least 1) loses 2 TR, and 2nd most (at least 1) loses 1 TR. SOLO: Lose 2 TR if the sum is 4 or more.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "tag",
+            "is": "item",
+            "size": "S",
+            "tag": "earth"
+          },
+          {
+            "is": "symbol",
+            "type": "+",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "is": "item",
+            "text": "1st:",
+            "size": "S",
+            "isBold": true
+          },
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "tr",
+            "amount": 2,
+            "is": "item",
+            "size": "XS"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "2nd:",
+            "size": "S",
+            "isBold": true
+          },
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "tr",
+            "amount": 1,
+            "is": "item",
+            "size": "XS"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Riots",
+    "description": "Lose 4 M€ for each city tile (max 5, then reduced by influence).",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": 4,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "city",
+            "is": "item",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Sabotage",
+    "description": "Decrease steel and energy production 1 step each. Gain 1 steel per influence.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "is": "symbol",
+                  "type": "-",
+                  "size": "M",
+                  "isIcon": true
+                },
+                {
+                  "type": "energy",
+                  "amount": 1,
+                  "is": "item"
+                },
+                {
+                  "type": "steel",
+                  "amount": 1,
+                  "is": "item"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "steel",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "M"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Snow Cover",
+    "description": "Decrease temperature 2 steps. Draw 1 card per influence.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Kelvinists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "temperature",
+            "amount": 2,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Pandemic",
+    "description": "Lose 3 M€ for each building tag (max 5, then reduced by influence).",
+    "revealedDelegate": "Greens",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": -3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "building"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "War on Earth",
+    "description": "Reduce TR 4 steps. Each influence prevents 1 step.",
+    "revealedDelegate": "Mars First",
+    "currentDelegate": "Kelvinists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "4",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "tr",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Paradigm Breakdown",
+    "description": "Discard 2 cards from hand. Gain 2 M€ per influence.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "cards",
+            "amount": 2,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Dry Deserts",
+    "description": "First player removes 1 ocean tile from the gameboard. Gain 1 standard resource per influence.",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "oceans",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "wild",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Red Influence",
+    "description": "Lose 3 M€ for each set of 5 TR over 10 (max 5 sets). Increase M€ production 1 step per influence.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": -3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tr",
+            "amount": 5,
+            "is": "item",
+            "showDigit": true,
+            "over": 10
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "megacredits",
+                  "amount": 1,
+                  "is": "item",
+                  "amountInside": true,
+                  "size": "M"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ],
+        []
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Solarnet Shutdown",
+    "description": "Lose 3 M€ for each blue card (max 5, then reduced by influence).",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": 3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item",
+            "secondaryTag": "blue"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "turmoil",
+    "name": "Solar Flare",
+    "description": "Lose 3 M€ for each space tag (max 5, then reduced by influence).",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Kelvinists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": 3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "space"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "community",
+    "name": "Leadership Summit",
+    "description": "Draw 1 card for each party leader (max 5) and influence.",
+    "revealedDelegate": "Greens",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "party_leaders",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "+",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "pathfinders",
+    "name": "Balanced Development",
+    "description": "Gain 2M€ for each Mars tag you have (max 5) and influence.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": 2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "mars"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "pathfinders",
+    "name": "Space Race to Mars",
+    "description": "Increase your M€ production 1 step for every special tile you own (max 5.) Gain 1 energy for every influence you have",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "megacredits",
+                  "amount": 1,
+                  "is": "item",
+                  "amountInside": true,
+                  "size": "M"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "empty_tile_special",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "energy",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "pathfinders",
+    "name": "Constant Struggle",
+    "description": "Pay 10M€, reduced by 1M€ per influence. Raise every planetary track 2 steps. Nobody gains the \"rising player\" bonus.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": 10,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          },
+          {
+            "type": "planetary-track",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "2",
+            "size": "M",
+            "isBold": true
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "pathfinders",
+    "name": "Tired Earth",
+    "description": "Lose 1 plant for each Earth tag you own (max 5) then reduced by influence.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "plants",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "earth"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "pathfinders",
+    "name": "Magnetic Field Stimulation Delays",
+    "description": "Lower the temperature and oxygen 2 steps each. (-4C, -2% O2)",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "temperature",
+            "amount": 2,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "oxygen",
+            "amount": 2,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "pathfinders",
+    "name": "Communication Boom",
+    "description": "Pay 10M€. Add 2 data to EVERY data card. Add 1 data to any data card for each influence you have.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Scientists",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": -10,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "resource",
+            "amount": 2,
+            "is": "item",
+            "resource": "Data"
+          },
+          {
+            "is": "symbol",
+            "type": "*",
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "resource",
+            "is": "item",
+            "resource": "Data"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "underworld",
+    "name": "Lagging Regulation",
+    "description": "Count crime tags (INCLUDING EVENTS) and ADD influence. Players with the most get 1 corruption and 9 M€. Players with 2nd most get 1 corruption and 3 M€. Min 1 to place. (SOLO: Place 1st with sum of 5 or more.)",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Reds",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "crime"
+          },
+          {
+            "is": "symbol",
+            "type": "+",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "1st/2nd",
+            "size": "S",
+            "isBold": true
+          },
+          {
+            "type": "corruption",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "megacredits",
+            "amount": 9,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "megacredits",
+            "amount": 3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "underworld",
+    "name": "Migration Underground",
+    "description": "Gain 1 M€ production (max 5) for every 2 underworld tokens you own. Each point of influence counts as an extra underworld token.",
+    "revealedDelegate": "Reds",
+    "currentDelegate": "Greens",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "is": "production-box",
+            "rows": [
+              [
+                {
+                  "type": "megacredits",
+                  "amount": 1,
+                  "is": "item",
+                  "amountInside": true,
+                  "size": "M"
+                }
+              ]
+            ]
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "underground-resources",
+            "amount": 2,
+            "is": "item",
+            "showDigit": true
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "underworld",
+    "name": "Fair Trade Complaint",
+    "description": "Lose 1 M€ for each card in your hand over 6 (no limit) reduced by 2 M€ per influence (min 0M€). Draw 2 cards if your hand contains 6 cards or less.",
+    "revealedDelegate": "Kelvinists",
+    "currentDelegate": "Unity",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": -1,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item",
+            "over": 6
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "MAX 6",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "cards",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          },
+          {
+            "type": "cards",
+            "amount": 2,
+            "is": "item",
+            "showDigit": true
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "underworld",
+    "name": "Seismic Predictions",
+    "description": "Discard all unclaimed underground resources. Lose 2 M€ for each building tag (max 7) minus influence and claimed underground resource tokens.",
+    "revealedDelegate": "Scientists",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "text",
+            "is": "item",
+            "text": "ALL",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "underground-resources",
+            "amount": 1,
+            "is": "item",
+            "cancelled": true
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "megacredits",
+            "amount": -2,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "tag",
+            "is": "item",
+            "tag": "building"
+          },
+          {
+            "is": "symbol",
+            "type": "-",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "underground-resources",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  },
+  {
+    "module": "underworld",
+    "name": "Media Stir",
+    "description": "Lose 3 M€ per corruption resource you have (max 5), minus influence. Players with 0 corruption gain 1 TR.",
+    "revealedDelegate": "Unity",
+    "currentDelegate": "Mars First",
+    "renderData": {
+      "rows": [
+        [
+          {
+            "type": "megacredits",
+            "amount": -3,
+            "is": "item",
+            "amountInside": true,
+            "size": "M"
+          },
+          {
+            "is": "symbol",
+            "type": "/",
+            "size": "M"
+          },
+          {
+            "type": "corruption",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "type": "influence",
+            "amount": 1,
+            "is": "item",
+            "size": "S"
+          },
+          {
+            "is": "symbol",
+            "type": "nbsp",
+            "size": "M",
+            "isIcon": true
+          },
+          {
+            "type": "text",
+            "is": "item",
+            "text": "0",
+            "size": "M",
+            "isBold": true
+          },
+          {
+            "type": "corruption",
+            "amount": 1,
+            "is": "item"
+          },
+          {
+            "is": "symbol",
+            "type": ":",
+            "size": "M"
+          },
+          {
+            "type": "tr",
+            "amount": 1,
+            "is": "item"
+          }
+        ]
+      ],
+      "is": "root"
+    }
+  }
+]

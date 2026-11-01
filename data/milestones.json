@@ -1,0 +1,293 @@
+[
+  {
+    "name": "Terraformer",
+    "description": "Have a terraform rating of 35 (or 26 with Turmoil.)"
+  },
+  {
+    "name": "Mayor",
+    "description": "Own 3 city tiles"
+  },
+  {
+    "name": "Gardener",
+    "description": "Own 3 greenery tiles"
+  },
+  {
+    "name": "Planner",
+    "description": "Have 16 cards in your hand"
+  },
+  {
+    "name": "Builder",
+    "description": "Have 8 building tags in play"
+  },
+  {
+    "name": "Generalist",
+    "description": "Have increased all 6 productions by 1 step"
+  },
+  {
+    "name": "Specialist",
+    "description": "Have 10 in production of any resource"
+  },
+  {
+    "name": "Ecologist",
+    "description": "Have 4 bio tags in play (plant, microbe and animal tags count as bio tags)"
+  },
+  {
+    "name": "Tycoon",
+    "description": "Have 15 project cards in play (not events.)"
+  },
+  {
+    "name": "Legend",
+    "description": "Have 5 cards in your event pile"
+  },
+  {
+    "name": "Diversifier",
+    "description": "Have 8 different tags in play"
+  },
+  {
+    "name": "Tactician",
+    "description": "Have 5 cards with requirements in play"
+  },
+  {
+    "name": "Polar Explorer",
+    "description": "Own 3 tiles on the two bottom rows"
+  },
+  {
+    "name": "Energizer",
+    "description": "Have 6 energy production"
+  },
+  {
+    "name": "Rim Settler",
+    "description": "Have 3 Jovian tags in play"
+  },
+  {
+    "name": "Hoverlord",
+    "description": "Have 7 floater resources on your cards",
+    "requirements": "venus"
+  },
+  {
+    "name": "Networker",
+    "description": "Have placed 3 tiles adjacent to tiles that grant adjacency bonuses",
+    "requirements": "ares"
+  },
+  {
+    "name": "One Giant Step",
+    "description": "Have 6 moon tags",
+    "requirements": "moon"
+  },
+  {
+    "name": "Lunarchitect",
+    "description": "Own 6 Moon tiles",
+    "requirements": "moon"
+  },
+  {
+    "name": "Minimalist",
+    "description": "Have no more than 2 cards in hand"
+  },
+  {
+    "name": "Terran",
+    "description": "Have 5 Earth tags in play"
+  },
+  {
+    "name": "Tropicalist",
+    "description": "Own 3 tiles in the middle 3 equatorial rows"
+  },
+  {
+    "name": "Economizer",
+    "description": "Have 5 heat production"
+  },
+  {
+    "name": "Land Specialist",
+    "description": "Own 3 special (normally, brown) tiles"
+  },
+  {
+    "name": "Martian",
+    "description": "Have 4 Mars tags in play",
+    "requirements": "pathfinders"
+  },
+  {
+    "name": "T. Collector",
+    "description": "Have 3 sets of automated (green), active (blue) and event (red) project cards in play"
+  },
+  {
+    "name": "Firestarter",
+    "description": "Have 20 heat"
+  },
+  {
+    "name": "Terra Pioneer",
+    "description": "Own 5 tiles on Mars"
+  },
+  {
+    "name": "T. Spacefarer",
+    "description": "Have 6 space tags in play"
+  },
+  {
+    "name": "Gambler",
+    "description": "Fund 2 awards"
+  },
+  {
+    "name": "Architect",
+    "description": "Have 3 city tags in play"
+  },
+  {
+    "name": "Coastguard",
+    "description": "Own 3 tiles adjacent to oceans"
+  },
+  {
+    "name": "C. Forester",
+    "description": "Have 3 plant production"
+  },
+  {
+    "name": "V. Electrician",
+    "description": "Have 4 power tags in play"
+  },
+  {
+    "name": "Smith",
+    "description": "Have a total of 6 steel and titanium production"
+  },
+  {
+    "name": "Tradesman",
+    "description": "Have 3 different types of non-standard resources"
+  },
+  {
+    "name": "Irrigator",
+    "description": "Own 4 tiles adjacent to oceans"
+  },
+  {
+    "name": "Capitalist",
+    "description": "Have 64 M€"
+  },
+  {
+    "name": "Agronomist",
+    "description": "Have 4 plant tags in play"
+  },
+  {
+    "name": "Engineer",
+    "description": "Have a total of 10 energy and heat production"
+  },
+  {
+    "name": "V. Spacefarer",
+    "description": "Have 4 space tags in play"
+  },
+  {
+    "name": "Geologist",
+    "description": "Own 3 tiles ON or ADJACENT to volcanic areas"
+  },
+  {
+    "name": "Farmer",
+    "description": "Have 5 animal and microbe resources on your cards"
+  },
+  {
+    "name": "Tunneler",
+    "description": "Have at least 7 underground tokens",
+    "requirements": "underworld"
+  },
+  {
+    "name": "Risktaker",
+    "description": "Have at least 3 NEGATIVE VPs among your cards. (Event cards count.)",
+    "requirements": "underworld"
+  },
+  {
+    "name": "Purifier",
+    "description": "Have removed at least 3 hazard tiles (excluding WGT)",
+    "requirements": "ares"
+  },
+  {
+    "name": "Briber",
+    "description": "Pay 12 M€ to receive this milestone, in addition to the normal claim cost"
+  },
+  {
+    "name": "Builder7",
+    "description": "Have 7 building tags in play"
+  },
+  {
+    "name": "Forester",
+    "description": "Have 4 plant production"
+  },
+  {
+    "name": "Fundraiser",
+    "description": "Have 12 M€ production"
+  },
+  {
+    "name": "Hydrologist",
+    "description": "Have placed 4 oceans."
+  },
+  {
+    "name": "Landshaper",
+    "description": "Have 1 city tile, 1 greenery and 1 special tile"
+  },
+  {
+    "name": "Legend4",
+    "description": "Have 4 cards in your event pile"
+  },
+  {
+    "name": "Lobbyist",
+    "description": "Having all 7 delegates in parties (Party Leaders and Chairman also count)",
+    "requirements": "turmoil"
+  },
+  {
+    "name": "Merchant",
+    "description": "2 of each standard resource (after paying the claim cost)"
+  },
+  {
+    "name": "Merchant3",
+    "description": "3 of each standard resource (after paying the claim cost)"
+  },
+  {
+    "name": "Metallurgist",
+    "description": "Have a total of 6 steel and titanium production"
+  },
+  {
+    "name": "Philantropist",
+    "description": "Have 5 cards with non-negative VP"
+  },
+  {
+    "name": "Pioneer",
+    "description": "Have 4 colonies",
+    "requirements": "colonies"
+  },
+  {
+    "name": "Planetologist",
+    "description": "Have 2 Earth tags, 2 Venus tags, and 2 Jovian tags",
+    "requirements": "venus"
+  },
+  {
+    "name": "Producer",
+    "description": "Have a combined total production of at least 16"
+  },
+  {
+    "name": "Researcher",
+    "description": "Have 4 science tags in play"
+  },
+  {
+    "name": "Spacefarer4",
+    "description": "Have 4 space tags in play"
+  },
+  {
+    "name": "Sponsor",
+    "description": "Have 3 cards that have cost of 20 M€ or more"
+  },
+  {
+    "name": "Tactician4",
+    "description": "Have 4 cards with requirements in play"
+  },
+  {
+    "name": "Terraformer29",
+    "description": "Have a terraform rating of 29"
+  },
+  {
+    "name": "Terran5",
+    "description": "Have 5 Earth tags in play"
+  },
+  {
+    "name": "Thawer",
+    "description": "Have raised the temperature 5 steps."
+  },
+  {
+    "name": "Trader",
+    "description": "Have 3 different types of resources on cards"
+  },
+  {
+    "name": "Tycoon10",
+    "description": "Have 10 blue and green cards in play."
+  }
+]

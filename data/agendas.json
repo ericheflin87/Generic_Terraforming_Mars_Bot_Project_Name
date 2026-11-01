@@ -1,0 +1,110 @@
+{
+  "mb01": {
+    "description": "Gain 1 M€ for each building tag you have"
+  },
+  "mb02": {
+    "description": "Gain 1 M€ for each tile you have ON MARS"
+  },
+  "mp01": {
+    "description": "When you place a tile ON MARS, gain 1 steel"
+  },
+  "mp02": {
+    "description": "When you play a building tag, gain 2 M€"
+  },
+  "mp03": {
+    "description": "Your steel resources are worth 1 M€ extra"
+  },
+  "mp04": {
+    "description": "Spend 4 M€ to draw a building card"
+  },
+  "sb01": {
+    "description": "Gain 1 M€ for each science tag you have"
+  },
+  "sb02": {
+    "description": "Gain 1 M€ for every 3 cards in hand"
+  },
+  "sp01": {
+    "description": "Pay 10 M€ to draw 3 cards"
+  },
+  "sp02": {
+    "description": "Your global requirements are +/- 2 steps"
+  },
+  "sp03": {
+    "description": "When you raise a global parameter, draw a card per step raised"
+  },
+  "sp04": {
+    "description": "Cards with science tag requirements may be played with 1 less science tag"
+  },
+  "ub01": {
+    "description": "Gain 1 M€ for each Venus, Earth and Jovian tag you have"
+  },
+  "ub02": {
+    "description": "Gain 1 M€ for each space tag you have"
+  },
+  "up01": {
+    "description": "Your titanium resources are worth 1 M€ extra"
+  },
+  "up02": {
+    "description": "Spend 4 M€ to gain 2 titanium or add 2 floaters to ANY card"
+  },
+  "up03": {
+    "description": "Spend 4 M€ to draw a space card"
+  },
+  "up04": {
+    "description": "Cards with space tags cost 2 M€ less to play"
+  },
+  "gb01": {
+    "description": "Gain 1 M€ for each plant, microbe and animal tag you have"
+  },
+  "gb02": {
+    "description": "Gain 2 M€ for each greenery tile you have"
+  },
+  "gp01": {
+    "description": "When you place a greenery tile, gain 4 M€"
+  },
+  "gp02": {
+    "description": "When you place a tile, gain 1 plant"
+  },
+  "gp03": {
+    "description": "When you play an animal, plant or microbe tag, gain 2 M€"
+  },
+  "gp04": {
+    "description": "Spend 5 M€ to gain 3 plants or add 2 microbes to ANY card"
+  },
+  "rb01": {
+    "description": "The player(s) with the lowest TR gains 1 TR"
+  },
+  "rb02": {
+    "description": "The player(s) with the highest TR loses 1 TR"
+  },
+  "rp01": {
+    "description": "When you take an action that raises TR, you MUST pay 3 M€ per step raised"
+  },
+  "rp02": {
+    "description": "When you place a tile, pay 3 M€ or as much as possible"
+  },
+  "rp03": {
+    "description": "Pay 4 M€ to reduce a non-maxed global parameter 1 step (do not gain any track bonuses)"
+  },
+  "rp04": {
+    "description": "When you raise a global parameter, decrease your M€ production 1 step per step raised if possible"
+  },
+  "kb01": {
+    "description": "Gain 1 M€ for each heat production you have"
+  },
+  "kb02": {
+    "description": "Gain 1 heat for each heat production you have"
+  },
+  "kp01": {
+    "description": "Pay 10 M€ to increase your energy and heat production 1 step"
+  },
+  "kp02": {
+    "description": "When you raise temperature, gain 3 M€ per step raised"
+  },
+  "kp03": {
+    "description": "Convert 6 heat into temperature"
+  },
+  "kp04": {
+    "description": "When you place a tile, gain 2 heat"
+  }
+}

@@ -1,0 +1,1300 @@
+[
+  {
+    "name": "Eric",
+    "color": "red",
+    "id": "p465a6acfeb58",
+    "terraformRating": 59,
+    "megacreditProduction": 85,
+    "steelProduction": 5,
+    "titaniumProduction": 1,
+    "plantProduction": 15,
+    "energyProduction": 10,
+    "heatProduction": 7,
+    "cardsInHandNbr": 0,
+    "tableau": [
+      {
+        "resources": 0,
+        "name": "Junk Ventures",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Research Network",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Merger",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Aerotech",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Oscar",
+        "calculatedCost": 0,
+        "isDisabled": true
+      },
+      {
+        "resources": 0,
+        "name": "Earth Catapult",
+        "calculatedCost": 23,
+        "discount": [
+          {
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Natural Preserve",
+        "calculatedCost": 9
+      },
+      {
+        "resources": 0,
+        "name": "Research Coordination",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Recruitment",
+        "calculatedCost": 2
+      },
+      {
+        "resources": 0,
+        "name": "Mining Area",
+        "calculatedCost": 4,
+        "bonusResource": [
+          "steel"
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Vesta Shipyard",
+        "calculatedCost": 15
+      },
+      {
+        "resources": 0,
+        "name": "Miranda Resort",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Giant Space Mirror",
+        "calculatedCost": 17
+      },
+      {
+        "resources": 0,
+        "name": "WG Project",
+        "calculatedCost": 9
+      },
+      {
+        "resources": 0,
+        "name": "Great Aquifer",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Space Port Colony",
+        "calculatedCost": 27
+      },
+      {
+        "resources": 0,
+        "name": "Power Grid",
+        "calculatedCost": 18
+      },
+      {
+        "resources": 0,
+        "name": "Space Port",
+        "calculatedCost": 22
+      },
+      {
+        "resources": 0,
+        "name": "Mercurian Alloys",
+        "calculatedCost": 3
+      },
+      {
+        "resources": 1,
+        "name": "Sulphur-Eating Bacteria",
+        "calculatedCost": 6
+      },
+      {
+        "resources": 0,
+        "name": "Interplanetary Colony Ship",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Market Manipulation",
+        "calculatedCost": 1
+      },
+      {
+        "resources": 0,
+        "name": "Ecology Research",
+        "calculatedCost": 21
+      },
+      {
+        "resources": 0,
+        "name": "Interplanetary Trade",
+        "calculatedCost": 27
+      },
+      {
+        "resources": 0,
+        "name": "Large Convoy",
+        "calculatedCost": 36
+      },
+      {
+        "resources": 0,
+        "name": "Martian Survey",
+        "calculatedCost": 9
+      },
+      {
+        "resources": 8,
+        "name": "Carbon Nanosystems",
+        "calculatedCost": 14
+      },
+      {
+        "resources": 0,
+        "name": "L1 Trade Terminal",
+        "calculatedCost": 25
+      },
+      {
+        "resources": 0,
+        "name": "Colonial Representation",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 0,
+        "name": "Satellites",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 0,
+        "name": "Corroder Suits",
+        "calculatedCost": 8
+      },
+      {
+        "resources": 4,
+        "name": "Saturn Surfing",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 0,
+        "name": "Venus Shuttles",
+        "calculatedCost": 9,
+        "warnings": [
+          "maxvenus"
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Solarnet",
+        "calculatedCost": 7
+      },
+      {
+        "resources": 0,
+        "name": "GHG Import From Venus",
+        "calculatedCost": 23
+      },
+      {
+        "resources": 0,
+        "name": "Casinos",
+        "calculatedCost": 5
+      },
+      {
+        "resources": 0,
+        "name": "Jovian Embassy",
+        "calculatedCost": 14
+      },
+      {
+        "resources": 0,
+        "name": "Mars Nomads",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 0,
+        "name": "Venus Governor",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Designed Microorganisms",
+        "calculatedCost": 16
+      },
+      {
+        "resources": 0,
+        "name": "Orbital Cleanup",
+        "calculatedCost": 14
+      },
+      {
+        "resources": 0,
+        "name": "Nitrogen from Titan",
+        "calculatedCost": 25
+      },
+      {
+        "resources": 9,
+        "name": "Ecological Zone",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Terraforming Contract",
+        "calculatedCost": 8
+      },
+      {
+        "resources": 0,
+        "name": "Venus Trade Hub",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Ishtar Expedition",
+        "calculatedCost": 6
+      },
+      {
+        "resources": 0,
+        "name": "Atalanta Planitia Lab",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 0,
+        "name": "Lunar Exports",
+        "calculatedCost": 19
+      },
+      {
+        "resources": 0,
+        "name": "Diaspora Movement",
+        "calculatedCost": 7
+      },
+      {
+        "resources": 2,
+        "name": "GHG Producing Bacteria",
+        "calculatedCost": 8,
+        "warnings": [
+          "maxtemp"
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Titan Air-scrapping",
+        "calculatedCost": 21
+      },
+      {
+        "resources": 0,
+        "name": "Meltworks",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Toll Station",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 4,
+        "name": "Small Animals",
+        "calculatedCost": 6
+      },
+      {
+        "resources": 20,
+        "name": "Venusian Animals",
+        "calculatedCost": 15
+      },
+      {
+        "resources": 0,
+        "name": "Earth Office",
+        "calculatedCost": 1,
+        "discount": [
+          {
+            "tag": "earth",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Sabotage",
+        "calculatedCost": 1
+      },
+      {
+        "resources": 0,
+        "name": "Io Sulphur Research",
+        "calculatedCost": 17
+      },
+      {
+        "resources": 0,
+        "name": "Research",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Hi-Tech Lab",
+        "calculatedCost": 17
+      },
+      {
+        "resources": 0,
+        "name": "Lunar Beam",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 0,
+        "name": "Immigration Shuttles",
+        "calculatedCost": 31
+      },
+      {
+        "resources": 0,
+        "name": "Zeppelins",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 0,
+        "name": "Community Services",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 3,
+        "name": "Sub-zero Salt Fish",
+        "calculatedCost": 5
+      },
+      {
+        "resources": 0,
+        "name": "PR Office",
+        "calculatedCost": 7
+      },
+      {
+        "resources": 0,
+        "name": "Hydrogen to Venus",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Building Industries",
+        "calculatedCost": 6
+      },
+      {
+        "resources": 0,
+        "name": "Directed Impactors",
+        "calculatedCost": 8,
+        "warnings": [
+          "maxtemp"
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Bribed Committee",
+        "calculatedCost": 7
+      },
+      {
+        "resources": 0,
+        "name": "Lava Tube Settlement",
+        "calculatedCost": 15
+      },
+      {
+        "resources": 0,
+        "name": "Industrial Center",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 1,
+        "name": "Local Shading",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Technology Demonstration",
+        "calculatedCost": 5
+      },
+      {
+        "resources": 0,
+        "name": "Meat Industry",
+        "calculatedCost": 5
+      },
+      {
+        "resources": 0,
+        "name": "Bactoviral Research",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 0,
+        "name": "Magnetic Field Generators:promo",
+        "calculatedCost": 22
+      },
+      {
+        "resources": 2,
+        "name": "Livestock",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 2,
+        "name": "Ants",
+        "calculatedCost": 9
+      },
+      {
+        "resources": 0,
+        "name": "Unexpected Application",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Great Dam:promo",
+        "calculatedCost": 15
+      },
+      {
+        "resources": 0,
+        "name": "Solar Power",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 2,
+        "name": "Jet Stream Microscrappers",
+        "calculatedCost": 12,
+        "warnings": [
+          "maxvenus"
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Big Asteroid",
+        "calculatedCost": 27
+      },
+      {
+        "resources": 0,
+        "name": "Supercapacitors",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 2,
+        "name": "Birds",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 0,
+        "name": "Standard Technology",
+        "calculatedCost": 6
+      },
+      {
+        "resources": 0,
+        "name": "Fusion Power",
+        "calculatedCost": 14
+      },
+      {
+        "resources": 0,
+        "name": "Mohole Lake",
+        "calculatedCost": 31
+      },
+      {
+        "resources": 0,
+        "name": "Insects",
+        "calculatedCost": 9
+      },
+      {
+        "resources": 0,
+        "name": "Ceres Tech Market",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Bushes",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 16,
+        "name": "Herbivores",
+        "calculatedCost": 12
+      }
+    ],
+    "victoryPointsBreakdown": {
+      "terraformRating": 59,
+      "milestones": 10,
+      "awards": 15,
+      "greenery": 22,
+      "city": 33,
+      "escapeVelocity": 0,
+      "moonHabitats": 0,
+      "moonMines": 0,
+      "moonRoads": 0,
+      "planetaryTracks": 0,
+      "victoryPoints": 81,
+      "total": 220,
+      "detailsCards": [
+        {
+          "cardName": "Earth Catapult",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Natural Preserve",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Vesta Shipyard",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Miranda Resort",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Space Port Colony",
+          "victoryPoint": 3
+        },
+        {
+          "cardName": "Ecology Research",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Interplanetary Trade",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Large Convoy",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Martian Survey",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Carbon Nanosystems",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "L1 Trade Terminal",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Saturn Surfing",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Solarnet",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Jovian Embassy",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Orbital Cleanup",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Nitrogen from Titan",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Ecological Zone",
+          "victoryPoint": 4
+        },
+        {
+          "cardName": "Venus Trade Hub",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Atalanta Planitia Lab",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Diaspora Movement",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Titan Air-scrapping",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Small Animals",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Venusian Animals",
+          "victoryPoint": 20
+        },
+        {
+          "cardName": "Io Sulphur Research",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Research",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Hi-Tech Lab",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Immigration Shuttles",
+          "victoryPoint": 4
+        },
+        {
+          "cardName": "Zeppelins",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Community Services",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Sub-zero Salt Fish",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Bribed Committee",
+          "victoryPoint": -2
+        },
+        {
+          "cardName": "Livestock",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Ants",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Great Dam:promo",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Solar Power",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Birds",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Ceres Tech Market",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Herbivores",
+          "victoryPoint": 8
+        },
+        {
+          "cardName": "Turmoil Points",
+          "victoryPoint": 2
+        }
+      ],
+      "detailsMilestones": [
+        {
+          "message": "Claimed ${0} milestone",
+          "victoryPoint": 5,
+          "messageArgs": [
+            "Terran"
+          ]
+        },
+        {
+          "message": "Claimed ${0} milestone",
+          "victoryPoint": 5,
+          "messageArgs": [
+            "Landshaper"
+          ]
+        }
+      ],
+      "detailsAwards": [
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 5,
+          "messageArgs": [
+            "1st",
+            "Innovator",
+            "Eric"
+          ]
+        },
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 5,
+          "messageArgs": [
+            "1st",
+            "Physicist",
+            "Eric"
+          ]
+        },
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 5,
+          "messageArgs": [
+            "1st",
+            "Venuphile",
+            "Eric"
+          ]
+        }
+      ],
+      "detailsPlanetaryTracks": [],
+      "negativeVP": -2
+    },
+    "victoryPointsByGeneration": [
+      23,
+      25,
+      25,
+      27,
+      30,
+      42,
+      60,
+      73,
+      85,
+      110,
+      152,
+      220
+    ],
+    "megacredits": 167,
+    "steel": 10,
+    "titanium": 11,
+    "plants": 5,
+    "energy": 10,
+    "heat": 11,
+    "tags": {
+      "building": 18,
+      "space": 17,
+      "science": 15,
+      "power": 7,
+      "earth": 10,
+      "jovian": 8,
+      "venus": 10,
+      "moon": 0,
+      "mars": 0,
+      "plant": 3,
+      "microbe": 7,
+      "animal": 8,
+      "crime": 0,
+      "city": 2,
+      "wild": 2,
+      "clone": 0,
+      "event": 13
+    },
+    "citiesCount": 8,
+    "coloniesCount": 6
+  },
+  {
+    "name": "botGrok",
+    "color": "yellow",
+    "id": "pffac222424fe",
+    "terraformRating": 28,
+    "megacreditProduction": 4,
+    "steelProduction": 0,
+    "titaniumProduction": 0,
+    "plantProduction": 0,
+    "energyProduction": 6,
+    "heatProduction": 7,
+    "cardsInHandNbr": 0,
+    "tableau": [
+      {
+        "resources": 0,
+        "name": "ThorGate",
+        "calculatedCost": 0,
+        "discount": [
+          {
+            "tag": "power",
+            "amount": 3
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "UNMI Contractor",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Space Lanes",
+        "calculatedCost": 0,
+        "discount": [
+          {
+            "tag": "jovian",
+            "amount": 2
+          },
+          {
+            "tag": "earth",
+            "amount": 2
+          },
+          {
+            "tag": "venus",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Greta",
+        "calculatedCost": 0,
+        "isDisabled": true
+      },
+      {
+        "resources": 11,
+        "name": "Tardigrades",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Stanford Torus",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Restricted Area",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "GHG Shipment",
+        "calculatedCost": 3
+      },
+      {
+        "resources": 0,
+        "name": "Spin-Inducing Asteroid",
+        "calculatedCost": 16
+      },
+      {
+        "resources": 0,
+        "name": "Deep Well Heating",
+        "calculatedCost": 13
+      },
+      {
+        "resources": 0,
+        "name": "Floyd Continuum",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 10,
+        "name": "Deuterium Export",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Corporate Stronghold",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Comet",
+        "calculatedCost": 21
+      },
+      {
+        "resources": 0,
+        "name": "Project Inspection",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Neptunian Power Consultants",
+        "calculatedCost": 14
+      },
+      {
+        "resources": 0,
+        "name": "Mohole Area",
+        "calculatedCost": 20
+      },
+      {
+        "resources": 0,
+        "name": "Sister Planet Support",
+        "calculatedCost": 7
+      },
+      {
+        "resources": 0,
+        "name": "Methane From Titan",
+        "calculatedCost": 28
+      },
+      {
+        "resources": 0,
+        "name": "Investment Loan",
+        "calculatedCost": 3
+      },
+      {
+        "resources": 0,
+        "name": "Fueled Generators",
+        "calculatedCost": 1
+      },
+      {
+        "resources": 0,
+        "name": "Towing A Comet",
+        "calculatedCost": 23
+      }
+    ],
+    "victoryPointsBreakdown": {
+      "terraformRating": 28,
+      "milestones": 5,
+      "awards": 2,
+      "greenery": 3,
+      "city": 3,
+      "escapeVelocity": 0,
+      "moonHabitats": 0,
+      "moonMines": 0,
+      "moonRoads": 0,
+      "planetaryTracks": 0,
+      "victoryPoints": 6,
+      "total": 47,
+      "detailsCards": [
+        {
+          "cardName": "Tardigrades",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Stanford Torus",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Corporate Stronghold",
+          "victoryPoint": -2
+        },
+        {
+          "cardName": "Neptunian Power Consultants",
+          "victoryPoint": 0
+        },
+        {
+          "cardName": "Methane From Titan",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Turmoil Points",
+          "victoryPoint": 2
+        }
+      ],
+      "detailsMilestones": [
+        {
+          "message": "Claimed ${0} milestone",
+          "victoryPoint": 5,
+          "messageArgs": [
+            "Lobbyist"
+          ]
+        }
+      ],
+      "detailsAwards": [
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 2,
+          "messageArgs": [
+            "2nd",
+            "Venuphile",
+            "Eric"
+          ]
+        }
+      ],
+      "detailsPlanetaryTracks": [],
+      "negativeVP": -2
+    },
+    "victoryPointsByGeneration": [
+      24,
+      23,
+      22,
+      24,
+      28,
+      27,
+      27,
+      31,
+      31,
+      30,
+      42,
+      47
+    ],
+    "megacredits": 33,
+    "steel": 0,
+    "titanium": 2,
+    "plants": 4,
+    "energy": 6,
+    "heat": 16,
+    "tags": {
+      "building": 4,
+      "space": 4,
+      "science": 2,
+      "power": 5,
+      "earth": 2,
+      "jovian": 1,
+      "venus": 2,
+      "moon": 0,
+      "mars": 0,
+      "plant": 0,
+      "microbe": 1,
+      "animal": 0,
+      "crime": 0,
+      "city": 2,
+      "wild": 0,
+      "clone": 0,
+      "event": 6
+    },
+    "citiesCount": 2,
+    "coloniesCount": 0
+  },
+  {
+    "name": "Grok",
+    "color": "black",
+    "id": "pde03f4387ba5",
+    "terraformRating": 22,
+    "megacreditProduction": 19,
+    "steelProduction": 0,
+    "titaniumProduction": 0,
+    "plantProduction": 4,
+    "energyProduction": 1,
+    "heatProduction": 1,
+    "cardsInHandNbr": 4,
+    "tableau": [
+      {
+        "resources": 0,
+        "name": "Polyphemos",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Dome Farming",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Self-Sufficient Settlement",
+        "calculatedCost": 0
+      },
+      {
+        "resources": 0,
+        "name": "Naomi",
+        "calculatedCost": 0,
+        "isDisabled": true
+      },
+      {
+        "resources": 0,
+        "name": "Potatoes",
+        "calculatedCost": 2
+      },
+      {
+        "resources": 0,
+        "name": "Solar Wind Power",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Protected Habitats",
+        "calculatedCost": 5
+      },
+      {
+        "resources": 13,
+        "name": "Nitrite Reducing Bacteria",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Solar Logistics",
+        "calculatedCost": 20,
+        "discount": [
+          {
+            "tag": "earth",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Power Plant",
+        "calculatedCost": 4
+      },
+      {
+        "resources": 0,
+        "name": "Colonizer Training Camp",
+        "calculatedCost": 8
+      },
+      {
+        "resources": 0,
+        "name": "Security Fleet",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Nitrophilic Moss",
+        "calculatedCost": 8
+      },
+      {
+        "resources": 0,
+        "name": "Cupola City",
+        "calculatedCost": 16
+      },
+      {
+        "resources": 0,
+        "name": "Snow Algae",
+        "calculatedCost": 12
+      },
+      {
+        "resources": 0,
+        "name": "Acquired Company",
+        "calculatedCost": 10
+      },
+      {
+        "resources": 0,
+        "name": "Sky Docks",
+        "calculatedCost": 18,
+        "discount": [
+          {
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "Cloud Seeding",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Subterranean Reservoir",
+        "calculatedCost": 11
+      },
+      {
+        "resources": 0,
+        "name": "Eos Chasma National Park",
+        "calculatedCost": 16
+      },
+      {
+        "resources": 0,
+        "name": "Giant Solar Shade",
+        "calculatedCost": 27
+      },
+      {
+        "resources": 0,
+        "name": "Solar Probe",
+        "calculatedCost": 9
+      },
+      {
+        "resources": 0,
+        "name": "Research Outpost",
+        "calculatedCost": 18,
+        "discount": [
+          {
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "resources": 0,
+        "name": "City Parks",
+        "calculatedCost": 7
+      },
+      {
+        "resources": 1,
+        "name": "Aerial Mappers",
+        "calculatedCost": 11
+      }
+    ],
+    "victoryPointsBreakdown": {
+      "terraformRating": 22,
+      "milestones": 0,
+      "awards": 6,
+      "greenery": 5,
+      "city": 7,
+      "escapeVelocity": 0,
+      "moonHabitats": 0,
+      "moonMines": 0,
+      "moonRoads": 0,
+      "planetaryTracks": 0,
+      "victoryPoints": 11,
+      "total": 51,
+      "detailsCards": [
+        {
+          "cardName": "Solar Logistics",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Colonizer Training Camp",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Security Fleet",
+          "victoryPoint": 0
+        },
+        {
+          "cardName": "Sky Docks",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Eos Chasma National Park",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Solar Probe",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "City Parks",
+          "victoryPoint": 2
+        },
+        {
+          "cardName": "Aerial Mappers",
+          "victoryPoint": 1
+        },
+        {
+          "cardName": "Turmoil Points",
+          "victoryPoint": 1
+        }
+      ],
+      "detailsMilestones": [],
+      "detailsAwards": [
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 2,
+          "messageArgs": [
+            "2nd",
+            "Innovator",
+            "Eric"
+          ]
+        },
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 2,
+          "messageArgs": [
+            "2nd",
+            "Physicist",
+            "Eric"
+          ]
+        },
+        {
+          "message": "${0} place for ${1} award (funded by ${2})",
+          "victoryPoint": 2,
+          "messageArgs": [
+            "2nd",
+            "Venuphile",
+            "Eric"
+          ]
+        }
+      ],
+      "detailsPlanetaryTracks": [],
+      "negativeVP": 0
+    },
+    "victoryPointsByGeneration": [
+      19,
+      19,
+      18,
+      18,
+      18,
+      17,
+      21,
+      21,
+      26,
+      31,
+      41,
+      51
+    ],
+    "megacredits": 45,
+    "steel": 3,
+    "titanium": 0,
+    "plants": 6,
+    "energy": 1,
+    "heat": 3,
+    "tags": {
+      "building": 7,
+      "space": 5,
+      "science": 2,
+      "power": 2,
+      "earth": 3,
+      "jovian": 1,
+      "venus": 2,
+      "moon": 0,
+      "mars": 0,
+      "plant": 6,
+      "microbe": 1,
+      "animal": 0,
+      "crime": 0,
+      "city": 3,
+      "wild": 0,
+      "clone": 0,
+      "event": 2
+    },
+    "citiesCount": 3,
+    "coloniesCount": 0
+  }
+]

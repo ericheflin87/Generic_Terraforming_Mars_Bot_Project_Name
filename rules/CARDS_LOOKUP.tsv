@@ -1,0 +1,999 @@
+name	module	type	cost	tags	reqs	vp	compat	action
+16 Psyche	promo	automated	31	space		2		
+AI Central	corpera	active	21	science,building	tag=science,count=3	1		Y
+AI Controlled Mine Network	moon	automated	6	science	logisticRate=2,count=2			
+Acidizing	underworld	automated	10	venus,building			venus	
+Acquired Company	corpera	automated	10	earth				
+Acquired Space Agency	prelude	prelude	0					
+Adaptation Technology	base	active	12	science		1		
+Adapted Lichen	base	automated	9	plant				
+Adhai High Orbit Constructions	pathfinders	corporation	0	space			colonies	
+Advanced Alloys	corpera	active	9	science				
+Advanced Ecosystems	base	automated	11	plant,microbe,animal	tag=plant;tag=animal;tag=microbe	3		
+Advanced Power Grid	pathfinders	automated	18	power,building,mars				
+Advertising	promo	active	4	earth				
+Aerial Lenses	turmoil	automated	2		party=Kelvinists	-1		
+Aerial Mappers	venus	active	11	venus		1		Y
+Aerobraked Ammonia Asteroid	base	event	26	space				
+Aeron Genomics	underworld	corporation	0	animal		{"resourcesHere": {}, "per": 3}	underworld	Y
+Aerospace Mission	community	prelude	0	space			colonies	
+Aerosport Tournament	venus	event	7		floaters=5,count=5	1		
+Aerotech	community	corporation	0	space				
+Agricola Inc	community	corporation	0	plant		special		
+Agro-Drones	pathfinders	active	14	plant,mars	temperature=-18,count=-18			Y
+Air Raid	colonies	event	0					
+Air Scrapping	venus	standard_project	15					
+Air Scrapping (Var)	venus	standard_project	15					
+Air-Scrapping Expedition	venus	event	13	venus				
+Airliners	colonies	automated	11		floaters=3,count=3	1		
+Albedo Plants	promo	prelude	0	plant				
+Algae	base	automated	10	plant	oceans=5,count=5			
+Algae Bioreactors	moon	automated	9	plant				
+Allied Bank	prelude	prelude	0	earth				
+Ambient	pathfinders	corporation	0	venus			venus	Y
+An Offer You Can't Refuse	moon	event	5				turmoil	
+Ancient Shipyards	moon	active	6	moon,space		{"resourcesHere": {}, "each": -1}		Y
+Anthozoa	pathfinders	active	9	plant,animal,mars	oceans=3,count=3	{"resourcesHere": {}, "per": 2}		Y
+Anti-Gravity Technology	corpera	active	14	science	tag=science,count=7	3		
+Anti-desertification Techniques	promo	prelude	0	microbe,plant				
+Anti-trust Crackdown	underworld	event	18	earth	corruption=0,max=True,count=0	2		
+Ants	base	active	9	microbe	oxygen=4,count=4	{"resourcesHere": {}, "per": 2}		Y
+Anubis Securities	underworld	corporation	0	earth			underworld	Y
+Aphrodite	venus	corporation	0	plant,venus			venus	
+Apollo	ceo	ceo	0				moon	Y
+Applied Science	prelude2	prelude	0	wild				Y
+Aqueduct Systems	promo	automated	9	building	cities=1,nextTo=True,count=1;oceans=1,count=1	1		
+Aquifer	base	standard_project	18					
+Aquifer Pumping	base	active	18	building				Y
+Aquifer Turbines	prelude	prelude	0	power				
+Arborist Collective	underworld	corporation	0	plant				Y
+Arcadian Communities	promo	corporation	0					Y
+ArchaeBacteria	base	automated	6	microbe	temperature=-18,max=True,count=-18			
+Archimedes Hydroponics Station	moon	automated	12	plant				
+Arctic Algae	base	active	12	plant	temperature=-12,max=True,count=-12			
+Aridor	colonies	corporation	0				colonies	
+Aristarchus Road Network	moon	automated	15	moon				
+Arklight	colonies	corporation	0	animal		{"resourcesHere": {}, "per": 2}		
+Artesian Aquifer	underworld	automated	16	building				
+Artificial Lake	base	automated	15	building	temperature=-6,count=-6	1		
+Artificial Photosynthesis	base	automated	12	science				
+Asimov	ceo	ceo	0					Y
+Asteroid	base	event	14	space				
+Asteroid Deflection System	promo	active	13	space,earth,building		{"resourcesHere": {}}		Y
+Asteroid Hollowing	promo	active	16	space		{"resourcesHere": {}, "per": 2}		Y
+Asteroid Mining	base	automated	30	jovian,space		2		
+Asteroid Mining Consortium	corpera	automated	13	jovian	production=titanium,count=1	1		
+Asteroid Resources	pathfinders	automated	17	jovian,space		1		
+Asteroid Rights	promo	active	10	earth,space				Y
+Asteroid:SP	base	standard_project	14					
+Astra Mechanica	promo	automated	7	science				
+AstroDrill	promo	corporation	0	space				Y
+Atalanta Planitia Lab	venus	automated	10	venus,science	tag=science,count=3	2		
+Athena	community	corporation	0	earth			ares	
+Atmo Collectors	colonies	active	15					Y
+Atmoscoop	venus	automated	22	jovian,space	tag=science,count=3	1		
+Atmospheric Enhancers	prelude2	prelude	0	venus			venus	
+Aurorai	pathfinders	corporation	0	mars			pathfinders	
+Bactoviral Research	promo	automated	10	microbe,science				
+Banned Delegate	turmoil	event	0		chairman=True			
+Basic Infrastructure	moon	prelude	0	moon			moon,colonies	
+Battery Factory	underworld	active	8	power,building				Y
+Battery Shipment	underworld	prelude	0	power				
+Beam From A Thorium Asteroid	base	automated	32	jovian,space,power	tag=jovian	1		
+Beginner Corporation	base	corporation	0					
+Behemoth Excavator	underworld	automated	13	building				
+Behold The Emperor! (III)	starwars	event	10	earth	chairman=1		turmoil	
+Big Asteroid	base	event	27	space				
+Bio Printing Facility	promo	active	7	building				Y
+Bio-Fertilizer Facility	ares	automated	12	microbe,building	tag=science			
+Bio-Sol	pathfinders	corporation	0	microbe		{"resourcesHere": {}, "per": 3}		Y
+Biobatteries	underworld	automated	7	power,microbe				
+Bioengineering Enclosure	ares	active	7	animal	tag=science			Y
+Biofuels	prelude	prelude	0	microbe				
+Biolab	prelude	prelude	0	science				
+Biomass Combustors	base	automated	4	power,building	oxygen=6,count=6	-1		
+Biosphere Support	prelude	prelude	0	plant				
+Birds	base	active	10	animal	oxygen=13,count=13	{"resourcesHere": {}}		Y
+Bjorn	ceo	ceo	0					Y
+Black Polar Dust	base	automated	15					
+Board of Directors	prelude2	prelude	0	earth				Y
+Boom Town	promo	prelude	0	building,city				
+Botanical Experience	pathfinders	active	14	plant,mars,science	greeneries=1,all=True,count=1			
+Breathing Filters	base	automated	11	science	oxygen=7,count=7	2		
+Breeding Farms	pathfinders	active	16	science,animal,building	tag=science;tag=animal			Y
+Bribed Committee	corpera	event	7	earth		-2		
+Buffer Gas	base	standard_project	16					
+Build Colony	colonies	standard_project	17					
+Building Industries	corpera	automated	6	building				
+Bushes	base	automated	10	plant	temperature=-10,count=-10			
+Business Contacts	corpera	event	7	earth				
+Business Empire	prelude	prelude	0	earth				
+Business Network	corpera	active	4	earth				Y
+Butterfly Effect	ares	event	8					
+By-Election	community	prelude	0	wild			turmoil	
+CEO's Favorite Project	corpera	event	1					
+CO² Reducers	pathfinders	prelude	0	microbe,venus			venus	
+Caesar	ceo	ceo	0				ares	Y
+Callisto Penal Mines	corpera	automated	24	jovian,space		2		
+Canyon Survey	underworld	event	4	science				
+Capital	base	automated	26	city,building	oceans=4,count=4	{"oceans": {}, "nextToThis": {}}		
+Capital:ares	ares	automated	26	city,building	oceans=4,count=4	{"oceans": {}, "nextToThis": {}}		
+Carbon Nanosystems	promo	active	14	science,building		1		
+Carbonate Processing	base	automated	6	building				
+Caretaker Contract	corpera	active	3		temperature=0,count=0			Y
+Cartel	corpera	automated	8	earth				
+Casino	underworld	automated	15	building,crime	cities=2,count=2			
+Casinos	promo	automated	5	building	cities=1,count=1			
+Cassini Station	pathfinders	automated	23	power,science,space			colonies	
+Cave City	underworld	automated	16	building,city				
+Celestic	venus	corporation	0	venus		{"resourcesHere": {}, "per": 3}	venus	Y
+Central Reservoir	underworld	prelude	0	building				
+Ceres Spaceport	pathfinders	automated	36	jovian,jovian,city,space		1		
+Ceres Tech Market	prelude2	active	12	science,space		1	colonies	Y
+Charity Donation	pathfinders	event	7	mars		1		
+Chemical Factory	underworld	active	18	crime,building				Y
+Cheung Shing MARS	prelude	corporation	0	building				
+Chimera	pathfinders	corporation	0	wild,wild				
+City	base	standard_project	25					
+City Parks	promo	automated	7	plant	cities=3,count=3	2		
+Clarke	ceo	ceo	0					Y
+Class-action Lawsuit	underworld	event	25	earth		3		
+Clone Troopers (II)	starwars	active	12	science	oceans=6,count=6	{"resourcesHere": {}}		Y
+Cloud City (V)	starwars	automated	5	venus	venus=6,count=6		venus	
+Cloud Seeding	base	automated	11		oceans=3,count=3			
+Cloud Tourism	prelude2	active	11	jovian,venus		{"resourcesHere": 1, "per": 3}	venus	Y
+Cloud Vortex Outpost	underworld	prelude	0	venus			venus	Y
+Co-leadership	ceo	prelude	0					
+Collegium Copernicus	pathfinders	corporation	0	science,earth			colonies	Y
+Collusion:SP	underworld	standard_project	0					
+Colonial Envoys	prelude2	event	4		party=Unity		colonies,turmoil	
+Colonial Representation	prelude2	active	10				colonies,turmoil	
+Colonist Shuttles	moon	automated	12	space				
+Colonizer Training Camp	base	automated	8	jovian,building	oxygen=5,max=True,count=5	2		
+Colony Trade Hub	prelude2	prelude	0	space			colonies	
+Comet	base	event	21	space				
+Comet Aiming	promo	active	17	space				Y
+Comet for Venus	venus	event	11	space				
+Commercial District	corpera	automated	16	building		{"cities": {}, "nextToThis": {}}		
+Commercial District:ares	ares	automated	16	building		{"cities": {}, "nextToThis": {}}		
+Communication Center	pathfinders	active	8	science,mars,building				
+Community Services	colonies	automated	13			1		
+Conscription	colonies	event	5	earth	tag=earth,count=2	-1		
+Controlled Bloom	pathfinders	event	13	microbe,plant	oceans=3,count=3	1		
+Convert Heat	base	standard_action	0					Y
+Convert Plants	base	standard_action	0					Y
+Convoy From Europa	base	event	15	space				
+Coordinated Raid	pathfinders	event	5		colonies=1,all=True,count=1		colonies	
+Copernicus Solar Arrays	moon	automated	8	power,space				
+Copernicus Tower	moon	active	36	science,moon	production=titanium,count=2	{"tag": "moon"}		Y
+Core Mine	moon	prelude	0	moon			moon	
+Corona Extractor	colonies	automated	10	space,power	tag=science,count=4			
+Corporate Archives	promo	prelude	0	science				
+Corporate Blackmail	underworld	event	5	crime	corruption=1,count=1	-1		
+Corporate Stronghold	corpera	automated	11	city,building		-2		
+Corporate Theft	underworld	active	10	crime	corruption=2,count=2	-1		Y
+Corridors of Power	prelude2	prelude	0	earth			turmoil	
+Corroder Suits	venus	automated	8	venus				
+Cosmic Radiation	moon	event	3	moon	miningRate=4,count=4			
+Crash Site Cleanup	promo	event	4		plantsRemoved=True	1		
+Crashlanding	pathfinders	event	20				ares	
+Crater Survey	underworld	event	5	science				
+CrediCor	base	corporation	0					
+Crescent Research Association	moon	corporation	0	science,moon		{"tag": "moon", "per": 3}	moon	
+Crew Training	pathfinders	prelude	0	clone,clone			pathfinders,venus,moon	
+Cryo-Sleep	colonies	active	10	science		1		
+Cryptocurrency	pathfinders	active	6	power				Y
+Cultivation of Venus	pathfinders	active	18	plant,venus		{"tag": "venus", "per": 2}	venus	Y
+Cultural Metropolis	turmoil	automated	20	city,building	party=Unity			
+Cupola City	base	automated	16	city,building	oxygen=9,max=True,count=9			
+Curiosity II	community	corporation	0	science,building				
+Cut-throat Budgeting	underworld	automated	2	crime	corruption=1,count=1	-1		
+Cutting Edge Technology	promo	active	12	science		1		
+Cyanobacteria	pathfinders	automated	12	microbe,mars				
+Cyberia Systems	promo	automated	16					
+Darkside Incubation Plant	moon	active	11	microbe,moon		{"resourcesHere": {}, "per": 2}		Y
+Darkside Meteor Bombardment	moon	event	20	space				
+Darkside Mining Syndicate	moon	automated	18	moon,space				
+Darkside Observatory	moon	active	12	science				Y
+Darkside Smugglers' Union	moon	active	17	space			colonies	Y
+Data Leak	pathfinders	event	5					
+Dawn City	venus	automated	15	city,space	tag=science,count=4	3		
+Declaration of Independence	pathfinders	event	20	mars	tag=mars,count=6	4	turmoil	
+Decomposers	base	active	5	microbe	oxygen=3,count=3	{"resourcesHere": {}, "per": 3}		
+Deep Foundations	underworld	active	4	city,building				Y
+Deep Lunar Mining	moon	automated	18	moon				
+Deep Space Operations	pathfinders	prelude	0	space				
+Deep Well Heating	base	automated	13	power,building				
+Deepmining	underworld	automated	11	building				
+Deepnuking	underworld	event	6			-1		
+Deepwater Dome	underworld	prelude	0	plant,building				
+Deimos Down	base	event	31	space				
+Deimos Down:ares	ares	event	31	space				
+Deimos Down:promo	promo	event	31	space				
+Delta Project	deltaProject	prelude	0					Y
+Demetron Labs	underworld	corporation	0	science			underworld	Y
+Design Company	pathfinders	prelude	0	mars				
+Designed Microorganisms	base	automated	16	science,microbe	temperature=-14,max=True,count=-14			
+Designed Organisms	pathfinders	automated	13	science,plant,mars	tag=science,count=5			
+Desperate Measures	ares	event	1			-2		
+Detective TV Series	underworld	active	5	earth				
+Deuterium Export	venus	active	11	space,venus,power				Y
+Development Center	corpera	active	11	science,building				Y
+Diaspora Movement	turmoil	automated	7	jovian	party=Reds	1		
+Directed Heat Usage	promo	active	1					Y
+Directed Impactors	promo	active	8	space				Y
+Dirigibles	venus	active	11	venus				Y
+Diversity Support	promo	event	1		resourceTypes=9,count=9			
+Dome Farming	prelude	prelude	0	plant,building				
+Domed Crater	base	automated	24	city,building	oxygen=7,max=True,count=7	1		
+Donation	prelude	prelude	0					
+Double Down	promo	prelude	0				prelude	
+Duncan	ceo	ceo	0			special		Y
+Dusk Laser Mining	promo	automated	8	space	tag=science,count=2			
+Dust Seals	base	automated	2		oceans=3,max=True,count=3	1		
+Dust Storm	pathfinders	event	17	mars				
+Dyson Screens	pathfinders	active	28	science,venus,power,space		1	venus	Y
+Early Colonization	prelude2	prelude	0	space			colonies	
+Early Expedition	pathfinders	automated	15	science,space,city	temperature=-18,max=True,count=-18			
+Early Settlement	prelude	prelude	0	building,city				
+Earth Catapult	corpera	active	23	earth		2		
+Earth Elevator	colonies	automated	43	space,earth		4		
+Earth Embassy	moon	active	16	moon,earth				
+Earth Office	corpera	active	1	earth				
+Earthquake Machine	underworld	active	10	science	tag=science,count=2			Y
+Eccentric Sponsor	prelude	prelude	0					
+EcoTec	prelude2	corporation	0	microbe,plant				
+Ecoline	base	corporation	0	plant				
+Ecological Survey	ares	active	9	science	greeneries=3,all=True,count=3			
+Ecological Zone	base	active	12	animal,plant	greeneries=1,count=1	{"resourcesHere": {}, "per": 2}		
+Ecological Zone:ares	ares	active	11	animal,plant	greeneries=1,count=1	{"resourcesHere": {}, "per": 2}		
+Ecology Experts	prelude	prelude	0	plant,microbe				
+Ecology Research	colonies	automated	21	science,plant,animal,microbe		1		
+Economic Espionage	pathfinders	active	8	earth		{"resourcesHere": {}, "per": 3}		Y
+Economic Help	pathfinders	event	9				venus,moon	
+Election Sponsorship	underworld	prelude	0	crime			turmoil	
+Electro Catapult	corpera	active	17	building	oxygen=8,max=True,count=8	1		Y
+Ender	ceo	ceo	0					Y
+Energy Market	promo	active	3	power				Y
+Energy Saving	base	automated	15	power				
+Energy Tapping	corpera	automated	3	power		-1		
+Envoys From Venus	prelude2	event	1	venus	tag=venus,count=3		turmoil,venus	
+Eos Chasma National Park	base	automated	16	plant,building	temperature=-12,count=-12	1		
+Equatorial Magnetizer	base	active	11	building				Y
+Eris	community	corporation	0	building			ares	Y
+Established Methods	promo	prelude	0					
+Event Analysts	turmoil	active	5	science	party=Scientists			
+Excavate:SP	underworld	standard_project	7					
+Excavator Leasing	underworld	active	8	building				
+Executive Order	community	prelude	0				turmoil	
+Expedition Vehicles	underworld	active	10	science		1		
+Expedition to the Surface - Venus	pathfinders	event	16	venus			venus	
+Experienced Martians	pathfinders	prelude	0				turmoil,pathfinders	
+Experimental Forest	prelude	prelude	0	plant				
+Exploitation Of Venus	underworld	active	6	venus,crime			venus	Y
+Export Convoy	underworld	event	6	space		-1		
+Extractor Balloons	venus	active	21	venus				Y
+Extreme-Cold Fungus	base	active	13	microbe	temperature=-10,max=True,count=-10			Y
+Extremophiles	venus	active	3	venus,microbe	tag=science,count=2	{"resourcesHere": {}, "per": 3}		Y
+Fabricated Scandal	underworld	event	14	crime				
+Factorum	promo	corporation	0	power,building				Y
+Family Connections	underworld	event	12	crime				
+Faraday	ceo	ceo	0					
+Farming	base	automated	16	plant	temperature=4,count=4	2		
+Field-Capped City	promo	automated	29	city,building,power				
+First Lunar Settlement	moon	prelude	0	city,moon			moon	
+Fish	base	active	9	animal	temperature=2,count=2	{"resourcesHere": {}}		Y
+Flat Mars Theory	pathfinders	automated	8	earth	tag=science,count=1,max=True			
+Floater Leasing	colonies	automated	3					
+Floater Prototypes	colonies	event	2	science				
+Floater Technology	colonies	active	7	science				Y
+Floater-Urbanism	pathfinders	active	7	venus	tag=venus,count=4	{"resourcesHere": {}}	venus	Y
+Floating Habs	venus	active	5	venus	tag=science,count=2	{"resourcesHere": {}, "per": 2}		Y
+Floating Refinery	prelude2	active	7	venus			venus	Y
+Floating Trade Hub	prelude2	prelude	0	space				Y
+Flooding	base	event	7			-1		
+Floyd	ceo	ceo	0					Y
+Floyd Continuum	promo	active	4	science				Y
+Focused Organization	prelude2	prelude	0					Y
+Food Factory	base	automated	12	building		1		
+Forced Precipitation	venus	active	8	venus				Y
+Forest Moon (VI)	starwars	automated	15	plant,animal	greeneries=4,all=True,count=4	1		
+Forest Tunnels	underworld	automated	7	plant				
+Free Trade Port	underworld	prelude	0	earth,space			colonies	
+Freyja Biodomes	venus	automated	14	plant,venus	venus=10,count=10	2		
+Friends in High Places	underworld	active	10	crime,earth	tag=earth,count=2			
+Frontier Town	prelude2	automated	11	city,building	party=Mars First		turmoil	
+Fuel Factory	corpera	automated	6	building				
+Fueled Generators	base	automated	1	power,building				
+Fusion Power	base	automated	14	science,power,building	tag=power,count=2			
+GHG Factories	base	automated	11	building				
+GHG Import From Venus	venus	event	23	space,venus				
+GHG Producing Bacteria	base	active	8	science,microbe	oxygen=4,count=4			Y
+GHG Shipment	prelude2	event	3	space	party=Kelvinists		turmoil	
+GMO Contract	turmoil	active	3	microbe,science	party=Greens			
+Gagarin Mobile Base	pathfinders	corporation	0	science				Y
+Gaia	ceo	ceo	0				ares	Y
+Gaia City	underworld	automated	20	plant,building,city				
+Galilean Mining	prelude	prelude	0	jovian				
+Galilean Waystation	colonies	automated	15	space		1		
+Ganymede Colony	base	automated	20	jovian,space,city		{"tag": "jovian"}		
+Ganymede Trading Company	underworld	prelude	0	jovian,space			colonies	
+Gas Trust	underworld	automated	12	crime				
+Gene Repair	corpera	automated	12	science	tag=science,count=3	2		
+Geodesic Tents	moon	automated	13	plant,city,moon				
+Geological Expedition	pathfinders	active	18	mars,science		2		
+Geological Expertise	underworld	prelude	0					
+Geological Survey	ares	active	8	science	greeneries=5,all=True,max=True,count=5			
+Geologist Team	underworld	active	6	science				Y
+Geoscan Satellite	underworld	automated	8	science,space				
+Geothermal Network	underworld	automated	14	building	undergroundTokens=3,count=3	1		
+Geothermal Power	base	automated	11	power,building				
+Giant Ice Asteroid	base	event	36	space				
+Giant Solar Collector	promo	prelude	0	power,space			venus	
+Giant Solar Shade	venus	automated	27	space,venus				
+Giant Space Mirror	base	automated	17	power,space				
+Global Audit	underworld	event	2	earth				
+Gordon	ceo	ceo	0					
+Grand Luna Academy	moon	automated	13	moon				
+Grass	base	automated	11	plant	temperature=-16,count=-16			
+Great Aquifer	prelude	prelude	0					
+Great Dam	base	automated	12	power,building	oceans=4,count=4	1		
+Great Dam:ares	ares	automated	15	power,building	oceans=4,count=4	1		
+Great Dam:promo	promo	automated	15	power,building	oceans=4,count=4	1		
+Great Escarpment Consortium	corpera	automated	6		production=steel,count=1			
+Greenery	base	standard_project	23					
+Greenhouses	base	automated	6	plant,building				
+Greta	ceo	ceo	0					Y
+Grey Market Exploitation	underworld	active	4	crime	corruption=2,count=2			Y
+Guerilla Ecologists	underworld	automated	9	plant	corruption=1,count=1			
+Gyropolis	venus	automated	20	city,building				
+HAL 9000	ceo	ceo	0					Y
+HE3 Fusion Plant	moon	automated	12	power,power,moon	miningRate=2,count=2			
+HE3 Lobbyists	moon	automated	7	moon				
+HE3 Production Quotas	moon	event	10	moon	party=Kelvinists;miningTiles=1,count=1		turmoil	
+HE3 Refinery	moon	active	8	moon				Y
+Habitat 14	moon	automated	5	city,moon				
+Habitat Marte	pathfinders	corporation	0	mars			pathfinders	
+Hackers	corpera	automated	3			-1		
+Hackers:u	underworld	automated	3	crime	corruption=2,count=2	-1		
+Hadesphere	underworld	corporation	0	building			underworld	Y
+Harvest	promo	event	4	plant	greeneries=3,count=3			
+Heat Trappers	base	automated	6	power,building		-1		
+Heather	base	automated	6	plant	temperature=-14,count=-14			
+Heavy Duty Rovers	moon	automated	12					
+Heavy Taxation	colonies	automated	3	earth	tag=earth,count=2	-1		
+Hecate Speditions	underworld	corporation	0	earth,space			colonies	
+Helion	base	corporation	0	space				
+Heliostat Mirror Array	moon	automated	10	power				
+Henkei Genetics	underworld	corporation	0	microbe		{"resourcesHere": {}, "per": 3}	underworld	Y
+Herbivores	base	active	12	animal	oxygen=8,count=8	{"resourcesHere": {}, "per": 2}		
+Hermetic Order of Mars	promo	automated	10		oxygen=4,max=True,count=4			
+Hi-Tech Lab	promo	active	17	science,building		1		Y
+High Circles	prelude2	prelude	0	earth			turmoil	
+High Temp. Superconductors	pathfinders	active	10	power,science	party=Kelvinists		turmoil	
+Hired Raiders	corpera	event	1					
+Hired Raiders:u	underworld	event	1	crime				
+Homeostasis Bureau	promo	active	16	building				
+Hospitals	promo	active	8	building		1		Y
+Hostile Takeover	moon	event	26	city,moon	habitatRate=2,count=2;miningRate=4,count=4			
+House Printing	prelude	automated	10	building		1		
+Huan	ceo	ceo	0				colonies	Y
+Huge Asteroid	prelude	prelude	0					
+Huygens Observatory	pathfinders	automated	27	science,space		1	colonies	
+Hydrogen Bombardment	pathfinders	prelude	0	space,venus			venus	
+Hydrogen Processing Plant	pathfinders	automated	9	building,power	oxygen=3,count=3	-1		
+Hydrogen to Venus	venus	event	11	space				
+Hypersensitive Silicon Chip Factory	moon	automated	11	building	miningTiles=2,all=True,count=2			
+Hyperspace Drive Prototype	underworld	automated	11	science,space	tag=science,count=3			
+Ice Asteroid	base	event	23	space				
+Ice Cap Melting	base	event	5		temperature=2,count=2			
+Ice Moon Colony	colonies	automated	23	space				
+Icy Impactors	promo	active	15	space				Y
+Immigrant City	base	active	13	city,building				
+Immigration Shuttles	base	automated	31	earth,space		{"cities": {}, "all": true, "per": 3}		
+Impactor Swarm	colonies	event	11	space	tag=jovian,count=2			
+Import of Advanced GHG	base	event	9	earth,space				
+Imported GHG	base	event	7	earth,space				
+Imported Heavy Machinery	underworld	automated	9	earth,space				
+Imported Hydrogen	base	event	16	earth,space				
+Imported Nitrogen	base	event	23	earth,space				
+Imported Nutrients	promo	event	14	earth,space				
+Improved Moon Concrete	moon	active	12	moon				
+Incite	community	corporation	0	science			turmoil	
+Indentured Workers	corpera	event	0			-1		
+Induced Tremor	underworld	event	5					
+Industrial Center	corpera	active	4	building				Y
+Industrial Center:ares	ares	active	4	building				Y
+Industrial Complex	prelude2	prelude	0	building				
+Industrial Microbes	base	automated	12	microbe,building				
+Infrastructure Overload	underworld	automated	7	power,crime		-1		
+Ingrid	ceo	ceo	0					Y
+Inherited Fortune	underworld	prelude	0	crime				
+Insects	base	automated	9	microbe	oxygen=6,count=6			
+Insulation	base	automated	2					
+Interplanetary Cinematics	base	corporation	0	building				
+Interplanetary Colony Ship	colonies	event	12	space,earth				
+Interplanetary Trade	promo	automated	27	space		1		
+Interplanetary Transport	pathfinders	automated	15	earth,jovian,space		1		
+Interstellar Colony Ship	corpera	event	24	earth,space	tag=science,count=5	4		
+Intragen Sanctuary Headquarters	moon	corporation	0	animal,moon		{"resourcesHere": {}, "per": 2}	moon	
+Invention Contest	corpera	event	2	science				
+Inventors' Guild	corpera	active	9	science				Y
+Inventrix	base	corporation	0	science				
+Investigative Journalism	underworld	active	3	earth		{"resourcesHere": {}}		Y
+Investment Loan	corpera	event	3	earth				
+Investor Plaza	underworld	prelude	0	earth,city				
+Io Mining Industries	corpera	automated	41	jovian,space		{"tag": "jovian"}		
+Io Research Outpost	prelude	prelude	0	jovian,science				
+Io Sulphur Research	venus	automated	17	science,jovian		2		
+Iron Extraction Center	moon	automated	10	building				
+Ironworks	base	active	11	building				Y
+Ishtar Expedition	prelude2	event	6	venus	venus=10,count=10		venus	
+Ishtar Mining	venus	automated	5	venus	venus=8,count=8			
+Jansson	ceo	ceo	0					Y
+Jenson-Boyle & Co	underworld	corporation	0	crime			underworld	Y
+Jet Stream Microscrappers	venus	active	12	venus				Y
+Jovian Embassy	promo	automated	14	jovian,building		1		
+Jovian Envoys	prelude2	event	2		tag=jovian,count=2		turmoil	
+Jovian Lanterns	colonies	active	20	jovian	tag=jovian	{"resourcesHere": {}, "per": 2}		Y
+Junk Ventures	community	corporation	0					Y
+Jupiter Floating Station	colonies	active	9	jovian	tag=science,count=3	1		Y
+Kaguya Tech	promo	automated	10	city,plant				
+Karen	ceo	ceo	0				prelude	Y
+Kelp Farming	base	automated	17	plant	oceans=6,count=6	1		
+Keplertec	underworld	corporation	0	jovian,space			underworld	Y
+Kickstarter	pathfinders	automated	12	clone				
+Kingdom of Tauraro	underworld	corporation	0	city		-2		
+Kuiper Cooperative	promo	corporation	0	space,space				Y
+L.T.F. Headquarters	moon	automated	31	space			colonies	
+L.T.F. Privileges	moon	active	21	moon				
+L1 Trade Terminal	prelude2	active	25	space		2	colonies	
+Labor Trafficking	underworld	active	6	space,crime	corruption=2,count=2	-2		
+Lagrange Observatory	corpera	automated	9	science,space		1		
+Lake Marineris	base	automated	18		temperature=0,count=0	2		
+Lakefront Resorts	turmoil	corporation	0	building				
+Land Claim	corpera	event	1					
+Landfill	underworld	automated	2	building		-2		
+Large Convoy	base	event	36	earth,space		2		
+Last Resort Ingenuity	pathfinders	event	4					
+Lava Flows	base	event	18					
+Lava Flows:ares	ares	event	18					
+Lava Tube Settlement	prelude	automated	15	building,city				
+Law Suit	promo	event	2	earth		special		
+Lichen	base	automated	7	plant	temperature=-24,count=-24			
+Lightning Harvest	corpera	automated	8	power	tag=science,count=3	1		
+Livestock	base	active	13	animal	oxygen=9,count=9	{"resourcesHere": {}}		Y
+Loan	prelude	prelude	0					
+Lobby Halls	pathfinders	automated	11	clone,building			turmoil	
+Lobbying Network	underworld	automated	5	earth				
+Local Heat Trapping	base	event	1					
+Local Shading	venus	active	4	venus				Y
+Lowell	ceo	ceo	0	wild				Y
+Luna Archives	moon	active	13	science,moon				Y
+Luna Conference	moon	event	5	science,moon	party=Scientists		turmoil	
+Luna Ecumenopolis	moon	automated	35	city,city,moon				
+Luna First Incorporated	moon	corporation	0	moon			moon	
+Luna Governor	colonies	automated	4	earth,earth	tag=earth,count=3			
+Luna Hyperloop Corporation	moon	corporation	0	moon,building		{"moon": {"road": {}}, "all": true}	moon	Y
+Luna Metropolis	venus	automated	21	city,space,earth		2		
+Luna Mining Hub	moon	automated	23	building	miningRate=5,count=5	{"moon": {"mine": {}}, "nextToThis": {}, "each": 2}		
+Luna Political Institute	moon	active	6	moon,earth	tag=moon,count=2		turmoil	Y
+Luna Project Office	moon	automated	4	science	tag=science,count=2			
+Luna Resort	moon	automated	11	moon	habitatTiles=2,all=True,count=2			
+Luna Senate	moon	automated	32	moon,moon	tag=moon,count=3	{"tag": "moon"}		
+Luna Staging Station	moon	automated	12	moon,building	logisticRate=2,count=2			
+Luna Trade Federation	moon	corporation	0	moon,space			moon	
+Luna Trade Station	moon	active	10	moon,moon,space				Y
+Luna Train Station	moon	automated	24	building	logisticRate=5,count=5	{"moon": {"road": {}}, "nextToThis": {}, "each": 2}		
+Lunar Beam	base	automated	13	earth,power				
+Lunar Dust Processing Plant	moon	active	6	building				
+Lunar Embassy	pathfinders	automated	28	earth,mars,city,space		2		
+Lunar Exports	colonies	automated	19	earth,space				
+Lunar Habitat	moon	standard_project	22					
+Lunar Habitat (var. 1)	moon	standard_project	23					
+Lunar Habitat (var. 2)	moon	standard_project	26					
+Lunar Industry Complex	moon	automated	28	power,building				
+Lunar Mine	moon	standard_project	20					
+Lunar Mine (var. 1)	moon	standard_project	21					
+Lunar Mine (var. 2)	moon	standard_project	24					
+Lunar Mine Urbanization	moon	event	8	moon,building	miningTiles=1,count=1			
+Lunar Mining	colonies	automated	11	earth				
+Lunar Observation Post	moon	active	7	science,science		{"resourcesHere": {}, "per": 3}		Y
+Lunar Planning Office	moon	prelude	0	moon,building			moon	
+Lunar Security Stations	moon	active	9	moon	roadTiles=3,all=True,count=3			
+Lunar Steel	moon	active	5	moon				
+Lunar Trade Fleet	moon	automated	8	moon,space	production=titanium,count=2			
+Luxury Estate	pathfinders	automated	12	earth,mars,building	oxygen=7,count=7			
+Luxury Foods	venus	automated	8		tag=venus;tag=earth;tag=jovian	2		
+Magnetic Field Dome	base	automated	5	building				
+Magnetic Field Generators	base	automated	20	building				
+Magnetic Field Generators:ares	ares	automated	22	building				
+Magnetic Field Generators:promo	promo	automated	22	building				
+Magnetic Shield	promo	automated	24	space	tag=power,count=3			
+Main Belt Asteroids	prelude2	prelude	0	space		{"resourcesHere": {}, "per": 2}		Y
+Man-made Volcano	underworld	automated	26	power				
+Mangrove	base	automated	12	plant	temperature=4,count=4	1		
+Manutech	venus	corporation	0	building				
+Mare Imbrium Mine	moon	automated	19	moon,building				
+Mare Nectaris Mine	moon	automated	14	moon,building				
+Mare Nubium Mine	moon	automated	17	moon,building				
+Mare Serenitatis Mine	moon	automated	21	moon,building				
+Maria	ceo	ceo	0				colonies	Y
+Market Manipulation	colonies	event	1	earth				
+Marketing Experts	ares	active	5	earth				
+Mars Direct	pathfinders	corporation	0	mars			pathfinders	
+Mars Maths	pathfinders	corporation	0	science				Y
+Mars Nomads	promo	active	13					Y
+Mars University	corpera	active	8	science,building		1		
+Martian Culture	pathfinders	active	11	mars,mars	tag=mars,count=2,all=True	{"resourcesHere": {}, "per": 2}		Y
+Martian Dust Processing Plant	pathfinders	automated	15	mars,building				
+Martian Embassy	moon	automated	11	moon,mars			pathfinders	
+Martian Express	underworld	active	5		cities=1,all=True,count=1	1		Y
+Martian Industries	prelude	prelude	0	building				
+Martian Insurance Group	pathfinders	corporation	0	mars			pathfinders	
+Martian Lumber Corp	promo	active	6	building,plant	greeneries=2,count=2			
+Martian Media Center	turmoil	active	7	building	party=Mars First			Y
+Martian Monuments	pathfinders	automated	10	mars,building	cities=1,text=ON MARS,count=1			
+Martian Nature Wonders	pathfinders	automated	13	mars		2		
+Martian Rails	base	active	13	building				Y
+Martian Repository	pathfinders	active	12	mars,mars,building		{"resourcesHere": {}, "per": 3}		
+Martian Survey	prelude	event	9	science	oxygen=4,max=True,count=4	1		
+Martian Zoo	colonies	active	12	animal,building	cities=2,all=True,count=2	1		Y
+Mass Converter	corpera	active	8	science,power	tag=science,count=5			
+Maxwell Base	venus	active	18	city,venus	venus=12,count=12	3		Y
+Meat Industry	promo	active	5	building				
+Media Archives	corpera	automated	8	earth				
+Media Frenzy	underworld	event	6	earth				
+Media Group	corpera	active	6	earth				
+Medical Lab	corpera	automated	13	science,building		1		
+Meltworks	promo	active	4	building				Y
+Mercenary Squad	underworld	event	1	crime	corruption=1,count=1			
+Mercurian Alloys	promo	active	3	space	tag=science,count=2			
+Merger	promo	prelude	0					
+Metal-Rich Asteroid	prelude	prelude	0					
+Metallic Asteroid	ares	event	13	space				
+Metals Company	prelude	prelude	0					
+Methane From Titan	base	automated	28	jovian,space	oxygen=2,count=2	2		
+Micro-Geodesics	underworld	active	8	microbe,plant				Y
+Micro-Mills	base	automated	3					
+Microbiology Patents	pathfinders	active	6	mars,microbe				
+Microgravimetry	underworld	active	5	power,science		1		Y
+Microgravity Nutrition	prelude2	automated	11	microbe,plant		1	colonies	
+Microprobing Technology	underworld	automated	8	science	tag=science			
+Microsingularity Plant	moon	automated	10	power	habitatTiles=2,all=True,count=2			
+Midas	community	corporation	0					
+Mind Set Mars	pathfinders	corporation	0				turmoil	Y
+Mine	corpera	automated	4	building				
+Mineral Deposit	corpera	event	5					
+Mining Area	corpera	automated	4	building				
+Mining Area:ares	ares	automated	4	building				
+Mining Colony	colonies	automated	20	space				
+Mining Complex	moon	prelude	0	moon			moon	
+Mining Expedition	base	event	12					
+Mining Guild	base	corporation	0	building,building				
+Mining Market Insider	underworld	active	5	earth				Y
+Mining Operations	prelude	prelude	0	building				
+Mining Quota	venus	automated	5	building	tag=venus;tag=earth;tag=jovian			
+Mining Rights	base	automated	9	building				
+Mining Rights:ares	ares	automated	9	building				
+Mining Robots Manuf. Center	moon	automated	12	science,building				
+Minority Refuge	colonies	automated	5	space				
+Miranda Resort	corpera	automated	12	jovian,space		1		
+Mohole	prelude	prelude	0	building				
+Mohole Area	base	automated	20	building				
+Mohole Area:ares	ares	automated	20	building				
+Mohole Excavation	prelude	prelude	0	building				
+Mohole Lake	promo	active	31	building				Y
+Molecular Printing	colonies	automated	11	science		1		
+Momentum Virium Habitat	moon	automated	23	city,space				
+Monopoly	underworld	active	8	crime	corruption=2,count=2	-2		Y
+Mons Insurance	promo	corporation	0					
+Moon Tether	moon	active	18	moon,space	tag=space,count=6	1		
+Mooncrate Block Factory	moon	active	8	building	miningTiles=1,all=True,count=1			
+Mooncrate Convoys To Mars	moon	event	13		party=Mars First		turmoil	
+Morning Star Inc.	venus	corporation	0	venus			venus	
+Moss	base	automated	4	plant	oceans=3,count=3			
+Museum of Early Colonisation	pathfinders	automated	20	building,mars	oceans=1,count=1;cities=1,all=True,count=1;greeneries=1,all=True,count=1			
+Musk	ceo	ceo	0					Y
+Nanofoundry	underworld	automated	18	power,science	tag=science,count=2	2		
+Nanotech Industries	moon	corporation	0	science,moon		{"resourcesHere": {}, "per": 2}	moon	Y
+Naomi	ceo	ceo	0				colonies	Y
+Narrative Spin	underworld	event	5	crime	tag=earth,count=1	-1		
+Natural Preserve	base	automated	9	science,building	oxygen=4,max=True,count=4	1		
+Natural Preserve:ares	ares	automated	9	science,building	oxygen=4,max=True,count=4	1		
+Neil	ceo	ceo	0				moon	Y
+Neptunian Power Consultants	promo	active	14	power		{"resourcesHere": {}}		
+Neutralizer Factory	venus	automated	7	venus	venus=10,count=10			
+Neutrinograph	underworld	automated	14	science	tag=science,count=5	2		
+New Colony Planning Initiatives	moon	automated	6	moon	habitatRate=2,count=2			
+New Holland	promo	automated	20	city,building	cities=4,all=True,count=4			
+New Partner	promo	prelude	0					
+New Venice	pathfinders	automated	21	mars,power,building,city	oceans=3,count=3			
+Nightclubs	underworld	automated	10	building,crime	cities=1,count=1			
+Nirgal Enterprises	prelude2	corporation	0	power,plant,building				
+Nitrite Reducing Bacteria	base	active	11	microbe				Y
+Nitrogen Shipment	prelude	prelude	0					
+Nitrogen from Titan	colonies	automated	25	jovian,space		1		
+Nitrogen-Rich Asteroid	base	event	31	space				
+Nitrophilic Moss	base	automated	8	plant	oceans=3,count=3			
+Nobel Labs	pathfinders	active	8	science	tag=science,count=4			Y
+Nobel Prize	prelude2	prelude	0	wild		2		
+Noctis City	base	automated	18	city,building				
+Noctis Farming	base	automated	10	plant,building	temperature=-20,count=-20	1		
+Nuclear Power	base	automated	10	power,building				
+Nuclear Zone	base	automated	10	earth		-2		
+Nuclear Zone:ares	ares	automated	11	earth		-2		
+Ocean City	ares	automated	18	city,building	oceans=6,count=6			
+Ocean Farm	ares	automated	15	plant,building	oceans=4,count=4			
+Ocean Sanctuary	ares	active	9	animal	oceans=5,count=5	{"resourcesHere": {}}		
+Odyssey	pathfinders	corporation	0					Y
+Off-World City Living	moon	automated	35	city,space		{"cities": {}, "all": true, "per": 3}		
+Off-World Tax Haven	underworld	automated	8	space,crime	corruption=2,count=2	-1		
+Old Mining Colony	prelude2	prelude	0	space			colonies	
+Old World Mafia	underworld	automated	11	earth,crime				
+Olympus Conference	corpera	active	10	science,earth,building		1		
+Omnicourt	venus	automated	11	building	tag=venus;tag=earth;tag=jovian			
+Open City	base	automated	23	city,building	oxygen=12,count=12	1		
+Optimal Aerobraking	base	active	7	space				
+Orbital Cleanup	promo	active	14	earth,space		2		Y
+Orbital Construction Yard	prelude	prelude	0	space				
+Orbital Laboratories	pathfinders	automated	18	science,plant,space				
+Orbital Laser Drill	underworld	automated	15	science,space	tag=science,count=2	1		
+Orbital Power Grid	moon	automated	19	power,space		1		
+Orbital Reflectors	venus	automated	26	venus,space				
+Ore Processor	base	active	13	building				Y
+Oscar	ceo	ceo	0				turmoil	Y
+Oumuamua Type Object Survey	pathfinders	automated	20	space,science	tag=space;tag=science			
+Outdoor Sports	promo	automated	8		cities=1,all=True,nextTo=True,count=1;oceans=1,count=1	1		
+Ozone Generators	pathfinders	active	14	mars,space	oxygen=6,count=6			Y
+PR Office	turmoil	automated	7	earth	party=Unity			
+Palladin Shipping	prelude2	corporation	0	space				Y
+Parliament Hall	turmoil	automated	8	building	party=Mars First	1		
+Patent Manipulation	underworld	event	7	crime	corruption=1,count=1	-2		
+Penguins	promo	active	7	animal	oceans=8,count=8	{"resourcesHere": {}}		Y
+Permafrost Extraction	base	event	8		temperature=-8,count=-8			
+Peroxide Power	base	automated	7	power,building				
+Personal Agenda	pathfinders	prelude	0					
+Personal Spacecruiser	underworld	active	12	crime,space				Y
+Petra	ceo	ceo	0				turmoil	Y
+Pets	base	active	10	earth,animal		{"resourcesHere": {}, "per": 2}		
+Pharmacy Union	promo	corporation	0	microbe,microbe				
+Philares	promo	corporation	0	building				
+PhoboLog	base	corporation	0	space				
+Phobos Space Haven	base	automated	25	space,city		3		
+Physics Complex	corpera	active	12	science,building		{"resourcesHere": {}, "each": 2}		Y
+Pioneer Settlement	colonies	automated	13	space	colonies=1,max=True,count=1	2		
+Planetary Alliance	prelude2	prelude	0	earth,jovian,venus			venus	
+Planetary Rights Buyout	underworld	event	28	crime,crime	corruption=5,count=5	-3		
+Plant Tax	underworld	event	7					
+Plantation	base	automated	15	plant	tag=science,count=2			
+Playwrights	community	corporation	0	power				Y
+Point Luna	prelude	corporation	0	space,earth				
+Polar Industries	prelude	prelude	0	building				
+Polaris	pathfinders	corporation	0	space				
+PolderTECH Dutch	promo	corporation	0	earth				
+Political Alliance	turmoil	event	4		partyLeader=2,count=2			
+Political Uprising	community	prelude	0				turmoil	
+Pollinators	pathfinders	active	19	plant,animal	tag=plant,count=3	{"resourcesHere": {}}		Y
+Polyphemos	colonies	corporation	0					
+Poseidon	colonies	corporation	0				colonies	
+Potatoes	promo	automated	2	plant				
+Power Generation	prelude	prelude	0	power				
+Power Grid	base	automated	18	power				
+Power Infrastructure	corpera	active	4	power,building				Y
+Power Plant	base	automated	4	power,building				
+Power Plant:Pathfinders	pathfinders	automated	13	mars,power,building				
+Power Plant:SP	base	standard_project	11					
+Power Supply Consortium	corpera	automated	5	power	tag=power,count=2			
+Predators	base	active	14	animal	oxygen=11,count=11	{"resourcesHere": {}}		Y
+Prefabrication of Human Habitats	pathfinders	active	8	building,city	production=steel,count=1			
+Preliminary Darkside	moon	event	13	moon				
+Preservation Program	prelude2	prelude	0					
+Price Wars	underworld	event	1		corruption=2,count=2	-1		
+Pride of the Earth Arkship	moon	active	22	science,science,space	tag=science;tag=space,count=2	{"resourcesHere": {}}		Y
+Pristar	turmoil	corporation	0			{"resourcesHere": {}}		
+Private Investigator	underworld	event	4			special		
+Private Military Contractor	underworld	active	14	jovian,space				Y
+Private Resorts	underworld	automated	9	building	oceans=3,count=3			
+Private Security	pathfinders	active	8	earth				
+Processor Factory	moon	active	8	moon,building		{"resourcesHere": {}, "per": 3}		Y
+Productive Outpost	colonies	automated	0					
+Project Eden	prelude2	prelude	0	city,plant				
+Project Inspection	promo	event	0					
+Project Workshop	community	corporation	0	earth				Y
+Prospecting	underworld	prelude	0	space			colonies	
+Protected Growth	promo	event	2	plant	oxygen=7,max=True,count=7			
+Protected Habitats	corpera	active	5					
+Protected Valley	base	automated	23	plant,building				
+Psychrophiles	prelude	active	2	microbe	temperature=-20,max=True,count=-20			Y
+Public Baths	promo	automated	6	building	oceans=6,count=6	1		
+Public Celebrations	turmoil	event	8		chairman=True	2		
+Public Plans	promo	event	7			1		
+Public Spaceline	underworld	automated	18	earth,earth,jovian,jovian,venus,venus,mars,mars	tag=space,count=5		venus,pathfinders	
+Public Sponsored Grant	pathfinders	event	6		party=Scientists		turmoil	
+Quantum Communications	colonies	automated	8		tag=science,count=4	1		
+Quantum Extractor	corpera	active	13	science,power	tag=science,count=4			
+Quill	ceo	ceo	0				venus	Y
+Racketeering	underworld	automated	5	crime	corruption=1,count=1	-1		
+Rad-Chem Factory	base	automated	8	building				
+Rad-Suits	corpera	automated	6		cities=2,all=True,count=2	1		
+Rare-Earth Elements	pathfinders	automated	5	earth,mars				
+Recession	prelude2	prelude	0					
+Reckless Detonation	underworld	event	1	crime	corruption=2,count=2			
+Recruitment	turmoil	event	2					
+Recyclon	promo	corporation	0	microbe,building				
+Red Appeasement	prelude2	event	0		party=Reds		turmoil	
+Red City	pathfinders	automated	21	city,building	party=Reds	special	turmoil	
+Red Ships	promo	active	2		oxygen=4,count=4			Y
+Red Spot Observatory	colonies	active	17	jovian,science	tag=science,count=3	2		Y
+Red Tourism Wave	turmoil	event	3	earth	party=Reds			
+Refugee Camps	colonies	active	10	earth		{"resourcesHere": {}}		Y
+Rego Plastics	promo	active	10	building		1		
+Regolith Eaters	base	active	13	science,microbe				Y
+Release of Inert Gases	base	event	14					
+Research	corpera	automated	11	science,science		1		
+Research & Development Hub	underworld	active	14	science,building		{"resourcesHere": {}, "per": 3}		
+Research Colony	colonies	automated	20	space,science				
+Research Coordination	prelude	automated	4	wild				
+Research Grant	community	prelude	0	science,science				
+Research Grant:Pathfinders	pathfinders	prelude	0	science,science				
+Research Network	prelude	prelude	0	wild				
+Research Outpost	base	active	18	science,city,building				
+Restricted Area	corpera	active	11	science				Y
+Restricted Area:ares	ares	active	11	science				Y
+Return to Abandoned Technology	pathfinders	event	4	mars				
+Revolting Colonists	moon	event	3	moon	habitatRate=4,count=4			
+Rey ... Skywalker?! (IX)	starwars	automated	8	building		-2		
+Rich Deposits	pathfinders	automated	12		tag=science,count=2			
+Rim Freighters	colonies	active	4	space				
+Ringcom	pathfinders	corporation	0	jovian				
+Rise To Power	prelude2	prelude	0				turmoil	
+Road Infrastructure	moon	standard_project	18					
+Road Infrastructure (var. 1)	moon	standard_project	19					
+Road Infrastructure (var. 2)	moon	standard_project	21					
+Road Piracy	moon	event	10	moon	logisticRate=3,count=3			
+Robin Haulings	pathfinders	corporation	0	mars,venus			venus,pathfinders	Y
+Robinson Industries	prelude	corporation	0					Y
+Robot Moles	underworld	automated	8	building				
+Robot Pollinators	promo	automated	9		oxygen=4,count=4			
+Robotic Workforce	corpera	automated	9	science				
+Rogers	ceo	ceo	0				venus	Y
+Rotator Impacts	venus	active	6	space	venus=14,max=True,count=14			Y
+Rover Construction	base	active	8	building		1		
+Rover Drivers Union	moon	automated	16	moon	logisticRate=2,count=2			
+Rust Eating Bacteria	moon	active	7	microbe		{"resourcesHere": {}, "per": 3}		Y
+Ryu	ceo	ceo	0					Y
+SF Memorial	prelude	automated	7	building		1		
+Sabotage	corpera	event	1					
+Sagitta Frontier Services	prelude2	corporation	0					
+Satellites	corpera	automated	10	space				
+Saturn Surfing	promo	active	13	jovian,earth		1		Y
+Saturn Systems	corpera	corporation	0	jovian				
+Scapegoat	underworld	event	5	crime				
+Search For Life	base	active	3	science	oxygen=6,max=True,count=6	special		Y
+Search for Life Underground	underworld	active	6	science	temperature=-18,max=True,count=-18	special		Y
+Secret Labs	pathfinders	automated	21	jovian,building,space	tag=science;tag=jovian	1		
+Secret Research	underworld	prelude	0	science				
+Security Fleet	corpera	active	12	space		{"resourcesHere": {}}		Y
+Self-Sufficient Settlement	prelude	prelude	0	building,city				
+Self-replicating Robots	promo	active	7		tag=science,count=2			Y
+Sell Patents	base	standard_project	0					Y
+Septem Tribus	turmoil	corporation	0	wild			turmoil	Y
+Server Sabotage	underworld	event	9	crime				
+Shara	ceo	ceo	0	clone,clone			pathfinders	Y
+Shipment to Earth	promo	event	17	space				
+Shuttles	base	active	10	space	oxygen=5,count=5	1		
+Sinus Iridum Road Network	moon	automated	15	moon				
+Sister Planet Support	venus	automated	7	venus,earth	tag=venus;tag=earth			
+Sky Docks	colonies	active	18	space,earth	tag=earth,count=2	2		
+Small Animals	base	active	6	animal	oxygen=6,count=6	{"resourcesHere": {}, "per": 2}		Y
+Small Asteroid	promo	event	10	space				
+Small Comet	pathfinders	event	32	mars,space				
+Small Duty Rovers	moon	automated	9	moon,space				
+Small Open Pit Mine	pathfinders	automated	10	building				
+Smelting Plant	prelude	prelude	0	building				
+Snow Algae	promo	automated	12	plant	oceans=2,count=2			
+Social Events	pathfinders	event	18	earth,mars				
+Society Support	prelude	prelude	0					
+Soil Bacteria	prelude2	prelude	0	microbe				
+Soil Detoxification	pathfinders	active	10	plant,science	party=Greens		turmoil	
+Soil Enrichment	promo	event	6	microbe,plant				
+Soil Export	underworld	automated	3	venus,space		-1	venus	
+Soil Factory	base	automated	9	building		1		
+Soil Studies	prelude2	event	13	microbe,plant	temperature=-4,max=True,count=-4		venus,colonies	
+SolBank	pathfinders	corporation	0					
+Solar Farm	ares	automated	12	power,building				
+Solar Logistics	promo	active	20	earth,space		1		
+Solar Panel Foundry	moon	active	11	power,moon,building				Y
+Solar Power	base	automated	11	power,building		1		
+Solar Probe	colonies	event	9	space,science		1		
+Solar Reflectors	colonies	automated	23	space				
+Solar Storm	pathfinders	event	12	space				
+Solar Wind Power	base	automated	11	science,space,power				
+Solarnet	venus	automated	7		tag=venus;tag=earth;tag=jovian	1		
+Solarpedia	pathfinders	active	12	space	tag=venus;tag=earth;tag=mars;tag=jovian	{"resourcesHere": {}, "per": 6}	venus	Y
+Soletta	base	automated	35	space				
+Soylent Seedling Systems	pathfinders	corporation	0	science,plant				
+Space Debris Cleaning Operation	pathfinders	event	7	mars,space	tag=space,count=4,all=True			
+Space Elevator	corpera	active	27	space,building		2		Y
+Space Hotels	prelude	automated	12	space,earth	tag=earth,count=2			
+Space Lanes	prelude2	prelude	0	space				
+Space Mirrors	base	active	3	power,space				Y
+Space Port	colonies	automated	22	city,building	colonies=1,count=1			
+Space Port Colony	colonies	automated	27	space	colonies=1,count=1	{"colonies": {"colonies": {}}, "all": true, "per": 2}		
+Space Privateers	underworld	active	10	crime,space	corruption=3,count=3	-2		Y
+Space Relay	pathfinders	active	13	space,jovian				
+Space Station	corpera	active	10	space		1		
+Space Wargames	underworld	active	25	jovian,space		{"tag": "jovian"}		Y
+Special Design	base	event	4	science				
+Special Permit	prelude2	event	5	plant	party=Greens		turmoil	
+Specialized Settlement	pathfinders	automated	20	city,building,mars				
+Sphere Habitats	moon	automated	14	city,moon				
+Spin-Inducing Asteroid	venus	event	16	space	venus=10,max=True,count=10			
+Spin-off Department	colonies	active	10	building				
+Spire	prelude2	corporation	0	city,earth				
+Splice	promo	corporation	0	microbe				
+Sponsored Academies	venus	automated	9	earth,science		1		
+Sponsored Mohole	turmoil	automated	5	building	party=Kelvinists			
+Sponsoring Nation	prelude2	automated	21	earth	tag=earth,count=4		turmoil	
+Sponsors	corpera	automated	6	earth				
+St. Joseph of Cupertino Mission	promo	active	7			special		Y
+Staged Protests	underworld	event	6	crime	corruption=1,count=1			
+Staging Station "Behemoth"	moon	automated	24	space			colonies	
+Standard Technology	corpera	active	6	science				
+Standard Technology:u	underworld	active	6	science				Y
+Stanford Torus	promo	automated	12	space,city		2		
+Star Vegas	underworld	automated	32	crime,space,city	cities=3,all=True,count=3			
+Static Harvesting	promo	automated	5	power	oceans=3,max=True,count=3			
+Steel Market Monopolists	moon	active	15		miningRate=3,count=3			Y
+Steelaris	pathfinders	corporation	0	building,city				
+Steelworks	base	active	15	building				Y
+Stefan	ceo	ceo	0					Y
+Stem Field Subsidies	underworld	active	10	science				Y
+Sterling Vents	promo	automated	5	power,building		1		
+Sting Operation	underworld	event	14	earth		special		
+Stormcraft Incorporated	colonies	corporation	0	jovian				Y
+Strategic Base Planning	promo	prelude	0	city,building,space			colonies	
+Stratopolis	venus	active	22	city,venus	tag=science,count=2	{"resourcesHere": {}, "per": 3}		Y
+Stratospheric Birds	venus	active	12	venus,animal	venus=12,count=12	{"resourcesHere": {}}		Y
+Stratospheric Expedition	prelude2	event	12	venus,space		1	venus	
+Strip Mine	base	automated	25	building				
+Sub-Crust Measurements	promo	active	20	science,building,earth	tag=science,count=2	2		Y
+Sub-zero Salt Fish	colonies	active	5	animal	temperature=-6,count=-6	{"resourcesHere": {}, "per": 2}		Y
+Subnautic Pirates	underworld	event	1	crime	undergroundTokens=1,count=1;corruption=1,count=1			
+Subterranean Habitats	moon	active	12	moon				
+Subterranean Reservoir	base	event	11					
+Subterranean Sea	underworld	automated	10	building				
+Suitable Infrastructure	prelude2	prelude	0	building				
+Sulphur Exports	venus	automated	21	venus,space				
+Sulphur-Eating Bacteria	venus	active	6	venus,microbe	venus=6,count=6			Y
+Summit Logistics	prelude2	automated	10	building,space	party=Scientists		turmoil	
+Supercapacitors	promo	active	4	power,building				
+Supermarkets	promo	automated	9		cities=2,all=True,count=2	1		
+Supplier	prelude	prelude	0	power				
+Supply Drop	prelude	prelude	0					
+Supported Research	turmoil	automated	3	science	party=Scientists			
+Survey Mission	pathfinders	prelude	0	mars				
+Symbiotic Fungus	base	active	4	microbe	temperature=-14,count=-14			Y
+Syndicate Pirate Raids	moon	event	8	space			colonies	
+Takonda Castle (VII)	starwars	automated	2	power,plant				
+Tardigrades	corpera	active	4	microbe		{"resourcesHere": {}, "per": 4}		Y
+Tate	ceo	ceo	0					Y
+Technology Demonstration	corpera	event	5	science,space				
+Tectonic Stress Power	base	automated	18	power,building	tag=science,count=2	1		
+Tempest Consultancy	moon	corporation	0	moon			turmoil,moon	Y
+Teractor	corpera	corporation	0	earth				
+TerraLabs Research	turmoil	corporation	0	science,earth				
+Terraforming Contract	venus	automated	8	earth	tr=25,count=25			
+Terraforming Control Station	pathfinders	active	18	venus,mars,space			venus	
+Terraforming Deal	prelude2	prelude	0	earth				
+Terraforming Ganymede	corpera	automated	33	jovian,space		2		
+Terraforming Robots	pathfinders	active	10	science	tag=science,count=4	{"resourcesHere": {}}		
+Teslaract	promo	active	14	power,building				Y
+Tharsis Republic	base	corporation	0	building				
+The Archaic Foundation Institute	moon	corporation	0	moon,moon			moon	Y
+The Darkside of The Moon Syndicate	moon	corporation	0	moon			moon	Y
+The Grand Luna Capital Group	moon	corporation	0	city,moon		special	moon	
+The New Space Race	pathfinders	prelude	0	science,earth			turmoil	
+The Womb	moon	automated	16	city,moon				
+Thermophiles	venus	active	9	venus,microbe	venus=6,count=6			Y
+Think Tank	pathfinders	active	12	mars,venus,science			venus	Y
+Thiolava Vents	underworld	active	13	microbe	oceans=1,count=1	{"resourcesHere": {}, "per": 3}		
+ThorGate	base	corporation	0	power				
+Thorium Rush	moon	event	39	moon,building				
+Titan Air-scrapping	colonies	active	21	jovian		2		Y
+Titan Floating Launch-pad	colonies	active	18	jovian		1		Y
+Titan Manufacturing Colony	underworld	active	18	jovian,space,building				Y
+Titan Shuttles	colonies	active	23	jovian,space		1		Y
+Titanium Extraction Center	moon	automated	14	building				
+Titanium Market Monopolists	moon	active	21		miningRate=3,count=3			Y
+Titanium Mine	corpera	automated	7	building				
+Toll Station	corpera	automated	12	space				
+Tool with the First Order (VIII)	starwars	automated	5	space				
+Topsoil Contract	promo	active	8	microbe,earth				
+Tosche Station (IV)	starwars	active	5	power,plant				Y
+Towing A Comet	base	event	23	space				
+Trade Advance	community	prelude	0	earth			colonies	
+Trade Embargo (I)	starwars	event	4	space			colonies	
+Trade Envoys	colonies	active	6					
+Trading Colony	colonies	active	18	space				
+Trans-Neptune Probe	corpera	automated	6	science,space		1		
+Trees	base	automated	13	plant	temperature=-4,count=-4	1		
+Tropical Resort	corpera	automated	13	building		2		
+Tundra Farming	base	automated	16	plant	temperature=-6,count=-6	2		
+Tunnel Boring Machine	underworld	active	10	building				Y
+Tunneling Loophole	underworld	event	8		tag=earth	-1		
+Tunneling Operation	underworld	prelude	0	building				
+Tunneling Subcontractor	underworld	automated	9	crime				
+Tycho Magnetics	promo	corporation	0	power,science				Y
+Tycho Road Network	moon	automated	15	moon				
+UNMI Contractor	prelude	prelude	0	earth				
+Ulrich	ceo	ceo	0					Y
+Underground Amusement Park	underworld	automated	5	building	undergroundTokens=1,count=1	1		
+Underground City	base	automated	18	city,building				
+Underground Detonations	base	active	6	building				Y
+Underground Detonators	moon	event	9					
+Underground Habitat	underworld	automated	12	building,plant,animal				
+Underground Railway	underworld	automated	18	building				
+Underground Research Center	underworld	automated	12	wild,building	undergroundTokens=4,count=4			
+Underground Settlement	underworld	prelude	0	city,building				
+Underground Shelters	underworld	active	14	building		special		Y
+Underground Smuggling Ring	underworld	automated	7	crime	undergroundTokens=1,count=1			
+Undermoon Drug Lords Network	moon	automated	2	moon		-1		
+Unexpected Application	prelude2	event	4	venus			venus	
+United Nations Mars Initiative	base	corporation	0	earth				Y
+United Nations Mission One	community	corporation	0	earth				
+Urban Decomposers	colonies	automated	6	microbe	colonies=1,count=1;cities=1,count=1			
+Urbanized Area	base	automated	10	city,building				
+Utopia Invest	turmoil	corporation	0	building				Y
+Valley Trust	prelude	corporation	0	earth				
+Valuable Gases	community	prelude	0	jovian,venus			venus	
+Valuable Gases:Pathfinders	pathfinders	prelude	0	jovian,venus			venus	
+Van Allen	ceo	ceo	0					
+Venera Base	pathfinders	active	21	venus,venus,city	party=Unity	{"tag": "venus", "per": 2}	turmoil,venus	Y
+Venus Allies	prelude2	automated	30	venus,space		2	venus,colonies	
+Venus Contract	prelude2	prelude	0	venus			venus	
+Venus First	pathfinders	prelude	0	venus			venus	
+Venus Governor	venus	automated	4	venus,venus	tag=venus,count=2			
+Venus L1 Shade	prelude2	prelude	0	space			venus	
+Venus Magnetizer	venus	active	7	venus	venus=10,count=10			Y
+Venus Orbital Survey	prelude2	active	18	venus,space			venus	Y
+Venus Shuttles	prelude2	active	9	venus			venus	Y
+Venus Soils	venus	automated	20	venus,plant				
+Venus Trade Hub	prelude2	active	12	venus,space	tag=venus,count=2	1	colonies,venus	
+Venus Waystation	venus	active	9	venus,space		1		
+Venusian Animals	venus	active	15	venus,animal,science	venus=18,count=18	{"resourcesHere": {}}		
+Venusian Insects	venus	active	5	venus,microbe	venus=12,count=12	{"resourcesHere": {}, "per": 2}		Y
+Venusian Plants	venus	automated	13	venus,plant	venus=16,count=16	1		
+Vermin	promo	active	8	microbe,animal		special		Y
+Vesta Shipyard	corpera	automated	15	jovian,space		1		
+Viral Enhancers	corpera	active	9	science,microbe				
+Viron	venus	corporation	0	microbe				Y
+Virus	corpera	event	1	microbe				
+Vital Colony	pathfinders	prelude	0	mars,space			colonies	
+Vitor	prelude	corporation	0	earth				
+Voltagon	underworld	corporation	0	power			venus,underworld	Y
+Voltaic Metallurgy	underworld	active	8	science,power	tag=science,count=1			Y
+Volunteer Mining Initiative	underworld	event	12					
+Vote Of No Confidence	turmoil	event	5		partyLeader=1,count=1			
+WG Project	prelude2	automated	9	earth	chairman=True		turmoil	
+Warp Drive	colonies	active	14	science	tag=science,count=5	2		
+Water Import From Europa	base	active	25	jovian,space		{"tag": "jovian"}		Y
+Water Splitting Plant	base	active	12	building	oceans=2,count=2			Y
+Water Treatment Complex	moon	automated	12	moon	habitatTiles=1,all=True,count=1			
+Water to Venus	venus	event	9	space				
+Wave Power	base	automated	8	power	oceans=3,count=3	1		
+We Grow As One	moon	event	8	space	party=Unity		turmoil,colonies	
+Weather Balloons	promo	active	11	science				Y
+Wetlands	pathfinders	automated	20	plant,mars	oceans=2,count=2	1		
+Whales	underworld	active	10	animal	oceans=6,count=6	{"resourcesHere": 1}		
+Wildlife Dome	turmoil	automated	15	animal,plant,building	party=Greens			
+Will	ceo	ceo	0				venus	Y
+Windmills	base	automated	6	power,building	oxygen=7,count=7	1		
+World Government Advisor	prelude2	prelude	0	earth				Y
+Worms	base	automated	8	microbe	oxygen=4,count=4			
+Xavier	ceo	ceo	0				prelude	Y
+Xu	ceo	ceo	0	venus			venus	Y
+Yvonne	ceo	ceo	0				colonies	Y
+Zan	ceo	ceo	0				turmoil	Y
+Zeppelins	base	automated	13		oxygen=5,count=5	1		

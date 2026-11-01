@@ -1,0 +1,764 @@
+[
+  {
+    "module": "colonies",
+    "name": "Ceres",
+    "build": {
+      "description": "Gain 1 steel production",
+      "type": 8,
+      "resource": "steel",
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain n steel",
+      "type": 9,
+      "quantity": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "resource": "steel"
+    },
+    "colony": {
+      "description": "Gain 2 steel",
+      "type": 9,
+      "quantity": 2,
+      "resource": "steel"
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Enceladus",
+    "cardResource": "Microbe",
+    "build": {
+      "description": "Add 3 microbes to ANY card",
+      "type": 0,
+      "quantity": [
+        3,
+        3,
+        3
+      ]
+    },
+    "trade": {
+      "description": "Add n microbes to ANY card",
+      "type": 0,
+      "quantity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5
+      ]
+    },
+    "colony": {
+      "description": "Add 1 microbe to ANY card",
+      "type": 0,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Europa",
+    "build": {
+      "description": "Place an ocean tile",
+      "type": 16,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain 1 unit of production of the type under the track marker",
+      "type": 8,
+      "resource": [
+        "megacredits",
+        "megacredits",
+        "energy",
+        "energy",
+        "plants",
+        "plants",
+        "plants"
+      ],
+      "quantity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "colony": {
+      "description": "Gain 1 M€",
+      "type": 9,
+      "resource": "megacredits",
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "ask"
+  },
+  {
+    "module": "colonies",
+    "name": "Ganymede",
+    "build": {
+      "description": "Gain 1 plant production",
+      "type": 8,
+      "resource": "plants",
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain n plants",
+      "type": 9,
+      "quantity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "resource": "plants"
+    },
+    "colony": {
+      "description": "Gain 1 plant",
+      "type": 9,
+      "resource": "plants",
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Io",
+    "build": {
+      "description": "Gain 1 heat production",
+      "type": 8,
+      "resource": "heat",
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain n heat",
+      "type": 9,
+      "quantity": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        13
+      ],
+      "resource": "heat"
+    },
+    "colony": {
+      "description": "Gain 2 heat",
+      "type": 9,
+      "quantity": 2,
+      "resource": "heat"
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Luna",
+    "build": {
+      "description": "Gain 2 M€ production",
+      "type": 8,
+      "quantity": [
+        2,
+        2,
+        2
+      ],
+      "resource": "megacredits"
+    },
+    "trade": {
+      "description": "Gain n M€",
+      "type": 9,
+      "quantity": [
+        1,
+        2,
+        4,
+        7,
+        10,
+        13,
+        17
+      ],
+      "resource": "megacredits"
+    },
+    "colony": {
+      "description": "Gain 2 M€",
+      "type": 9,
+      "quantity": 2,
+      "resource": "megacredits"
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Miranda",
+    "cardResource": "Animal",
+    "build": {
+      "description": "Add 1 animal to ANY card",
+      "type": 0,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Add n animals to ANY card",
+      "type": 0,
+      "quantity": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "colony": {
+      "description": "Draw 1 card",
+      "type": 3,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Titan",
+    "cardResource": "Floater",
+    "build": {
+      "description": "Add 3 floaters to ANY card",
+      "type": 0,
+      "quantity": [
+        3,
+        3,
+        3
+      ]
+    },
+    "trade": {
+      "description": "Add n floaters to ANY card",
+      "type": 0,
+      "quantity": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    "colony": {
+      "description": "Add 1 floater to ANY card",
+      "type": 0,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Callisto",
+    "build": {
+      "description": "Gain 1 energy production",
+      "type": 8,
+      "resource": "energy",
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain n energy",
+      "type": 9,
+      "quantity": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        10,
+        13
+      ],
+      "resource": "energy"
+    },
+    "colony": {
+      "description": "Gain 3 energy",
+      "type": 9,
+      "quantity": 3,
+      "resource": "energy"
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Pluto",
+    "build": {
+      "description": "Draw 2 cards",
+      "type": 3,
+      "quantity": [
+        2,
+        2,
+        2
+      ]
+    },
+    "trade": {
+      "description": "Draw n cards",
+      "type": 3,
+      "quantity": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    "colony": {
+      "description": "Draw 1 card and then discard 1 card",
+      "type": 5,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "colonies",
+    "name": "Triton",
+    "build": {
+      "description": "Gain 3 titanium",
+      "type": 9,
+      "quantity": [
+        3,
+        3,
+        3
+      ],
+      "resource": "titanium"
+    },
+    "trade": {
+      "description": "Gain n titanium",
+      "type": 9,
+      "quantity": [
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "resource": "titanium"
+    },
+    "colony": {
+      "description": "Gain 1 titanium",
+      "type": 9,
+      "resource": "titanium",
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "community",
+    "name": "Iapetus",
+    "build": {
+      "description": "Gain 1 TR",
+      "type": 11,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain n TR",
+      "type": 11,
+      "quantity": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "colony": {
+      "description": "Pay 1 M€ less for cards this generation",
+      "type": 7,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "community",
+    "name": "Mercury",
+    "build": {
+      "description": "Gain the trade bonus of any colony tile. (This does not move the markers.)",
+      "type": 2,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Gain 1 unit of production of the type below the track marker",
+      "type": 8,
+      "resource": [
+        "heat",
+        "heat",
+        "heat",
+        "steel",
+        "steel",
+        "titanium",
+        "titanium"
+      ],
+      "quantity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "colony": {
+      "description": "Gain 2 M€",
+      "type": 9,
+      "quantity": 2,
+      "resource": "megacredits"
+    },
+    "shouldIncreaseTrack": "ask"
+  },
+  {
+    "module": "community",
+    "name": "Hygiea",
+    "build": {
+      "description": "Choose opponent to discard 1 card",
+      "type": 15,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Steal 3 units of the listed type",
+      "type": 17,
+      "quantity": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "resource": [
+        "megacredits",
+        "megacredits",
+        "heat",
+        "energy",
+        "plants",
+        "steel",
+        "titanium"
+      ]
+    },
+    "colony": {
+      "description": "Gain 3 M€",
+      "type": 9,
+      "quantity": 3,
+      "resource": "megacredits"
+    },
+    "shouldIncreaseTrack": "ask"
+  },
+  {
+    "module": "community",
+    "name": "Titania",
+    "build": {
+      "description": "Gain 5, 3, or 2 VP",
+      "type": 12,
+      "quantity": [
+        5,
+        3,
+        2
+      ]
+    },
+    "trade": {
+      "description": "Gain n VP",
+      "type": 12,
+      "quantity": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "colony": {
+      "description": "Lose 3 M€",
+      "type": 14,
+      "quantity": 3,
+      "resource": "megacredits"
+    },
+    "shouldIncreaseTrack": "no"
+  },
+  {
+    "module": "community",
+    "name": "Venus",
+    "build": {
+      "description": "Increase Venus 1 step",
+      "type": 13,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Add n resources to ANY Venus card",
+      "type": 1,
+      "quantity": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "colony": {
+      "description": "Add 1 resource to ANY Venus card",
+      "type": 1,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes",
+    "expansion": "venus"
+  },
+  {
+    "module": "community",
+    "name": "Leavitt",
+    "build": {
+      "description": "Gain 1 science tag",
+      "type": 10,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Draw n cards, keep 1",
+      "type": 6,
+      "quantity": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "colony": {
+      "description": "Reveal 1 card which you may pay to keep",
+      "type": 4,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "community",
+    "name": "Pallas",
+    "build": {
+      "description": "Gain +1 influence",
+      "type": 18,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Place n delegates",
+      "type": 19,
+      "quantity": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    "colony": {
+      "description": "Gain 1 M€ for each delegate in any party",
+      "type": 20,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes",
+    "expansion": "turmoil"
+  },
+  {
+    "module": "community",
+    "name": "Deimos",
+    "build": {
+      "description": "Place a hazard tile next to no other tile",
+      "type": 23,
+      "quantity": [
+        3,
+        3,
+        3
+      ]
+    },
+    "trade": {
+      "description": "Erode n spaces adjacent to hazard tiles (gaining placement bonuses)",
+      "type": 24,
+      "quantity": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    "colony": {
+      "description": "Gain 1 M€ per hazard tile on Mars",
+      "type": 25,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes",
+    "expansion": "ares"
+  },
+  {
+    "module": "community",
+    "name": "Terra",
+    "build": {
+      "description": "Draw an Earth card",
+      "type": 26,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "WGT raises indicated global parameter",
+      "type": 27,
+      "quantity": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    "colony": {
+      "description": "Gain 1 M€ per 3 Earth tags in play",
+      "type": 28,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "ask"
+  },
+  {
+    "module": "community",
+    "name": "Kuiper",
+    "cardResource": "Asteroid",
+    "build": {
+      "description": "Add 2 asteroids to ANY card",
+      "type": 0,
+      "quantity": [
+        2,
+        2,
+        2
+      ]
+    },
+    "trade": {
+      "description": "Add N asteroids to ANY card",
+      "type": 0,
+      "quantity": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    "colony": {
+      "description": "Gain 3 M€",
+      "type": 9,
+      "resource": "megacredits",
+      "quantity": 3
+    },
+    "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "pathfinders",
+    "name": "Iapetus II",
+    "cardResource": "Data",
+    "build": {
+      "description": "Add 3 data to ANY card",
+      "type": 0,
+      "quantity": [
+        3,
+        3,
+        3
+      ]
+    },
+    "trade": {
+      "description": "Add n data to ANY card",
+      "type": 0,
+      "quantity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "colony": {
+      "description": "Add 1 data to ANY card",
+      "type": 0,
+      "quantity": 1
+    },
+    "shouldIncreaseTrack": "yes"
+  }
+]

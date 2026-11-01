@@ -1,0 +1,229 @@
+import json
+"""Seat runners and the game supervisor. One thread per seat; seats/games are independent."""
+import threading, time, traceback, random
+from .client import TMClient, ApiError, parse_link
+from .briefing import RulesBriefing
+from .moves import build, Infeasible, text as move_text
+from .evaluator import Brain
+from .evaluator_v1 import Brain as BrainV1
+from .evaluator_v2_premeta import Brain as BrainV2Old
+from . import archive as game_archive
+
+
+class GameSession:
+    """Shared per game: the rules briefing (done once, before any seat moves)."""
+    def __init__(self, game_id, say):
+        self.game_id, self.say = game_id, say
+        self.lock = threading.Lock()
+        self.briefing = None
+
+    def ensure_briefing(self, view):
+        with self.lock:
+            if self.briefing is None:
+                b = RulesBriefing(view)
+                self.briefing = b
+                self.say(f"[game {self.game_id}] Rules briefing done: {b.summary()}")
+            return self.briefing
+
+
+class SeatRunner(threading.Thread):
+    def __init__(self, link, level, supervisor, seed=None, max_retries=40, engine=None):
+        super().__init__(daemon=True)
+        self.engine = engine or "v2"  # v2 = situational rollout evaluator, v1 = old backup
+        self.base, self.pid = parse_link(link)
+        self.client = TMClient(self.base, self.pid)
+        self.level, self.sup = level, supervisor
+        self.rng = random.Random(seed)
+        self.max_retries = max_retries
+        self.moves = 0
+        self.done = False
+        self.error = None
+        self.input_types = set()
+        self.pending_since = None  # when the current unanswered input was first seen (self-monitor)
+        self.stop = False
+
+    def run(self):
+        try:
+            while True:
+                try:
+                    self._loop(); break
+                except Exception as e:
+                    if self.sup.stopping or getattr(self, 'stop', False): raise
+                    self.sup.say(f"[seat {self.pid[:6]}] recovered from error, resuming in 5s: {e}")
+                    time.sleep(5)
+        except Exception as e:  # report, never crash the supervisor
+            self.error = e
+            self.sup.say(f"[seat {self.pid[:6]}] stopped on error: {e}\n{traceback.format_exc()}")
+        finally:
+            self.done = True
+
+    def _loop(self):
+        view = self.client.player()
+        session = self.sup.session_for(view["game"].get("spectatorId") or self.base + "|" + view["game"].get("name", ""))
+        briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
+        assert briefing.status == "READY"
+        policy = (BrainV1 if self.engine == "v1" else BrainV2Old if self.engine == "v2old" else Brain)(self.level, briefing, self.rng)
+        name = view.get("thisPlayer", {}).get("name", "?")
+        idle = 0.2 if not self.client.public else 2.0
+        while not self.sup.stopping and not self.stop:
+            g = view["game"]
+            if g.get("phase") == "end":
+                self.final = view["thisPlayer"].get("victoryPointsBreakdown", {}).get("total")
+                self.sup.say(f"[{name}] (level {self.level}) game over after {self.moves} moves, {self.final} VP.")
+                try:
+                    game_archive.archive_game_end(self.client, view, say=self.sup.say)
+                except Exception as e:
+                    self.sup.say(f"[{name}] archive failed: {e}\n{traceback.format_exc()}")
+                return
+            wf = view.get("waitingFor")
+            if wf is not None and "change your selection" in str(wf.get("title", "")):
+                # already picked this draft round; don't resubmit. /api/waitingfor may not
+                # flag the next pick, so re-read the player view directly every ~2s.
+                tm = (view.get("thisPlayer") or {}).get("timer") or {}
+                if tm.get("running"):
+                    self._draft_since = getattr(self, "_draft_since", None) or time.time()
+                    if time.time() - self._draft_since > 10:
+                        # server says we're the one being waited on: answer this prompt anyway (re-pick is legal)
+                        self.sup.say(f"[seat {self.pid[:8]}] WATCHDOG: timer running with 'change selection' prompt; answering it")
+                        self._draft_since = None
+                        view = self._answer(view, wf, policy)
+                        continue
+                else:
+                    self._draft_since = None
+                time.sleep(2.0)
+                view = self.client.player()
+                continue
+            if wf is None:
+                r = self.client.waiting_for(g.get("gameAge", 0), g.get("undoCount", 0))
+                if time.time() - getattr(self, "_last_full", 0) >= 5.0:
+                    r = {"result": "REFRESH"}  # never trust waitingfor alone: full view every 5s
+                if r.get("result") in ("GO", "REFRESH"):
+                    self._last_full = time.time()
+                    view = self.client.player()
+                    # cross-check: the server's own turn timer says it's our turn but no input shown
+                    tm = (view.get("thisPlayer") or {}).get("timer") or {}
+                    if tm.get("running") and view.get("waitingFor") is None:
+                        self._timer_since = getattr(self, "_timer_since", None) or time.time()
+                        if time.time() - self._timer_since > 8:
+                            self.sup.say(f"[seat {self.pid[:8]}] ANOMALY: our timer running {time.time() - self._timer_since:.0f}s with no waitingFor; re-reading")
+                            time.sleep(1.0)
+                            view = self.client.player()
+                    else:
+                        self._timer_since = None
+                    if time.time() - getattr(self, "_last_hb", 0) > 60:
+                        self._last_hb = time.time()
+                        self.sup.say(f"[seat {self.pid[:8]}] idle hb: phase={view['game'].get('phase')} age={view['game'].get('gameAge')} wf={'yes' if view.get('waitingFor') else 'none'} timer_running={tm.get('running')}")
+                    idle = 0.2 if not self.client.public else 2.0
+                else:
+                    time.sleep(idle)
+                    idle = min(idle * 1.3, 2.5 if self.client.public else 0.5)
+                continue
+            t0 = time.time()
+            self.pending_since = self.pending_since or t0
+            try:
+                self.sup.say(f"[seat {self.pid[:8]}] options: " + " | ".join(f"{i}:{str(o.get('title'))[:40]}" for i, o in enumerate(wf.get('options', []) or [])))
+            except Exception:
+                pass
+            view = self._answer(view, wf, policy)
+            self.pending_since = None
+            dt = time.time() - t0
+            self.sup.say(f"[seat {self.pid[:8]}] answered in {dt:.1f}s (since detected)" + (" WATCHDOG: >30s" if dt > 30 else ""))
+
+    def _collect_types(self, node):
+        self.input_types.add(node["type"])
+        for o in node.get("options", []) or []:
+            self._collect_types(o)
+
+    def _answer(self, view, wf, policy):
+        self._collect_types(wf)
+        policy.observe(view)
+        ctx = {"me": view["thisPlayer"], "view": view, "root": wf, "ban_top": set()}
+        fails = {}
+        last = None
+        from .moves import RandomPolicy
+        _t_start = time.time()
+        for attempt in range(self.max_retries):
+            policy.retry = attempt
+            if attempt >= self.max_retries // 2 or time.time() - _t_start > 4.0:  # last resort: any legal-looking answer
+                policy_used = RandomPolicy(self.rng)
+            else:
+                policy_used = policy
+            ctx.pop("last_card", None)
+            try:
+                resp = build(wf, policy_used, ctx)
+            except Infeasible as e:
+                last = e
+                continue
+            try:
+                newview = self.client.submit(resp, view.get("runId"), view.get("requestId"))
+                self.moves += 1
+                self.sup.say(f"[seat {self.pid[:8]}] move {self.moves} gen {view['game'].get('generation')}: {str(wf.get('title'))[:80]} -> {json.dumps(resp)[:200]}")
+                try:
+                    g = view.get("game") or {}
+                    gid = g.get("id") or g.get("spectatorId") or self.pid
+                    seat_name = (view.get("thisPlayer") or {}).get("name") or self.pid[:8]
+                    top_vals = []
+                    try:
+                        if hasattr(policy_used, "option_value") and (wf.get("options") or wf.get("type") == "or"):
+                            opts = wf.get("options") or []
+                            for i, o in enumerate(opts[:12]):
+                                top_vals.append({"i": i, "title": str(move_text(o.get("title")))[:80],
+                                                 "v": round(float(policy_used.option_value(o, ctx)), 3)})
+                    except Exception:
+                        top_vals = []
+                    game_archive.append_decision(gid, seat_name, {
+                        "move": self.moves,
+                        "generation": g.get("generation"),
+                        "phase": g.get("phase"),
+                        "prompt": str(wf.get("title"))[:120],
+                        "response": resp,
+                        "top_options": top_vals,
+                        "level": self.level,
+                    })
+                except Exception:
+                    pass
+                policy.retry = 0
+                return newview
+            except ApiError as e:
+                last = e
+                # server rejected this card/project for this input: never offer it again this turn
+                if resp.get("type") == "or":
+                    fails[resp["index"]] = fails.get(resp["index"], 0) + 1
+                    if fails[resp["index"]] >= 3:
+                        ctx["ban_top"].add(resp["index"])
+                if ctx.get("last_card"):
+                    ctx["banned"].add(ctx.pop("last_card"))
+                if e.status in (500, 502, 503, 429):
+                    time.sleep(3)
+                if "out of date" in e.body or "restarted" in e.body:
+                    return self.client.player()
+        raise RuntimeError(f"no accepted response after {self.max_retries} tries: {last}")
+
+
+class Supervisor:
+    def __init__(self, say=print):
+        self.say = say
+        self.sessions, self.seats = {}, []
+        self.lock = threading.Lock()
+        self.stopping = False
+
+    def session_for(self, game_id):
+        with self.lock:
+            return self.sessions.setdefault(game_id, GameSession(game_id, self.say))
+
+    def add_seat(self, link, level, seed=None, engine=None):
+        s = SeatRunner(link, level, self, seed, engine=engine)
+        self.seats.append(s)
+        s.start()
+        return s
+
+    def wait(self, timeout=None):
+        t0 = time.time()
+        while any(not s.done for s in self.seats):
+            if any(s.error for s in self.seats):
+                self.stopping = True
+                return False
+            if timeout and time.time() - t0 > timeout:
+                return False
+            time.sleep(0.5)
+        return True

@@ -1,0 +1,82 @@
+{
+  "spectatorId": "sd3dd9112597f",
+  "seat": "p8598d44ac6fe",
+  "max_gen": 15,
+  "eric_color": "blue",
+  "katya_color": null,
+  "players": [
+    {
+      "name": "Eric",
+      "color": "blue",
+      "vp": 263,
+      "tr": 63
+    },
+    {
+      "name": "botgrok",
+      "color": "yellow",
+      "vp": 62,
+      "tr": 24
+    },
+    {
+      "name": "grokbot",
+      "color": "red",
+      "vp": 62,
+      "tr": 19
+    }
+  ],
+  "phase": "end",
+  "generation": 15,
+  "gameOptions": {
+    "altVenusBoard": false,
+    "aresExtremeVariant": false,
+    "boardName": "amazonis planitia",
+    "bannedCards": [],
+    "draftVariant": true,
+    "expansions": {
+      "corpera": true,
+      "promo": true,
+      "venus": true,
+      "colonies": true,
+      "prelude": true,
+      "prelude2": true,
+      "turmoil": true,
+      "community": true,
+      "ares": false,
+      "moon": false,
+      "pathfinders": false,
+      "ceo": true,
+      "starwars": false,
+      "underworld": false,
+      "deltaProject": false
+    },
+    "fastModeOption": false,
+    "includedCards": [],
+    "includeFanMA": false,
+    "initialDraftVariant": false,
+    "preludeDraftVariant": false,
+    "ceosDraftVariant": false,
+    "politicalAgendasExtension": "Standard",
+    "removeNegativeGlobalEvents": false,
+    "showOtherPlayersVP": true,
+    "showTimers": true,
+    "shuffleMapOption": false,
+    "solarPhaseOption": true,
+    "soloTR": false,
+    "randomMA": "No randomization",
+    "requiresMoonTrackCompletion": false,
+    "requiresVenusTrackCompletion": true,
+    "twoCorpsVariant": true,
+    "undoOption": true,
+    "aresHazards": true,
+    "customCeos": [],
+    "customColoniesList": [],
+    "customCorporationsList": [],
+    "customPreludes": [],
+    "modularMA": false,
+    "moonStandardProjectVariant": false,
+    "moonStandardProjectVariant1": false,
+    "startingCeos": 6,
+    "startingCorporations": 6,
+    "startingPreludes": 8
+  }
+}
