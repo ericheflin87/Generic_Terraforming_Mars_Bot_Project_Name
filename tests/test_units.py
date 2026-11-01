@@ -513,21 +513,27 @@ def test_project_net_rejects_unmet_requirements():
     assert b.project_net({"name": "Luna Governor", "calculatedCost": 0}, {}) <= -40
 
 
-def test_broke_sell_beats_pass_with_unaffordable_hand():
-    from tmbot.evaluator import Brain
+def test_broke_hand_is_held_until_cash_buys_something():
+    """Eric (Nov 1): hold dead cards while nothing needs the cash; sell one or two when it lets you
+    do something now. (Was: broke with an unaffordable hand, sell beats pass.)"""
     hand = [
         {"name": "Io Mining Industries", "calculatedCost": 39},
         {"name": "Methane From Titan", "calculatedCost": 26},
         {"name": "Comet", "calculatedCost": 21},
         {"name": "Ice Moon Colony", "calculatedCost": 23},
-        {"name": "Food Factory", "calculatedCost": 12},
-        {"name": "Plantation", "calculatedCost": 15},
     ]
-    view = _turmoil_view(gen=6, mc=0, mcprod=0, energy_prod=5, hand=hand)
-    b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
+    b = _brain(_turmoil_view(gen=6, mc=0, mcprod=0, energy_prod=5, hand=hand))
     v_sell = b.option_value({"type": "card", "title": "Sell patents", "cards": hand}, {})
     v_pass = b.option_value({"type": "option", "title": "Pass for this generation"}, {})
-    assert v_sell > v_pass, (v_sell, v_pass)
+    assert v_pass > v_sell, (v_sell, v_pass)
+    # 10 M\u20ac and Research (11) in hand: sell exactly one card, never Research
+    hand2 = hand + [{"name": "Research", "calculatedCost": 11}]
+    b = _brain(_turmoil_view(gen=6, mc=10, mcprod=0, energy_prod=5, hand=hand2))
+    sold = [c["name"] for c in b._sell_plan(hand2)[0]]
+    assert len(sold) == 1 and "Research" not in sold, sold
+    sell = {"type": "card", "title": "Sell patents", "min": 1, "max": 5, "cards": hand2}
+    assert b.option_value(sell, {}) > b.option_value({"type": "option", "title": "Pass for this generation"}, {})
+    assert b.choose_cards(sell, {}) == sold
 
 
 def test_eric_blend_raised_for_behavior_cloning():
@@ -865,6 +871,50 @@ def test_fresh_game_length_matches_erics_tables():
         v["game"].update(temperature=-30, oxygenLevel=0, oceans=0, venusScaleLevel=0)
         b = Brain(6, {}, __import__("random").Random(1)); b.observe(v)
         assert lo <= b.st.gens_left <= hi, (n, b.st.gens_left)
+
+
+def _final_round_view(hand, mc=10):
+    v = _late_view(gen=13, temp=8, oxy=14, oceans=9)
+    v["game"]["isTerraformed"] = True
+    v["thisPlayer"]["megacredits"] = mc
+    v["thisPlayer"]["titanium"] = 0
+    v["cardsInHand"] = hand
+    return v
+
+
+def test_final_round_dumps_dead_cards():
+    """Eric: hold dead cards during the game, dump them at the end for greeneries / cities."""
+    hand = [{"name": "Penguins", "calculatedCost": 7}, {"name": "Io Mining Industries", "calculatedCost": 39},
+            {"name": "Comet", "calculatedCost": 21}]
+    b = _brain(_final_round_view(hand, mc=20))
+    assert b.st.final_round and b.st.gens_left == 1.0
+    sell = {"type": "card", "title": "Sell patents", "min": 1, "max": 3, "cards": hand}
+    assert b.option_value(sell, {}) > b.option_value({"type": "option", "title": "Pass for this generation"}, {})
+    picked = b.choose_cards(sell, {})
+    assert "Io Mining Industries" in picked and "Comet" in picked, picked  # 20 M\u20ac: neither playable
+
+
+def test_no_delegates_in_the_final_round():
+    """Eric: chasing chairman on the last turn is pointless; there is no turmoil phase after it."""
+    from tmbot.evaluator import _delegate_action_value
+    v = _turmoil_view(gen=13, mc=30, mcprod=10)
+    b = _brain(v)
+    assert _delegate_action_value(b.st, free=False) > -6.0
+    v["game"]["isTerraformed"] = True
+    b = _brain(v)
+    assert b.st.final_round
+    assert _delegate_action_value(b.st, free=False) <= -6.0
+    assert _delegate_action_value(b.st, free=True) < 0
+
+
+def test_tile_and_production_requirements_count():
+    """Harvest needs 3 own greeneries, Lunar Trade Fleet 2 titanium production; both used to read as met."""
+    from tmbot.evaluator import _req_gap
+    b = _brain(_turmoil_view(gen=3))
+    assert _req_gap("Harvest", b.st) >= 2.0
+    assert _req_gap("Lunar Trade Fleet", b.st) >= 2.0
+    b.st.g["spaces"] = [{"id": str(i), "tileType": 0, "color": b.st.my_color} for i in range(3)]
+    assert _req_gap("Harvest", b.st) == 0
 
 if __name__ == "__main__":
     for k, f in list(globals().items()):

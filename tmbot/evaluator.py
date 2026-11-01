@@ -142,6 +142,10 @@ class State(v1.State):
             vp_ = max(_track_pace(th.get("venus"), prior_v), 0.4 + 0.5 * npl)
             self.gens_left = max(self.gens_left, self.venus_left / vp_ + 0.5)
         self.gens_left = min(self.gens_left, 20.0)
+        # Final round: every required track is done, so this generation is the last one
+        self.final_round = self.np > 1 and (bool(g.get("isTerraformed")) or steps <= 0)
+        if self.final_round:
+            self.gens_left = 1.0
         self.phase = "engine" if self.gens_left > 3 else "cashout"  # legacy field only (v1 helpers)
         self.u0 = vp_per_mc(self.gens_left)
         self.end_bias = 0.0
@@ -514,7 +518,63 @@ def _req_gap(name, st):
             ruling = (g.get("turmoil") or {}).get("ruling")
             if ruling != r.get("party"):
                 gap = max(gap, 2.5)
+        else:
+            gap = max(gap, _other_req_gap(r, st))
     return gap
+
+
+# Moon/Mars tile codes (common/TileType.ts): greenery 0, city 2, capital 3, moon mine/habitat/road 29/30/31
+_REQ_TILES = {"greeneries": ((0,), False), "cities": ((2, 3), False), "miningTiles": ((29,), True),
+              "habitatTiles": ((30,), True), "roadTiles": ((31,), True)}
+
+
+def _other_req_gap(r, st):
+    """Requirements beyond the Mars/Venus tracks and tags (Harvest's 3 greeneries, Lunar Trade
+    Fleet's 2 titanium production, Moon rates/tiles, colonies, chairman...). They used to count as
+    met, so the bot planned around cards it couldn't play."""
+    g, me, color = st.g, st.me, st.my_color
+    need = int(r.get("count") or 1)
+    is_max = bool(r.get("max"))
+
+    def ineq(have, per_step):
+        if is_max:
+            return 0.0 if have <= need else 99.0
+        return max(0, need - have) * per_step
+
+    try:
+        for key, (codes, moon) in _REQ_TILES.items():
+            if key in r:
+                spaces = ((g.get("moon") or {}).get("spaces") if moon else g.get("spaces")) or []
+                have = sum(1 for s in spaces if s.get("tileType") in codes
+                           and (r.get("all") or s.get("color") == color))
+                return ineq(have, 1.0)
+        for key in ("habitatRate", "miningRate", "logisticRate"):
+            if key in r:
+                mo = g.get("moon") or {}
+                have = int(mo.get(key) or mo.get("logisticsRate" if key == "logisticRate" else key) or 0)
+                return ineq(have, 1.0)
+        if "colonies" in r:
+            have = sum(sum(1 for c in (col.get("colonies") or []) if r.get("all") or c == color)
+                       for col in g.get("colonies") or [])
+            return ineq(have, 1.5)
+        if "production" in r:
+            res = str(r["production"])
+            have = int(me.get(res + "Production") or (me.get("megaCreditProduction") if res == "megacredits" else 0) or 0)
+            return ineq(have, 1.5)
+        if "tr" in r:
+            return ineq(int(me.get("terraformRating") or 20), 0.5)
+        if "chairman" in r:
+            return 0.0 if (g.get("turmoil") or {}).get("chairman") == color else 2.5
+        if "partyLeader" in r:
+            have = sum(1 for p in (g.get("turmoil") or {}).get("parties") or [] if p.get("partyLeader") == color)
+            return ineq(have, 2.5)
+        if "floaters" in r:
+            have = sum(int(c.get("resources") or 0) for c in me.get("tableau") or []
+                       if str((all_cards().get(c.get("name")) or {}).get("resourceType") or "").lower() == "floater")
+            return ineq(have, 1.5)
+    except Exception:
+        return 0.0
+    return 0.0
 
 
 def _near_term_play_budget(st, gens=3.0):
@@ -650,11 +710,33 @@ def _party_place_value(st, party_name):
     return max(-2.0, fit + swing)
 
 
+def _delegate_finishes_lobbyist(st):
+    """True when Lobbyist is open and one more delegate gets us to all 7 in parties."""
+    g = st.g
+    ms = g.get("milestones") or []
+    if sum(1 for m in ms if m.get("playerName") or m.get("color")) >= 3:
+        return False
+    if not any(m.get("name") == "Lobbyist" and not (m.get("playerName") or m.get("color")) for m in ms):
+        return False
+    turmoil = g.get("turmoil") or {}
+    me = st.my_color
+    n = 1 if turmoil.get("chairman") == me else 0
+    for party in turmoil.get("parties") or []:
+        if isinstance(party, dict):
+            n += _party_counts(party, me)[0]
+    return n == 6
+
+
 def _delegate_action_value(st, free):
     """Value of the 'send a delegate' action (before choosing the party)."""
     turmoil = st.g.get("turmoil") or {}
     if not turmoil:
         return -2.0
+    if getattr(st, "final_round", False):
+        # No turmoil phase follows the last generation: party leader / chairman give nothing.
+        # Only a delegate that completes Lobbyist (all 7 in parties) still scores.
+        if not _delegate_finishes_lobbyist(st):
+            return -1.0 if free else -6.0
     best = max((_party_place_value(st, name) for name in PARTIES), default=0.0)
     gen = st.g.get("generation", 1)
     mcprod = _mcprod(st.me)
@@ -1030,13 +1112,17 @@ class Brain(v1.Brain):
         return False, max(floor, later)
 
     def _sell_plan(self, cards):
-        """Cards worth selling now (dead ones, cheapest first) and the M€-now gain."""
+        """Which cards to sell now and what it's worth (Eric's rule, Nov 1):
+        - a dead card (can't be played before the end) is held until the cash is needed,
+          then sold first; in the final round the dead cards are dumped;
+        - otherwise sell only to afford something right now (a card, milestone, award or
+          standard project), and only as many cards as that takes; a live card goes only
+          when what it buys is worth more than the card.
+        Returns (cards to sell, value, scored)."""
         st = self.st
-        mw = st.money_weight()
-        scored = [(self._sell_keep(c), c) for c in cards]
-        # More hand than money: live cards that don't fit what we can spend before the end are
-        # dead too (keep the best ones; a 16-card hand on 0 cash can't all be played)
         me = st.me
+        scored = [(self._sell_keep(c), c) for c in cards]
+        # More hand than money: live cards that don't fit what we can spend before the end are dead
         budget = ((me.get("megacredits", 0) or 0) + (me.get("steel") or 0) * (me.get("steelValue") or 2)
                   + (me.get("titanium") or 0) * (me.get("titaniumValue") or 3))
         gl = max(0.5, st.gens_left)
@@ -1053,38 +1139,111 @@ class Brain(v1.Brain):
             else:
                 excess.add(c["name"])
         scored = [((d or c["name"] in excess, 0.0 if c["name"] in excess else k), c) for (d, k), c in scored]
-        dead = [c for (d, _k), c in scored if d]
-        return dead, mw * len(dead), scored
+        # Dead first (most expensive first), then live cards by keep value
+        cands = [c for (_dk, c) in sorted(scored, key=lambda x: (not x[0][0], x[0][1],
+                                                                 -(x[1].get("calculatedCost", 0) or 0)))]
+        keep = {c["name"]: k for (_d, k), c in scored}
+        dead = {c["name"] for (d, _k), c in scored if d}
+        cash0 = me.get("megacredits", 0) or 0
+        spend = self._spend_options(cards)
+        base = self._best_spend(spend, cash0, ())
+        best_k, best_v = 0, 0.0
+        for k in range(1, min(len(cands), 8) + 1):
+            names = {c["name"] for c in cands[:k]}
+            gain = self._best_spend(spend, cash0 + k, names) - base
+            lost = sum(keep[n] for n in names)
+            v = gain - lost - 0.3  # an action spent
+            if st.final_round:
+                v += 0.2 * sum(1 for n in names if n in dead)  # end dump: the M€ is the tiebreaker
+            if v > best_v + 1e-6:
+                best_k, best_v = k, v
+        if st.final_round:
+            # Dump every dead card at the end (Eric), plus whatever the best purchase needed
+            sold = cands[:best_k] + [c for c in cands[best_k:] if c["name"] in dead]
+            if sold and best_v <= 0:
+                best_v = 0.2 * len(sold) - 0.1
+            return sold, best_v, scored
+        return cands[:best_k], best_v, scored
+
+    def _spend_options(self, cards):
+        """Things cash could buy right now: [(M€ needed after alloys, net value, card name or None)]."""
+        st, me = self.st, self.st.me
+        mw = st.money_weight()
+        out = []
+        for c in cards:
+            name = c["name"]
+            if _req_gap(name, st) > 0.05:
+                continue
+            cost = c.get("calculatedCost", 0) or 0
+            tags = (all_cards().get(name) or {}).get("tags") or []
+            alloy = 0
+            if "building" in tags:
+                alloy += (me.get("steel") or 0) * (me.get("steelValue") or 2)
+            if "space" in tags:
+                alloy += (me.get("titanium") or 0) * (me.get("titaniumValue") or 3)
+            try:
+                net = self.cv(name) - cost * mw
+            except Exception:
+                continue
+            out.append((max(0, cost - alloy), net, name))
+        for key, eff in SP_ALL:
+            if "Sell" in key or "Excavate" in key:
+                continue
+            cost = _SP_COSTS.get(key, 15)
+            alloy = next((a for k, _, _, a in MOON_SP if k == key), None)
+            if alloy and (not st.g.get("moon") or (me.get(alloy) or 0) < 1):
+                continue
+            if "Power Plant" in key and st.energy_demand() <= (me.get("energyProduction") or 0):
+                continue
+            if st.final_round and ("Power Plant" in key or "Build Colony" in key):
+                continue
+            out.append((cost, behavior_value(eff, st) - cost * mw, None))
+        g = st.g
+        ms = g.get("milestones") or []
+        if sum(1 for m in ms if m.get("playerName") or m.get("color")) < 3 and getattr(self, "briefing", None):
+            rules = getattr(self.briefing, "milestone_rules", {}) or {}
+            for m in ms:
+                if m.get("playerName") or m.get("color"):
+                    continue
+                try:
+                    tags, feats, thr = self._needs(rules.get(m["name"], ""))
+                    if (tags or feats) and thr and self._my_count(me, tags, feats) >= thr:
+                        out.append((8, st.mc(5) - 8 * mw, None))
+                except Exception:
+                    pass
+        aw = g.get("awards") or []
+        funded = sum(1 for a in aw if a.get("playerName") or a.get("color"))
+        if funded < 3 and aw:
+            cost = (8, 14, 20)[funded]
+            o = {"title": "Fund an award (%d M€)" % cost,
+                 "options": [{"title": a["name"]} for a in aw if not (a.get("playerName") or a.get("color"))]}
+            try:
+                v = self.award_value(o, {})
+                if v > 0:
+                    out.append((cost, v, None))
+            except Exception:
+                pass
+        return out
+
+    @staticmethod
+    def _best_spend(spend, cash, excluded):
+        """Best single purchase cash can make now (0 = nothing worth buying)."""
+        best = 0.0
+        for cost, net, name in spend:
+            if cost <= cash and (name is None or name not in excluded) and net > best:
+                best = net
+        return best
 
     def _sell_patents_value(self, o):
-        """Sell only cards that can't be played before the game ends (1 M€ each), plus a small
-        bonus when the cash makes a good card playable right now. A live card is never sold:
-        it is worth ~2-3.5 M€ in hand and the cash rarely buys anything this generation."""
+        """Sell to buy something now, or dump dead cards in the final round (see _sell_plan)."""
         st = self.st
         cards = [c for c in (o.get("cards") or st.view.get("cardsInHand") or []) if not c.get("isDisabled")]
         if not cards:
             return -4.0
-        sold, gain, scored = self._sell_plan(cards)
+        sold, v, _ = self._sell_plan(cards)
         if not sold:
             return -10.0
-        cash0 = st.me.get("megacredits", 0) or 0
-        unlock = 0.0
-        sold_names = {c["name"] for c in sold}
-        for (dead, _k), c in scored:
-            if dead or c["name"] in sold_names or _req_gap(c["name"], st) > 0.5:
-                continue
-            cost = c.get("calculatedCost", 0) or 0
-            tags = (all_cards().get(c["name"]) or {}).get("tags") or []
-            pay = cash0
-            if "building" in tags:
-                pay += (st.me.get("steel") or 0) * (st.me.get("steelValue") or 2)
-            if "space" in tags:
-                pay += (st.me.get("titanium") or 0) * (st.me.get("titaniumValue") or 3)
-            if pay < cost <= pay + len(sold):
-                play = self.cv(c["name"]) - cost * st.money_weight()
-                unlock = max(unlock, min(6.0, 0.5 * max(0.0, play)))
-        # Selling costs an action; dead cards keep, so without an unlock it is a small, late chore
-        return gain + unlock - 1.0
+        return v
 
     def _standard_projects_menu_value(self, o, ctx):
         """Score opening Standard projects — live API often sends a bare option with no card list."""
