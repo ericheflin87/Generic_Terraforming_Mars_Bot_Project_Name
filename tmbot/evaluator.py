@@ -89,8 +89,13 @@ class State(v1.State):
                 imminent += min(self.temp_left, (p.get("heat", 0) or 0) // 8) * 0.7
             if self.oxy_left:
                 imminent += min(self.oxy_left, (p.get("plants", 0) or 0) // 8) * 0.7
-        prior = 2.2 + 1.6 * min(self.np, 5) + (1 if g.get("gameOptions", {}).get("solarPhaseOption") else 0)
-        prior *= 1.0 + 0.06 * max(0, gen - 4)  # engines accelerate
+        # Whole-table steps per generation (Mars + Venus + Moon), fitted to Eric's games: 81 steps in
+        # 13 gens (4p, twice) and 16 gens (3p), with solar phase. Flat for gens 1-3, then +8%/gen as
+        # engines grow. (The old 2.2 + 1.6/player was ~50% fast; a slow Venus floor hid it.)
+        wgt = 1 if g.get("gameOptions", {}).get("solarPhaseOption") else 0
+        base = max(1.5, 1.2 * min(self.np, 5) - 1.1 + wgt)
+        grow = lambda gg: 1.0 + 0.08 * max(0, gg - 3)
+        prior = base * grow(gen)
         pace = prior
         if pace_hist and len(pace_hist) >= 2:
             gens = sorted(pace_hist)
@@ -109,20 +114,32 @@ class State(v1.State):
         if self.np == 1:
             pass  # solo keeps the fixed-length game from v1
         else:
-            self.gens_left = max(1.0, (steps - imminent) / pace + 0.5) if steps > 0 else 1.0
+            # Walk forward: pace keeps growing, so steps/pace-now overstates the length
+            left, n, gg = max(0.0, steps - imminent), 0.0, gen
+            while left > 0 and n < 25:
+                p = pace * grow(gg) / grow(gen)
+                n += min(1.0, left / p)
+                left -= p
+                gg += 1
+            self.gens_left = max(1.0, n + 0.5) if steps > 0 else 1.0
         # Moon / Venus completion (when required) each set a floor on the game's length. Pace =
         # player-count prior blended with what the table actually did. Eric's games: 24 Moon steps in
         # 16 gens (3p) and 13 gens (4p); Venus done by then too. The old fixed paces (1.1 Moon, 0.85
         # Venus steps/gen in 3p) had the bots believing 19+ gens were left at gen 7.
+        # The floor uses catch-up speed, not the track's own mid-game pace: tables leave the Moon
+        # alone mid-game and rush it once Mars is nearly done (Nov 1 4p game: Moon 0,0,1 steps in
+        # gens 4-6, then 3,3,3,5 in gens 9-12). Extrapolating the lull had the bots at 20 gens left
+        # in gen 6 of a 13-gen game, so they built colonies and never raised M€ production.
         th = track_hist or {}
         accel = 1.0 + 0.05 * max(0, gen - 4)
+        npl = min(self.np, 5)
         if getattr(self, "moon_left", 0) > 0:
-            prior_m = (0.6 + 0.3 * min(self.np, 5)) * accel
-            mp = _track_pace(th.get("moon"), prior_m)
+            prior_m = (0.6 + 0.3 * npl) * accel
+            mp = max(_track_pace(th.get("moon"), prior_m), 0.6 + 0.6 * npl)
             self.gens_left = max(self.gens_left, self.moon_left / mp + 0.5)
         if (self.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion") and self.venus_left > 0:
-            prior_v = (0.6 + 0.2 * min(self.np, 5)) * accel
-            vp_ = _track_pace(th.get("venus"), prior_v)
+            prior_v = (0.6 + 0.2 * npl) * accel
+            vp_ = max(_track_pace(th.get("venus"), prior_v), 0.4 + 0.5 * npl)
             self.gens_left = max(self.gens_left, self.venus_left / vp_ + 0.5)
         self.gens_left = min(self.gens_left, 20.0)
         self.phase = "engine" if self.gens_left > 3 else "cashout"  # legacy field only (v1 helpers)

@@ -840,6 +840,32 @@ def test_sell_pick_matches_sell_value():
     assert b.choose_cards(sell, {}) == planned[:3] or (not planned and len(b.choose_cards(sell, {})) == 1)
     assert "Power Plant" not in planned
 
+
+def test_moon_lull_does_not_stretch_the_game():
+    """Live Nov 1 (4p, ended gen 13): the Moon sat still in gens 4-6 and the bots read 20 gens left
+    at gen 6. Tables rush a lagging required track at the end, so the floor uses catch-up speed."""
+    from tmbot.evaluator import Brain
+    v = _moon_view(gen=6, moon_rates=(3, 2, 2))  # 17 Moon steps left
+    v["players"] = v["players"][:4]
+    v["game"].update(temperature=-14, oxygenLevel=6, oceans=5, venusScaleLevel=14)
+    b = Brain(6, {}, __import__("random").Random(1))
+    for g, left in ((3, 18), (4, 18), (5, 18)):
+        b.__dict__.setdefault("track_hist", {"moon": {}, "venus": {}})["moon"][g] = left
+    b.observe(v)
+    assert b.st.moon_left == 17
+    assert 4.0 <= b.st.gens_left <= 10.0, b.st.gens_left
+
+
+def test_fresh_game_length_matches_erics_tables():
+    """Eric's games (Mars + Venus + Moon, solar phase): 13 gens in 4p (twice), 16 in 3p."""
+    from tmbot.evaluator import Brain
+    for n, lo, hi in ((4, 11.5, 15.0), (3, 14.0, 18.0)):
+        v = _moon_view(gen=1, moon_rates=(0, 0, 0))
+        v["players"] = v["players"][:n]
+        v["game"].update(temperature=-30, oxygenLevel=0, oceans=0, venusScaleLevel=0)
+        b = Brain(6, {}, __import__("random").Random(1)); b.observe(v)
+        assert lo <= b.st.gens_left <= hi, (n, b.st.gens_left)
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
