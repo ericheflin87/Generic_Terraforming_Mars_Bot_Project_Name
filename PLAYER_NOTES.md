@@ -36,6 +36,29 @@ Strong terraforming: you had the highest TR at the table (50), a good colony eng
 
 ---
 
+## Game s7d3e348c5454: 4 players, 13 gens. Eric 154, Katya 111, Schlit 75, Fred 63
+
+### Eric
+Your best economy yet: Poseidon + Merger (Lakefront Resorts), 6 colonies, 14 cities (35 VP), 91 M€ production, 68 cards, and you funded and won all three awards (15 VP).
+
+1. **No milestones again.** All three slots were gone by gen 7 (Fred Merchant3 in gen 6; Katya Landshaper and Schlit Lobbyist in gen 7). You reached **Terran** (5 Earth tags) in gen 8, one generation late, and had 2 of the 3 cards **Sponsor** needs (cost 20+) by gen 6. In 4p, plan one milestone by gen 5–6 and count which tags or cards get you there.
+2. **Slow gens 2–4 again:** 1, 1, 2 cards. You spent 33 M€ on three Power Plant standard projects in gens 1–2. If they were for colony trades, fine, but each is 11 M€ for 1 energy production, in the generations where M€ matters most.
+3. **A few weak cards:** Aquifer Pumping [35] (gen 7), Black Polar Dust [42] (gen 5), Insulation [40] (gen 10), Air Raid [38] (gen 11), Underground City [42] (gen 13). Minor next to the rest of the game.
+
+### Katya
+You claimed Landshaper (gen 7) and played 48 cards on a three-corp start (Philares + Robinson Industries + Manutech through Merger and Double Down). The gap to Eric is economy and awards:
+
+1. **The Manufacturer award was yours and nobody funded it.** It goes to the highest steel + heat production: you had 13, Eric 6, the bots 3–5. Two of the three award slots were open until gen 10. That's 5 VP for 8 M€, and it also takes a slot Eric would otherwise use for his own award. Instead you got 4 VP as runner-up on the awards Eric funded.
+2. **Slow middle game:** 1, 2, 3, 3, 2 cards in gens 2–6, and 27 M€ production at the end against Eric's 91. Your production went into steel, titanium and energy (7/7/8); more of it in M€ early would have funded more cards in gens 2–6.
+3. **An expensive early card:** Venus Soils [44] cost you 20 M€ in gen 3. Immigration Shuttles [40] in gen 10 had little time to pay off.
+4. **Sponsor came a generation too late:** your 3rd card costing 20+ landed in gen 8, after the slots closed.
+
+### The bots this game
+They started the game on the new engine. Both sold their hand at the end of gen 1 (fixed mid-game, no more early sells after the restart). They also believed about 20 generations were left at gens 6–7, so they built colonies and kept M€ production at 0 to −2 until gen 8. Both are fixed for next game.
+
+---
+
 ## Both of you
-- **Count the milestone race from gen 3.** In both games a bot took a milestone you were close to (Lobbyist in game 1; Sponsor and Landshaper in game 2). After this update the bots claim milestones the moment they qualify, so this gets *more* important.
+- **Count the milestone race from gen 3.** In all three games a bot took a milestone you were close to (Lobbyist in game 1; Sponsor and Landshaper in game 2; Merchant3 and Lobbyist in game 3, all slots gone by gen 7). The bots now claim milestones the moment they qualify.
+- **Check the unfunded awards around gen 5–8.** Game 3 had an award one of you was winning by a mile (Manufacturer for Katya) that nobody funded.
 - **Early generations are worth the most.** In this format 1 M€ production is worth ~5–6 M€ in gen 1 and ~0 at the end. A tier-40 card in gens 1–3 costs more than it looks.
