@@ -93,6 +93,7 @@ def main(n_games, tags):
     sup.wait(int(os.environ.get("TM_TIMEOUT", 7200)))
     sup.stopping = True
     by_tag, wins = collections.defaultdict(list), collections.Counter()
+    seen = set()
     arch = os.environ["TMBOT_ARCHIVES"]
     for d in (os.listdir(arch) if os.path.isdir(arch) else []):
         gdir = os.path.join(arch, d)
@@ -104,6 +105,10 @@ def main(n_games, tags):
         owner = next((g for g in games if set(g) & set(ids)), None)
         if owner is None:
             continue
+        gkey = frozenset(ids)
+        if gkey in seen:
+            continue  # each bot seat archives the same game under its own folder
+        seen.add(gkey)
         name_tag = {ids[pid]: tag for pid, tag in owner.items() if pid in ids}
         met = game_metrics(gdir)
         for pname, c in met.items():

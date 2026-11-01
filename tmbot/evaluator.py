@@ -1017,39 +1017,31 @@ class Brain(v1.Brain):
                 return -12.0
         if not dead:
             return -1.5 - 0.05 * keepish - (6.0 if solvent and not cashout else 0.0)
-        # How many dead cards are worth selling this action (cap by hand, usually up to ~4)
+        # Plain economics: a sold card returns 1 M€ and gives up whatever it was still worth.
+        # (Grok's version stacked "lean", "fat" and "unlock" bonuses that scored selling 3 cards
+        # at +12..+16 whenever the bot was broke; a held card is worth ~3.5 M€ to a good player.)
         n_sell = min(len(dead), 4 if cash0 < 10 else 2)
         if cashout and cash0 < 25:
             n_sell = min(len(dead), 6)
-        gain = n_sell * st.money_weight()
-        cash = cash0 + n_sell
+        sold = dead[:n_sell]
+        gain = sum(st.money_weight() - 0.5 * max(0.0, h) for h, _ in sold)
+        # Bonus only when the sale makes a specific good card affordable right now
         unlock = 0.0
-        dead_names = {c["name"] for _, c in dead[:n_sell]}
+        sold_names = {c["name"] for _, c in sold}
         for h, c in ranked:
-            if c["name"] in dead_names:
+            if c["name"] in sold_names or h < 3.5 or _req_gap(c["name"], st) > 0.5:
                 continue
-            if h < 3.5:
-                continue  # also weak — don't "unlock" another dead card
             cost = c.get("calculatedCost", 0) or 0
-            if _req_gap(c["name"], st) > 0.5:
-                continue
             tags = (all_cards().get(c["name"]) or {}).get("tags") or []
-            pay = cash
+            pay = cash0
             if "building" in tags:
                 pay += (st.me.get("steel") or 0) * (st.me.get("steelValue") or 2)
             if "space" in tags:
                 pay += (st.me.get("titanium") or 0) * (st.me.get("titaniumValue") or 3)
-            if cost <= pay:
-                bd = behaviors().get(c["name"], {})
-                play = behavior_value(bd.get("behavior"), st) - cost * st.money_weight()
-                unlock = max(unlock, min(14.0, play * 0.4 + 2.0))
-        lean = 1.0 + (1.5 if gen <= 5 and cash0 < 8 else 0.0)
-        fat = 0.35 * max(0, len(dead) - 1)
-        raw = gain * lean + unlock + fat - 0.15 * keepish
-        if gen <= 8 and playable_soon >= 1 and cash0 >= 6:
-            raw -= 6.0 + 2.0 * playable_soon
-        if gen <= 6 and mcprod < 5 and playable_soon >= 1:
-            raw -= 4.0
+            if pay < cost <= pay + n_sell:
+                play = self.cv(c["name"]) - cost * st.money_weight()  # project_net would say "unaffordable"
+                unlock = max(unlock, min(6.0, 0.5 * max(0.0, play)))
+        raw = gain + unlock
         if solvent and not cashout:
             raw -= 10.0
         return raw
@@ -1103,20 +1095,57 @@ class Brain(v1.Brain):
             return seq[self.pick(vals)]
         return super().choose(seq, ctx)
 
-    def corp_value(self, name):
+    def _corp_model(self, name):
         bd = behaviors().get(name, {})
         start = bd.get("startingMegaCredits") or all_cards().get(name, {}).get("startingMegaCredits") or 0
         v = start + behavior_value(bd.get("behavior"), self.st)
         v += behavior_value(bd.get("firstAction"), self.st) if isinstance(bd.get("firstAction"), dict) else 0
         moon_req = bool((self.st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion"))
         v += meta.corp_bias(name, self.st.np, moon_required=moon_req)
-        v += tier.bonus(name, self.st, weight=0.25)  # corps matter all game: stronger prior
+        return v
+
+    def corp_value(self, name):
+        """Corporations live or die on ongoing abilities and drawbacks the rollout can't see
+        (Point Luna's draw, Polyphemos' 5-M€ cards): the tier list leads, the model refines.
+        Smoke game: the bot picked Polyphemos [40] over Point Luna [90]."""
+        v = self._tier_blend(name, self._corp_model(name), "corporation", self._corp_model)
+        bd = behaviors().get(name, {})
+        start = bd.get("startingMegaCredits") or all_cards().get(name, {}).get("startingMegaCredits") or 0
         # Merger pays 42 after picking: corps that leave you solvent after the fee are better
         if any((x.get("name") == "Merger") for x in (self.st.me.get("tableau") or [])):
             v += 0.25 * start
             if start < 42:
                 v -= (42 - start) * 0.15
         return v
+
+    TIER_LEAD = 0.65  # weight of the tier list for corp / prelude picks
+
+    def _tier_blend(self, name, model, kind, model_fn):
+        """Blend a model value with the tier score mapped onto the model's own M€ scale
+        (same mean/spread over the whole pool of that card type)."""
+        s = tier.score(name)
+        if s is None:
+            return model
+        key = (kind, round(self.st.gens_left))
+        cache = self.__dict__.setdefault("_tier_stats", {})
+        if key not in cache:
+            pool = [c["name"] for c in all_cards().values() if (c.get("type") or "").lower() == kind
+                    and tier.score(c["name"]) is not None] if isinstance(all_cards(), dict) else []
+            ms = [model_fn(n) for n in pool]
+            ts = [float(tier.score(n)) for n in pool]
+            if len(ms) >= 10:
+                mm, tm = sum(ms) / len(ms), sum(ts) / len(ts)
+                sm = (sum((x - mm) ** 2 for x in ms) / len(ms)) ** 0.5 or 1.0
+                st_ = (sum((x - tm) ** 2 for x in ts) / len(ts)) ** 0.5 or 1.0
+                cache[key] = (mm, sm, tm, st_)
+            else:
+                cache[key] = None
+        stats = cache[key]
+        if not stats:
+            return model
+        mm, sm, tm, st_ = stats
+        tier_mc = mm + (float(s) - tm) / st_ * sm
+        return (1 - self.TIER_LEAD) * model + self.TIER_LEAD * tier_mc
 
     def project_net(self, c, ctx):
         name, cost = c["name"], c.get("calculatedCost", 0)
@@ -1196,7 +1225,7 @@ class Brain(v1.Brain):
     _TIER_VALUED = {"Merger", "Double Down", "Project Eden", "Executive Order", "By-Election",
                     "Co-leadership", "New Partner", "Valuable Gases", "Survey Mission"}
 
-    def _prelude_value(self, name):
+    def _prelude_model(self, name):
         base = self.cv(name) + meta.prelude_bias(name)
         s = tier.score(name)
         no_behavior = not (behaviors().get(name) or {}).get("behavior")
@@ -1208,6 +1237,9 @@ class Brain(v1.Brain):
                 tv *= max(0.8, min(1.4, self.st.gens_left / 9.0))
             base = max(base, tv)
         return base
+
+    def _prelude_value(self, name):
+        return self._tier_blend(name, self._prelude_model(name), "prelude", self._prelude_model)
 
     def _prelude_pair(self, names):
         """Pick 2 preludes as a pair: Double Down copies the other prelude's effect."""

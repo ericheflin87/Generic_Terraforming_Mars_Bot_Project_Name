@@ -781,6 +781,28 @@ def test_eric_prior_never_rescues_losing_action():
     assert b.option_value(opt, {}) < 0
 
 
+def test_corp_pick_follows_tier_list_for_hidden_abilities():
+    """Smoke game: the bot took Polyphemos [40] over Point Luna [90]."""
+    v = _turmoil_view(gen=1, mc=0, mcprod=0)
+    v["thisPlayer"]["tableau"] = []
+    b = _brain(v)
+    assert b.corp_value("Point Luna") > b.corp_value("Polyphemos")
+    pair = b._prelude_pair(["Executive Order", "Boom Town", "Corporate Archives", "Floating Trade Hub",
+                            "Project Eden", "Terraforming Deal", "Experimental Forest", "Trade Advance", "Merger"])
+    assert "Project Eden" in pair, pair
+
+
+def test_broke_sell_is_small_not_a_jackpot():
+    """When broke, selling dead cards may beat passing, but only by about what the cards return."""
+    hand = [{"name": "Giant Solar Shade", "calculatedCost": 27}, {"name": "Ants", "calculatedCost": 9},
+            {"name": "Venus Magnetizer", "calculatedCost": 7}]
+    v = _turmoil_view(gen=3, mc=1, mcprod=2, hand=hand)
+    v["game"].update(temperature=-30, oxygenLevel=0, venusScaleLevel=0)
+    b = _brain(v)
+    val = b._sell_patents_value({"cards": hand})
+    assert val < 5.0, val
+
+
 def test_journal_state_snapshot():
     from tmbot.runner import _journal_state
     v = _turmoil_view(gen=4, mc=12, mcprod=3)
