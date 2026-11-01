@@ -29,6 +29,19 @@ def config(n_players=2, expansions=(), board='tharsis', seed=1, **over):
     return cfg
 
 
+ERIC_EXPANSIONS = ('corpera', 'promo', 'venus', 'colonies', 'prelude', 'prelude2', 'turmoil',
+                   'community', 'moon', 'ceo')
+
+
+def eric_preset(seed=1, n_players=3):
+    """The settings Eric actually plays (game gf8ae1e2154de): 3p, draft, two corps,
+    Moon + Venus required, CEOs, Turmoil, Colonies, solar phase, Amazonis Planitia."""
+    return dict(n_players=n_players, expansions=ERIC_EXPANSIONS, board='amazonis planitia', seed=seed,
+                draftVariant=True, preludeDraftVariant=True, twoCorpsVariant=True,
+                requiresMoonTrackCompletion=True, requiresVenusTrackCompletion=True,
+                solarPhaseOption=True, startingCorporations=6, startingPreludes=8, startingCeos=6)
+
+
 def create(**kw):
     g = TMClient(LOCAL).create_game(config(**kw))
     return [f"{LOCAL}/player?id={p['id']}" for p in g["players"]]

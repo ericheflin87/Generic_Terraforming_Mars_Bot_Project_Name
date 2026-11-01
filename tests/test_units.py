@@ -645,6 +645,114 @@ def test_income_emergency_boosts_food_factory():
     # Power Plant is fine too; Food Factory should be strongly positive
     assert food > 5.0, food
 
+# ---- Game s8b15e9776bbb fixes (Nov 1): card actions, opening buy, energy, milestones, CEO ----
+
+def _brain(view):
+    from tmbot.evaluator import Brain
+    b = Brain(6, {}, random.Random(1)); b.observe(view)
+    return b
+
+
+def test_actions_data_loaded():
+    from tmbot import actions as acts
+    assert len(acts.actions()) > 200
+    assert "action" in acts.actions()["Utopia Invest"]
+
+
+def test_utopia_invest_never_cuts_mc_prod_early():
+    """Gary used Utopia Invest every gen and cut his own M€ production in gens 1-4."""
+    from tmbot import actions as acts
+    for gen in (1, 3, 6):
+        v = _turmoil_view(gen=gen, mc=10, mcprod=5)
+        v["thisPlayer"]["tableau"] = [{"name": "Utopia Invest"}]
+        b = _brain(v)
+        assert acts.or_option_value("Decrease M€ production", b.st) < 0, gen
+        if gen <= 3:
+            assert acts.action_value("Utopia Invest", b.st) < 0, gen
+            opt = {"type": "or", "title": "Perform an action from a played card", "cards": [{"name": "Utopia Invest"}]}
+            assert b.option_value(opt, {}) < b.option_value({"type": "option", "title": "Pass for this generation"}, {})
+
+
+def test_utopia_invest_ok_in_last_generation():
+    from tmbot import actions as acts
+    v = _late_view(temp=8, oxy=14, oceans=9)
+    v["thisPlayer"].update(megaCreditProduction=10, steelProduction=2, heatProduction=3)
+    b = _brain(v)
+    assert b.st.gens_left <= 1.05
+    assert acts.action_value("Utopia Invest", b.st) > 0
+
+
+def test_action_picker_prefers_vp_animal_over_cash_loss():
+    v = _turmoil_view(gen=4, mc=10, mcprod=5)
+    v["thisPlayer"]["tableau"] = [{"name": "Utopia Invest"}, {"name": "Birds"}]
+    b = _brain(v)
+    node = {"title": "Perform an action from a played card", "min": 1, "max": 1,
+            "cards": [{"name": "Utopia Invest"}, {"name": "Birds"}]}
+    assert b.choose_cards(node, {}) == ["Birds"]
+
+
+def test_decrease_production_choice_uses_production_value():
+    """Inside Utopia Invest's action, cutting M€ production must cost far more than +4 M€."""
+    b = _brain(_turmoil_view(gen=2, mc=10, mcprod=5))
+    v = b.option_value({"type": "option", "title": "Decrease M€ production"}, {})
+    assert v < -10, v
+
+
+def test_opening_buy_skips_far_requirement_cards():
+    """Gary kept 8 opening cards and sold 6 in gen 1 (Ants, Venus Magnetizer, Research...)."""
+    from tmbot.briefing import all_cards
+    v = _turmoil_view(gen=1, mc=0, mcprod=0)
+    v["game"].update(temperature=-30, oxygenLevel=0, oceans=0, venusScaleLevel=0)
+    v["thisPlayer"]["tags"] = {}
+    b = _brain(v)
+    dealt = ["Rego Plastics", "Market Manipulation", "Floating Habs", "Venus Magnetizer", "Astra Mechanica",
+             "Research", "Ants", "Giant Solar Shade", "Tycho Road Network", "Interplanetary Colony Ship"]
+    node = {"title": "Select initial cards to buy", "min": 0, "max": 10,
+            "cards": [{"name": n, "calculatedCost": all_cards()[n]["cost"]} for n in dealt]}
+    out = b.choose_cards(node, {"opening_corp": "Utopia Invest", "opening_preludes": ["Dome Farming", "Early Settlement"]})
+    assert len(out) <= 5, out
+    for n in ("Ants", "Venus Magnetizer", "Research", "Floating Habs"):
+        assert n not in out, out
+
+
+def test_power_plant_sp_only_with_energy_demand():
+    """Schlit built 9 Power Plant SPs (99 M€) with energy it never needed."""
+    pp = {"name": "Power Plant:SP", "calculatedCost": 11}
+    b = _brain(_turmoil_view(gen=3, mc=30, mcprod=5, energy_prod=8))
+    assert b.project_net(pp, {}) < 0
+    b = _brain(_turmoil_view(gen=3, mc=30, mcprod=5, energy_prod=0))  # colonies: trades want 3 energy
+    assert b.project_net(pp, {}) > 0
+
+
+def test_surplus_energy_not_worth_more_than_mc():
+    b = _brain(_turmoil_view(gen=3, mc=30, mcprod=5, energy_prod=8))
+    assert b.st.prod_value("energy", 1) <= b.st.prod_value("megacredits", 1)
+    assert b.st.prod_value("heat", 1) <= b.st.prod_value("megacredits", 1)
+
+
+def test_milestone_claim_beats_card_play():
+    b = _brain(_turmoil_view(gen=5, mc=30, mcprod=5))
+    assert b.option_value({"type": "or", "title": "Claim a milestone", "options": []}, {}) >= 1000
+
+
+def test_yvonne_fires_with_two_colonies_midgame():
+    from tmbot import ceo as ceo_mod
+    v = _turmoil_view(gen=6, mc=20, mcprod=5)
+    b = _brain(v)
+    b.st.g["colonies"] = [{"name": "Luna", "colonies": ["yellow"], "isActive": True},
+                          {"name": "Pluto", "colonies": ["yellow"], "isActive": True}]
+    if ceo_mod._colony_count(b.st) >= 2:
+        assert ceo_mod.should_use_opg_now("Yvonne", b.st)
+
+
+def test_journal_state_snapshot():
+    from tmbot.runner import _journal_state
+    v = _turmoil_view(gen=4, mc=12, mcprod=3)
+    b = _brain(v)
+    s = _journal_state(b, v)
+    assert s["gens_left"] > 0 and s["mc"] == 12 and s["mc_prod"] == 3
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

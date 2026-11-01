@@ -327,7 +327,9 @@ def future_opg_value(name, st):
     if name == "Floyd":
         return min(13 + 2 * (gen + max(0, int(G) - 1)), 25) * 0.7 + 3.0
     if name == "Yvonne":
-        return 6.0 * max(1, _colony_count(st) + min(2, int(G // 2)))
+        # at most one more colony is a realistic wait (game s8b15e9776bbb: waiting for two
+        # more meant Yvonne only fired in the final generation)
+        return 6.0 * max(1, _colony_count(st) + (1 if G >= 3 else 0))
     if name == "Greta":
         return 4.0 * min(10, 3 + int(G // 2))  # bigger TR turns later
     if name == "Ingrid":
@@ -353,9 +355,14 @@ def should_use_opg_now(name, st):
         return True
     if G <= 1.2 and cur > 0:
         return True
+    # a once-per-game action that is never used is worth nothing: fire once the end is in sight
+    if G <= 4.0 and cur >= 6.0:
+        return True
     # THIS-GENERATION activators: use at start of a productive gen, not as filler
     if name in ("Greta", "Ingrid", "Rogers", "Xavier"):
         return cur >= 8.0 and G >= 1.5
+    if name == "Yvonne":
+        return _colony_count(st) >= 2 or (G <= 4.0 and cur >= 6.0)
     # Jansson / Yvonne / Ulrich: wait for board development
     if name in ("Jansson", "Yvonne", "Gaia", "Ulrich"):
         if cur < 6.0 and G > 2.5:

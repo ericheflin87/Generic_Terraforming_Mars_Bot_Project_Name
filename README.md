@@ -93,3 +93,12 @@ The bot asks for a difficulty from 1 to 6 for each seat that doesn't have one ye
   - 2p Corp+Prelude+CEO ×8: 4–4 (mixed; fan CEO priors soft)
   - 5p Corp+Prelude ×4: new took 3/4 first places
 - Unit tests: all 12 passing. Deployed to live serve after these results.
+
+### Nov 1 update (Claude): fixes from game s8b15e9776bbb (Eric 247, Gary 118, Schlit 82)
+- **Card actions are now scored.** `data/actions.json` (from `tools/export_actions.py`, read from the server's card source) + `tmbot/actions.py`. Before, every blue-card action scored a flat 3.0, so Gary used Utopia Invest every generation and cut his own M€ production in gens 1–4.
+- **Opening buy** (`Brain._initial_buy`): budgets from the chosen corp + preludes and skips cards with far-off requirements. Gary kept 8 and Schlit 7 opening cards, then sold 13 of them in gen 1.
+- **Energy/heat production** no longer outscore M€ production; energy only counts fully up to real demand (trades, energy-spending actions). The Power Plant SP is skipped when energy is already surplus (Schlit built 9).
+- **Milestones** are claimed the moment they're offered. **Yvonne** fires with 2 colonies, and every CEO fires when ≤4 gens remain.
+- **Decision journal** logs the bot's `gens_left`, cash, production and hand size on every move.
+- **Bench:** `tests/bench.py N "6,6g,6g"` on the local server with Eric's settings (`tests/localgame.py: eric_preset`). `6g` = frozen Grok engine (`evaluator_v2_grok.py`). Start the server with `bin/tmsrc-start.ps1`.
+- Not yet validated in local games: the server at C:\tmsrc still needs `npm ci` + `npm run build`.

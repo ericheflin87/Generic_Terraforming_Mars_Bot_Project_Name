@@ -1,0 +1,1308 @@
+"""FROZEN copy of the evaluator as Grok left it (baseline fe119d8). Benchmark tag: 6g.
+v2 evaluator: situational, rollout-based valuation (no fixed phases, no hard thresholds).
+
+Every decision reads the live table and asks one question: "how many VP does this add by the end
+of the game, given how many generations are probably left?"  Values are still returned in
+"M€-now" units (VP / value-of-a-M€-today) so the move builder and payment code are unchanged.
+
+Core pieces
+- Pace model: generations left from the global steps remaining and the *observed* rate at which the
+  whole table is closing them (own history + heat/plant stockpiles that are about to convert),
+  as a small distribution (G-1, G, G+1) instead of a single number.
+- Rollout of a delta: production / stock / TR / cards / discounts / blue actions are played forward
+  generation by generation; every M€ that arrives with k generations left converts to VP at
+  vp_per_mc(k), which compounds when there is time to reinvest and collapses to the
+  greenery-standard-project rate in the last generation. So engine-vs-VP emerges by itself.
+- Opponent model: each player's VP growth rate (TR, production, tableau) tracked per generation;
+  used to project award winners at game end, milestone races, and whether we gain by speeding up or
+  slowing the end of the game (raising a global moves the end closer for everybody).
+The old evaluator is kept untouched as evaluator_v1.py.
+"""
+import json, math, re
+from .briefing import all_cards
+from . import evaluator_v1 as v1
+from .evaluator_v1 import behaviors, LEVELS, SP_TABLE, BONUS_V  # noqa: F401  (re-exported)
+from .moves import text
+from . import ceo as ceo_mod
+from . import meta_priors as meta
+from . import eric_style as eric
+
+GROWTH = float(__import__("os").environ.get("TMBOT_GROWTH", 0.05))  # engine return per generation of a reinvested M€ (tuned on local self-play)
+import os as _os
+ABL = set(_os.environ.get("TMBOT_ABL", "").split(","))  # tuning only: ablate parts back to v1
+KB = float(_os.environ.get("TMBOT_KB", 2.0))   # end-timing bias strength
+KP = float(_os.environ.get("TMBOT_KP", 1.3))   # production weight
+KD = float(_os.environ.get("TMBOT_KD", 1.5))   # extra card-draw value
+LATE_RATE = 2.0 / 23   # VP per M€ when nothing is left but greenery standard projects (1 VP + 1 TR)
+
+
+def vp_per_mc(k):
+    """Marginal VP of one M€ that can still be spent with k generations left (k may be fractional)."""
+    if k <= 0:
+        return 0.0
+    k = min(k, 9.0)
+    return LATE_RATE * (1 + GROWTH) ** max(0.0, k - 1) * min(1.0, k)
+
+
+def _total(p):
+    return (p.get("victoryPointsBreakdown") or {}).get("total") or p.get("terraformRating", 20)
+
+
+def _mcprod(p):
+    return p.get("megaCreditProduction") or p.get("megacreditProduction") or 0
+
+
+def engine_income(p):
+    """Rough M€-equivalent income per generation of a player (what their engine produces)."""
+    return (_mcprod(p) + p.get("terraformRating", 20) + 1.8 * (p.get("steelProduction") or 0)
+            + 2.6 * (p.get("titaniumProduction") or 0) + 1.6 * (p.get("plantProduction") or 0)
+            + 0.8 * (p.get("energyProduction") or 0) + 0.5 * (p.get("heatProduction") or 0))
+
+
+class State(v1.State):
+    """Live table read. Same fields as v1.State (so shared helpers still work) plus a pace model."""
+    def __init__(self, view, pace_hist=None):
+        super().__init__(view)
+        g, players = self.g, view["players"]
+        gen = g.get("generation", 1)
+        steps = self.steps_left
+        # steps the table is about to take for free: heat and plant stockpiles convert next turn
+        imminent = 0.0
+        for p in players:
+            if self.temp_left:
+                imminent += min(self.temp_left, (p.get("heat", 0) or 0) // 8) * 0.7
+            if self.oxy_left:
+                imminent += min(self.oxy_left, (p.get("plants", 0) or 0) // 8) * 0.7
+        prior = 2.2 + 1.6 * min(self.np, 5) + (1 if g.get("gameOptions", {}).get("solarPhaseOption") else 0)
+        prior *= 1.0 + 0.06 * max(0, gen - 4)  # engines accelerate
+        pace = prior
+        if pace_hist and len(pace_hist) >= 2:
+            gens = sorted(pace_hist)
+            span = gens[-1] - gens[0]
+            if span > 0:
+                obs = (pace_hist[gens[0]] - pace_hist[gens[-1]]) / span
+                # recent generations matter more: blend last-gen rate too
+                if len(gens) >= 3:
+                    obs = 0.5 * obs + 0.5 * (pace_hist[gens[-2]] - pace_hist[gens[-1]])
+                obs *= 1.0 + 0.06 * max(0, gen - 6)
+                w = min(1.0, span / 3)
+                pace = max(1.5, w * obs + (1 - w) * prior)
+        if "pace" in ABL:
+            pace = prior
+        self.pace = pace
+        if self.np == 1:
+            pass  # solo keeps the fixed-length game from v1
+        else:
+            self.gens_left = max(1.0, (steps - imminent) / pace + 0.5) if steps > 0 else 1.0
+        # Moon rates advance far slower than Mars/Venus parameters. Counting moon_left at the
+        # Mars pace collapses gens_left to ~3 while 20+ moon steps remain, which makes _buy
+        # refuse every card (room = future - hand_cost goes negative). Floor by a slow moon pace.
+        if getattr(self, "moon_left", 0) > 0:
+            moon_pace = 0.5 + 0.2 * min(self.np, 5)  # ~1.5 rates/gen in 5p, ~0.9 in 2p
+            self.gens_left = max(self.gens_left, self.moon_left / max(0.4, moon_pace) + 0.5)
+        # Venus completion is also slow when still required and unfinished
+        if (self.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion") and self.venus_left > 0:
+            venus_pace = 0.4 + 0.15 * min(self.np, 5)
+            self.gens_left = max(self.gens_left, self.venus_left / max(0.3, venus_pace) + 0.5)
+        self.phase = "engine" if self.gens_left > 3 else "cashout"  # legacy field only (v1 helpers)
+        self.u0 = vp_per_mc(self.gens_left)
+        self.end_bias = 0.0
+        self.rush = False
+        self.players = players
+        self.me_p = next((p for p in players if p["color"] == self.my_color), self.me)
+
+    # ---- pace distribution (rollout over uncertainty in game length) ----
+    def g_samples(self):
+        G = self.gens_left
+        if self.np == 1 or G <= 1.05:
+            return [(G, 1.0)]
+        return [(max(1.0, G - 1), 0.25), (G, 0.5), (G + 1, 0.25)]
+
+    # ---- unit conversions ----
+    def mc(self, vp):
+        """VP -> M€-now units."""
+        return vp / max(self.u0, 1e-3)
+
+    def vp_value(self):
+        return self.mc(1.0)
+
+    def money_weight(self):
+        # a M€ kept is worth what it can buy next generation; in the last generation leftover cash is ~0
+        if self.gens_left <= 1.05:
+            return 0.05
+        return min(1.0, vp_per_mc(self.gens_left - 1) / self.u0 + 0.05)
+
+    # ---- rollout of a stream ----
+    def stream_vp(self, per_gen_vp_fn):
+        """Expected VP of something that pays every remaining production phase. per_gen_vp_fn(k)->VP
+        for a payment arriving with k generations left to use it."""
+        tot = 0.0
+        for G, w in self.g_samples():
+            k, s = G - 1, 0.0  # production phase at end of this gen: first payment has G-1 gens to spend
+            while k > -0.5:
+                s += per_gen_vp_fn(max(0.0, k))
+                k -= 1
+            tot += w * s
+        return tot
+
+    def tr_value(self):
+        """TR: 1 VP + 1 M€ per remaining production phase, minus Reds tax."""
+        return self.mc(1.0) + self.mc(self.stream_vp(vp_per_mc)) - self.tr_tax
+
+    def global_value(self, param):
+        left = {"temperature": self.temp_left, "oxygen": self.oxy_left, "oceans": self.ocean_left,
+                "venus": self.venus_left}.get(param, 1)
+        if left <= 0:
+            return 0.0
+        v = self.tr_value() + self.end_bias
+        return v
+
+    def prod_value(self, kind, n):
+        if n == 0:
+            return 0.0
+        if kind == "megacredits":
+            vp = self.stream_vp(vp_per_mc)
+        elif kind == "steel":
+            vp = self.stream_vp(lambda k: 1.8 * vp_per_mc(k))
+        elif kind == "titanium":
+            vp = self.stream_vp(lambda k: 2.6 * vp_per_mc(k))
+        elif kind == "plants":
+            # 8 plants -> greenery: 1 VP + TR (if oxygen left) + city adjacency; or just M€-ish if late
+            gvp = 1.0 + (1.0 if self.oxy_left > 0 else 0.0) + 0.3
+            vp = self.stream_vp(lambda k: max(gvp / 8.0, 1.6 * vp_per_mc(k)) if k >= 0 else 0)
+            vp *= 0.85  # last partial batch of plants is often wasted
+        elif kind == "heat":
+            hv = 1.0 / 8.0 if self.temp_left > 0 else 0.0
+            vp = self.stream_vp(lambda k: max(hv * (1.0 + (k > 0)), 0.3 * vp_per_mc(k)))
+        elif kind == "energy":
+            vp = self.stream_vp(lambda k: 1.3 * vp_per_mc(k) + (1 / 16.0 if self.temp_left else 0))
+        else:
+            vp = self.stream_vp(vp_per_mc)
+        # Long Venus+Mars / early gens: production is the whole game — bump MC/steel/ti especially
+        gen = self.g.get("generation", 1)
+        early = 1.0
+        if gen <= 5 and self.gens_left >= 6:
+            early += 0.12 * (6 - gen)  # up to ~+60% at gen 1
+            if kind in ("megacredits", "steel", "titanium"):
+                early += 0.18
+            elif kind in ("energy", "heat", "plants"):
+                early += 0.08
+        return self.mc(vp) * n * early if n > 0 else self.mc(vp) * n * early
+
+
+def behavior_value(b, st, know=1.0):
+    """Rollout value (M€-now) of a behavior dict."""
+    if not b:
+        return 0.0
+    v = 0.0
+    for k, n in (b.get("production") or {}).items():
+        if isinstance(n, (int, float)):
+            v += st.prod_value(k, n) * KP
+    for k, n in (b.get("stock") or {}).items():
+        if isinstance(n, (int, float)):
+            if k == "plants":
+                v += n * max(1.2, st.mc((2.0 if st.oxy_left else 1.0) / 8))
+            elif k == "heat":
+                v += n * (st.mc(1 / 8) if st.temp_left else 0.2)
+            else:
+                v += n * v1.STOCK_V.get(k, 1.0)
+    for k, n in (b.get("global") or {}).items():
+        if isinstance(n, (int, float)):
+            v += n * st.global_value(k)
+    if isinstance(b.get("tr"), (int, float)):
+        v += b["tr"] * st.tr_value()
+    if "ocean" in b:
+        v += st.global_value("oceans") + 2
+    if "greenery" in b:
+        v += st.global_value("oxygen") + st.vp_value() + st.mc(0.3)
+    if "city" in b:
+        # Cities score adjacent greenery. In 2–3p this is often the biggest endgame swing
+        # (game 3: 0 cities vs 29 city VP). Value scales with player count and time left.
+        base = 1.2 + min(3.0, 0.4 * st.gens_left)
+        if st.np <= 2:
+            base += 1.8  # must place cities in 2p
+        elif st.np == 3:
+            base += 0.8
+        v += st.mc(base) + 2
+    if "tile" in b:
+        v += 3
+    dc = b.get("drawCard")
+    cnt = dc if isinstance(dc, (int, float)) else (dc.get("count", 1) if isinstance(dc, dict) and isinstance(dc.get("count", 1), (int, float)) else (1 if dc else 0))
+    if cnt:
+        v += cnt * card_draw_value(st)
+    if "colonies" in b or "colony" in b:
+        v += 4 + st.mc(st.stream_vp(lambda k: 2.5 * vp_per_mc(k)))
+    if "decreaseAnyProduction" in b or "removeAnyPlants" in b:
+        v += 1.5 if st.np > 1 else 0
+    if b.get("addResources") or b.get("addResourcesToAnyCard"):
+        v += 2
+    if "titaniumValue" in b or "steelValue" in b:
+        v += st.mc(st.stream_vp(lambda k: 1.2 * vp_per_mc(k)))
+    if b.get("or"):
+        opts = b["or"].get("behaviors") or []
+        v += max([behavior_value(o, st, know) for o in opts] or [0])
+    return v * know
+
+
+def card_draw_value(st):
+    """A drawn card is an option: worth more with time to play it (Eric's 'hold cards' style)."""
+    # Meta: card draw is the #1 engine pillar; worth more in long/2p games.
+    long_bonus = 1.2 * min(1.0, max(0.0, (st.gens_left - 3) / 5))
+    p2 = 0.8 if st.np <= 2 else 0.0
+    return 1.5 + KD + 2.5 * min(1.0, (st.gens_left - 0.5) / 3) + long_bonus + p2
+
+
+def cards_per_gen(st):
+    me = st.me_p
+    return 2.5 + min(4.0, engine_income(me) / 12.0)
+
+
+def card_value(name, st, know=1.0, played=False):
+    c, bd = all_cards().get(name, {}), behaviors().get(name, {})
+    G = st.gens_left
+    v = behavior_value(bd.get("behavior"), st, know)
+    vp = bd.get("vp", c.get("victoryPoints"))
+    if isinstance(vp, (int, float)):
+        v += st.mc(vp)
+    elif isinstance(vp, dict):
+        if "resourcesHere" in vp:
+            per = vp.get("per", 1) or 1
+            gens_of_actions = max(0.0, G - 0.5)
+            # Game 5: Katya's Pride of Earth / Luna Senate / Copernicus Tower — resource VP
+            # compounds hard in long Moon games. Value the action loop more aggressively.
+            rate = 1.35 if c.get("hasAction") else 0.65
+            # Longer games (Moon/Venus floors) make these the main scoring path in 5p too
+            long_mult = 1.0 + 0.08 * max(0.0, G - 4)
+            v += st.mc(gens_of_actions * rate / per * long_mult)
+        elif "tag" in vp:
+            # Tag multipliers (Luna Senate, Off-World City Living): scale with expected tags
+            v += st.mc(2.0 + 0.45 * G)
+        else:
+            v += st.mc(1.5)
+    if c.get("hasAction"):
+        # Resource-VP cards already count the add-resource action loop above; don't double-count
+        # (regression: Penguins etc. scored ~300 M€ and broke sell-patents "dead card" detection).
+        if isinstance(vp, dict) and "resourcesHere" in vp:
+            av = behavior_value(bd.get("action"), st, know) if bd.get("action") else 0.0
+            # only count non-resource side effects of the action (draw, production, etc.)
+            if av > 3.5:
+                v += (av - 3.0) * 0.5 * max(0.0, G - 0.5)
+        else:
+            av = behavior_value(bd.get("action"), st, know) if bd.get("action") else 3.0
+            # used once per generation for the rest of the game
+            per_use = max(1.0, av) * 0.8
+            v += per_use * max(0.0, G - 0.5)
+    if c.get("cardDiscount"):
+        disc = c["cardDiscount"]
+        amt = (disc[0] if isinstance(disc, list) else disc).get("amount", 1) if disc else 1
+        share = 1.0 if not (isinstance(disc, dict) and disc.get("tag")) and not (isinstance(disc, list) and disc and disc[0].get("tag")) else 0.4
+        v += st.mc(st.stream_vp(lambda k: amt * share * cards_per_gen(st) * vp_per_mc(k + 1)))
+    tags = c.get("tags", [])
+    v += 0.6 * len([t for t in tags if t != "event"]) * min(1.0, G / 4)
+    if "science" in tags:
+        v += 0.8 * min(1.0, G / 3)
+    if c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp:
+        v += 2.0 * max(0.0, G - 0.5)  # ongoing effect we do not model precisely
+    sm = bd.get("startingMegaCredits") or c.get("startingMegaCredits")
+    if sm:
+        v += sm
+    # Soft meta priors: cornerstone engine/VP cards and income fixers
+    ctype = c.get("type") or bd.get("type") or ""
+    if ctype == "prelude" or c.get("cardType") == "prelude":
+        v += meta.prelude_bias(name)
+    hw = meta.hate_weight(name, st.np)
+    if hw:
+        # keep priority (half of hate weight) even when we own the plan
+        v += 0.35 * hw
+    # Negative MC production after gen 3: income cards jump the queue (game 2 lesson)
+    gen = st.g.get("generation", 1)
+    mcprod = st.me.get("megaCreditProduction") or st.me.get("megacreditProduction") or 0
+    if gen >= 3 and mcprod < 0 and meta.is_income_fix(name):
+        v += 8.0 + 2.0 * abs(min(0, mcprod))
+    # Global discounts are engine holy trinity — boost beyond behavior stream
+    if c.get("cardDiscount") and st.gens_left > 2.5:
+        v += 2.0 + 0.8 * min(4.0, st.gens_left)
+    # Moon cards when track completion is required (FAN_STRATEGY + game 5)
+    if "moon" in (tags or []) and (st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion"):
+        # Game 5: Katya scored ~30+ VP from Moon cards while bots placed zero moon tiles.
+        # Bias harder when many moon rates remain; still soft so behavior rollout leads.
+        moon_left = getattr(st, "moon_left", 0) or 0
+        v += meta.MOON_CARD_BIAS + 0.55 * min(6.0, st.gens_left) + 0.25 * min(12.0, moon_left)
+    # Flat card VP that is already on the card (not resource-scaled) got underweighted vs TR in 5p
+    if isinstance(vp, (int, float)) and vp >= 2 and G >= 4:
+        v += st.mc(0.35 * min(4.0, G - 3))
+    return v
+
+
+PARTIES = ("Mars First", "Scientists", "Unity", "Greens", "Reds", "Kelvinists")
+
+# Typical standard-project costs (server may discount; used when the menu option has no card list)
+_SP_COSTS = {
+    "Power Plant": 11, "Asteroid": 14, "Aquifer": 18, "Greenery": 23, "City": 25,
+    "Air Scrapping": 15, "Build Colony": 17, "Buffer Gas": 16,
+}
+
+
+def _party_counts(party, color):
+    """Return (our_delegates, leader_color, leader_count, total) for a turmoil party dict."""
+    dels = party.get("delegates") or []
+    counts = {}
+    if isinstance(dels, dict):
+        counts = {str(k).lower(): int(v or 0) for k, v in dels.items()}
+    else:
+        for d in dels:
+            if isinstance(d, dict):
+                counts[str(d.get("color", "")).lower()] = int(d.get("number") or d.get("count") or 1)
+            elif isinstance(d, str):
+                counts[d.lower()] = counts.get(d.lower(), 0) + 1
+    ours = counts.get(str(color).lower(), 0)
+    leader = party.get("partyLeader")
+    if leader is not None and not isinstance(leader, str):
+        leader = getattr(leader, "color", None) or str(leader)
+    leader_s = str(leader).lower() if leader else None
+    lead_n = counts.get(leader_s, 0) if leader_s else (max(counts.values()) if counts else 0)
+    return ours, leader_s, lead_n, sum(counts.values())
+
+
+def _req_gap(name, st):
+    """Rough 'how far' from meeting requirements (0 = met / none). Higher => hold or sell."""
+    meta_c = all_cards().get(name) or {}
+    reqs = meta_c.get("requirements") or []
+    if not reqs:
+        return 0.0
+    g = st.g
+    tags = (st.me_p.get("tags") if getattr(st, "me_p", None) else None) or (st.me.get("tags") or {})
+    gap = 0.0
+    for r in reqs:
+        if not isinstance(r, dict):
+            continue
+        if "oceans" in r:
+            need, have = int(r.get("count") or r["oceans"]), int(g.get("oceans") or 0)
+            if r.get("max"):
+                gap = max(gap, 0.0 if have <= need else 99)
+            else:
+                gap = max(gap, max(0, need - have) * 1.2)
+        elif "oxygen" in r:
+            need, have = int(r.get("count") or r["oxygen"]), int(g.get("oxygenLevel") or 0)
+            if r.get("max"):
+                gap = max(gap, 0.0 if have <= need else 99)
+            else:
+                gap = max(gap, max(0, need - have) * 1.0)
+        elif "temperature" in r or "temp" in r:
+            need = int(r.get("count") or r.get("temperature") or 0)
+            have = int(g.get("temperature") or -30)
+            if r.get("max"):
+                gap = max(gap, 0.0 if have <= need else 99)
+            else:
+                gap = max(gap, max(0, (need - have) // 2))
+        elif "venus" in r:
+            need, have = int(r.get("count") or r["venus"]), int(g.get("venusScaleLevel") or 0)
+            if r.get("max"):
+                gap = max(gap, 0.0 if have <= need else 99)
+            else:
+                gap = max(gap, max(0, need - have) / 2.0)
+        elif "tag" in r:
+            tag = str(r["tag"]).lower()
+            need = int(r.get("count") or 1)
+            have = int(tags.get(tag) or 0)
+            gap = max(gap, max(0, need - have) * 1.5)
+        elif "party" in r:
+            ruling = (g.get("turmoil") or {}).get("ruling")
+            if ruling != r.get("party"):
+                gap = max(gap, 2.5)
+    return gap
+
+
+def _near_term_play_budget(st, gens=3.0):
+    """MC we can realistically spend on *playing* cards in the next few gens.
+    Do not treat full TR×gens_left as a license to buy a warehouse of unaffordable cards
+    (live bug: botGrok MCp=0 bought 3–4/gen then sat on 10 unplayable cards)."""
+    me = st.me
+    cash = me.get("megacredits", 0) or 0
+    steel = (me.get("steel") or 0) * (me.get("steelValue") or 2)
+    ti = (me.get("titanium") or 0) * (me.get("titaniumValue") or 3)
+    # TR income is real but must also fund research (3 M€/card); count half of TR as play fuel
+    per_gen = _mcprod(me) + 0.45 * (me.get("terraformRating") or 20)
+    return cash + 0.5 * (steel + ti) + per_gen * min(float(gens), max(1.0, st.gens_left))
+
+
+def _reqs_ok(name, st):
+    """True when card requirements are met now (gap ~0)."""
+    return _req_gap(name, st) <= 0.05
+
+
+def _practical_hold_ev(name, cost, st):
+    """Conservative keep-in-hand EV for sell decisions (avoids inflated action-loop cv).
+    Unaffordable-soon cards score as dead even if their production *would* be great."""
+    bd = behaviors().get(name, {})
+    gap = _req_gap(name, st)
+    if gap >= 99:
+        return -8.0
+    # Far requirements: speculation, not a plan — don't double-count production hold
+    if gap >= 5.0:
+        return -3.0 - 0.3 * gap
+    near = _near_term_play_budget(st, 3.0)
+    tags = (all_cards().get(name) or {}).get("tags") or []
+    cash = st.me.get("megacredits", 0) or 0
+    pay = cash
+    if "building" in tags:
+        pay += (st.me.get("steel") or 0) * (st.me.get("steelValue") or 2)
+    if "space" in tags:
+        pay += (st.me.get("titanium") or 0) * (st.me.get("titaniumValue") or 3)
+    # Can't afford in ~3 gens even with income → dead weight (sell for cash to play cheaper engine)
+    if cost > near + 2 and cost > pay:
+        return -5.0 - 0.05 * (cost - near)
+    # Hold value: modest behavior only (not full stream) — playing now is valued in project_net
+    v = behavior_value(bd.get("behavior"), st) * 0.25
+    vp = bd.get("vp", (all_cards().get(name) or {}).get("victoryPoints"))
+    if isinstance(vp, (int, float)):
+        v += st.mc(vp) * 0.35
+    elif isinstance(vp, dict):
+        v += st.mc(0.8)
+    if gap >= 3.0 and st.g.get("generation", 1) <= 6:
+        v -= 4.0 + gap
+    else:
+        v -= 1.5 * gap
+    if gap >= 1.5 and cost > near * 0.65:
+        return -4.0 - gap
+    mw = st.money_weight()
+    income = _mcprod(st.me) + 0.45 * (st.me.get("terraformRating") or 20)
+    short = max(0.0, float(cost) - pay)
+    gens_to_pay = short / max(4.0, income)
+    if gens_to_pay > st.gens_left * 0.55 or gens_to_pay + gap * 0.5 > st.gens_left + 0.5:
+        return -6.0
+    gen = st.g.get("generation", 1)
+    mcprod = _mcprod(st.me)
+    # Broke engine: holding expensive non-income cards is anti-Eric (he plays what he buys)
+    if mcprod < 3 and cost >= 12 and gen <= 8:
+        prod = (bd.get("behavior") or {}).get("production") or {}
+        mc_gain = prod.get("megacredits") or 0
+        if not (isinstance(mc_gain, (int, float)) and mc_gain > 0):
+            v -= 4.0
+    v -= cost * mw * (0.25 + 0.2 * min(2.0, gens_to_pay))
+    return v
+
+
+def _party_place_value(st, party_name):
+    """M€-now value of putting one of our delegates into party_name."""
+    turmoil = st.g.get("turmoil") or {}
+    if not turmoil:
+        return 0.0
+    me = st.my_color
+    parties = {p.get("name"): p for p in (turmoil.get("parties") or []) if isinstance(p, dict)}
+    party = parties.get(party_name)
+    if not party:
+        return 0.5
+    ours, leader, lead_n, _tot = _party_counts(party, me)
+    tags = st.me.get("tags") or {}
+    mcprod = _mcprod(st.me)
+    heat_p = st.me.get("heatProduction") or 0
+    energy_p = st.me.get("energyProduction") or 0
+    plantish = (st.me.get("plantProduction") or 0) + (tags.get("plant") or 0) + (tags.get("microbe") or 0) + (tags.get("animal") or 0)
+    # Policy / bonus fit for our engine
+    fit = {
+        "Mars First": 1.0 + 0.4 * (tags.get("building") or 0),
+        "Scientists": 1.2 + 0.5 * (tags.get("science") or 0) + (1.5 if st.gens_left >= 5 else 0),
+        "Unity": 1.0 + 0.45 * ((tags.get("venus") or 0) + (tags.get("earth") or 0) + (tags.get("jovian") or 0))
+                 + 0.8 * (st.me.get("titaniumProduction") or 0),
+        "Greens": 1.0 + 0.35 * plantish,
+        "Reds": 0.2,  # filled below
+        "Kelvinists": 1.0 + 0.6 * heat_p + 0.4 * energy_p + (1.2 if heat_p + energy_p >= 2 else 0),
+    }.get(party_name, 0.8)
+    # Chairman / party-leader swing: becoming leader of dominant party → chair next turmoil (+1 TR)
+    dominant = turmoil.get("dominant")
+    ruling = turmoil.get("ruling")
+    swing = 0.0
+    becomes_leader = False
+    if leader == str(me).lower():
+        fit += 0.4  # reinforce incumbency
+    elif ours + 1 > lead_n:
+        becomes_leader = True
+        swing += 2.5 + 0.15 * st.tr_value()  # party leader influence + possible chair path
+        if party_name == dominant or (not dominant and _tot >= max(
+            (_party_counts(p, me)[3] for p in parties.values()), default=0)):
+            swing += 0.55 * st.tr_value()  # likely chairman next
+    elif ours + 1 == lead_n and leader and leader != str(me).lower():
+        swing += 1.2  # tie for lead (incumbent keeps; still pressure)
+    # Reds: valuable mainly to tax TR-racing opponents when we are not the one rushing TR
+    if party_name == "Reds":
+        my_tr = st.me.get("terraformRating") or 20
+        opp_tr = max((p.get("terraformRating") or 20) for p in st.opps) if st.opps else my_tr
+        # Someone else is ahead on TR / terraforming pace → Reds slows them more than us
+        if opp_tr > my_tr + 1 and st.gens_left <= 6:
+            fit = 2.0 + 0.3 * (opp_tr - my_tr)
+        elif st.gens_left >= 8 and mcprod < 5:
+            fit = -1.0  # early engine game: Reds mostly hurts everyone; don't pile in
+        else:
+            fit = 0.4
+    # Prefer non-ruling parties we can make dominant when their policy fits
+    if party_name != ruling and becomes_leader and fit >= 2.0:
+        swing += 1.5
+    gen = st.g.get("generation", 1)
+    # Early + weak economy: shrink pure politics value
+    if gen <= 5 and mcprod < 4 and st.gens_left >= 8:
+        fit *= 0.55
+        swing *= 0.7
+    return max(-2.0, fit + swing)
+
+
+def _delegate_action_value(st, free):
+    """Value of the 'send a delegate' action (before choosing the party)."""
+    turmoil = st.g.get("turmoil") or {}
+    if not turmoil:
+        return -2.0
+    best = max((_party_place_value(st, name) for name in PARTIES), default=0.0)
+    gen = st.g.get("generation", 1)
+    mcprod = _mcprod(st.me)
+    cash = st.me.get("megacredits", 0) or 0
+    if free:
+        # Free lobby every gen is fine; still don't outrank a real engine play
+        base = 1.6 + 0.35 * min(3.0, best)
+        if gen <= 4 and mcprod < 3:
+            base = min(base, 2.2)  # keep below healthy trades / production plays
+        return base
+    # Paid 5 M€: only when the swing is real
+    cost = 5.0 * st.money_weight()
+    net = best - cost
+    if gen <= 5 and (mcprod < 5 or cash < 12):
+        # Early cash is for cards / colonies / power plants, not politics
+        net -= 3.0
+        if best < 4.0:
+            return -2.5
+    if best < 3.0:
+        return min(-1.0, net)
+    return net
+
+
+class Brain(v1.Brain):
+    """Same interface and level knobs as v1; valuation is the rollout model above."""
+
+    def observe(self, view):
+        hist = self.__dict__.setdefault("pace_hist", {})
+        g = view["game"]
+        gnum = g.get("generation", 1)
+        tmp = v1.State(view)
+        hist.setdefault(gnum, tmp.steps_left)
+        self.st = State(view, hist if self.k["plan"] else None)
+        st = self.st
+        if gnum != self.gen:
+            self.gen = gnum
+            self.forgot = set()
+            for thing in ("action", "milestone", "award", "convert"):
+                if self.rng.random() < self.k["mistake"]:
+                    self.forgot.add(thing)
+            # per-player score history -> growth rates (opponent model)
+            sh = self.__dict__.setdefault("score_hist", {})
+            for p in view["players"]:
+                sh.setdefault(p["color"], {})[gnum] = _total(p)
+        if not self.k["plan"]:
+            return
+        try:
+            self.plan_lanes()
+        except Exception:
+            self.lane = {}
+        # end-of-game timing: do we gain or lose by the game ending sooner?
+        rates = {p["color"]: self.vp_rate(p) for p in view["players"]}
+        mine = _total(st.me_p) + rates[st.my_color] * st.gens_left
+        opp = [(_total(p) + rates[p["color"]] * st.gens_left, rates[p["color"]]) for p in st.opps]
+        if opp:
+            best_proj, best_rate = max(opp)
+            # one step closes ~1/pace of a generation: worth (my rate - leader's rate) per generation
+            delta = (rates[st.my_color] - best_rate) / max(st.pace, 1.0)
+            lead = mine - best_proj
+            bias = -st.mc(delta)  # ending sooner forfeits my faster growth
+            if lead > 0 and delta < 0:
+                bias = st.mc(-delta) * 1.3  # ahead and slower: rush
+            st.end_bias = max(-8.0 * KB, min(8.0 * KB, bias * KB)) if self.level >= 4 and "bias" not in ABL else 0.0
+
+    def vp_rate(self, p):
+        """VP per generation a player is adding: observed history blended with an engine estimate."""
+        est = 1.2 + engine_income(p) * 0.09 + 0.15 * len(p.get("tableau", []) or [])
+        h = getattr(self, "score_hist", {}).get(p["color"], {})
+        if len(h) >= 2:
+            gs = sorted(h)
+            obs = (h[gs[-1]] - h[gs[0]]) / max(1, gs[-1] - gs[0])
+            return 0.5 * obs + 0.5 * est
+        return est
+
+    def cv(self, name):
+        v = card_value(name, self.st, self.k["know"])
+        if self.level >= 4 and getattr(self, "lane", None):
+            v += self.lane_bonus(name)
+        return v
+
+    # ---- projections used by award / milestone / pass decisions ----
+    def _award_score_now(self, p, name):
+        """Best-effort current standing for an award from live player/board state."""
+        n = (name or "").lower()
+        tags = p.get("tags") or {}
+        if n == "banker":
+            return float(_mcprod(p))
+        if n == "miner":
+            return float((p.get("steel") or 0) + (p.get("titanium") or 0))
+        if n == "thermalist":
+            return float(p.get("heat") or 0)
+        if n == "scientist":
+            return float(tags.get("science") or 0)
+        if n == "venuphile":
+            return float(tags.get("venus") or 0)
+        if n in ("contractor", "builder"):
+            return float(tags.get("building") or 0)
+        if n == "space baron":
+            return float(tags.get("space") or 0)
+        if n == "full moon":
+            return float(tags.get("moon") or 0)
+        if n == "landlord":
+            # Mars + Moon tiles (game 5: Katya 13+8=21)
+            col = p.get("color")
+            n_tiles = 0
+            for s in (self.st.g.get("spaces") or []):
+                if s.get("color") == col and s.get("tileType") is not None:
+                    n_tiles += 1
+            mo = (self.st.g.get("moon") or {}).get("spaces") or []
+            for s in mo:
+                if s.get("color") == col and s.get("tileType") is not None:
+                    n_tiles += 1
+            return float(n_tiles)
+        if n == "lunar magnate":
+            col = p.get("color")
+            mo = (self.st.g.get("moon") or {}).get("spaces") or []
+            return float(sum(1 for s in mo if s.get("color") == col and s.get("tileType") is not None))
+        if n == "cultivator":
+            col = p.get("color")
+            return float(sum(1 for s in (self.st.g.get("spaces") or [])
+                             if s.get("color") == col and s.get("tileType") == 0))
+        # Fallback: briefing tag/feature parse
+        desc = ""
+        if self.briefing:
+            desc = self.briefing.award_rules.get(name, "") or ""
+        tags_n, feats, _ = self._needs(desc)
+        return float(self._my_count(p, tags_n, feats))
+
+    def _award_growth(self, p, name):
+        """Expected score gain per remaining generation for projection."""
+        n = (name or "").lower()
+        G = max(0.5, self.st.gens_left)
+        inc = engine_income(p)
+        if n == "banker":
+            # MC prod grows with card engine; high-income players explode (Katya 9→63)
+            return max(0.4, _mcprod(p) * 0.12 + inc / 35.0)
+        if n == "miner":
+            return max(0.3, (p.get("steelProduction") or 0) + (p.get("titaniumProduction") or 0)
+                       + 0.15 * (p.get("steel") or 0) / G)
+        if n == "thermalist":
+            return max(0.2, float(p.get("heatProduction") or 0) * 0.85)
+        if n == "landlord":
+            # Tile pace ≈ greenery/city from plants + engine
+            return 0.35 + (p.get("plantProduction") or 0) * 0.25 + inc / 80.0
+        if n == "lunar magnate" or n == "full moon":
+            moon_left = getattr(self.st, "moon_left", 0) or 0
+            moon_tags = float((p.get("tags") or {}).get("moon") or 0)
+            return (0.5 if moon_left else 0.05) + moon_tags * 0.05
+        if n in ("scientist", "venuphile", "contractor", "space baron", "builder"):
+            return 0.25 + inc / 50.0
+        return 0.3 + inc / 55.0
+
+    def project_award(self, aw):
+        """P(1st), P(2nd), projected scores. Computes scores ourselves if API list empty."""
+        st = self.st
+        name = aw.get("name") or ""
+        sc = {x["color"]: x["score"] for x in aw.get("scores", [])}
+        if not sc:
+            sc = {p["color"]: self._award_score_now(p, name) for p in st.players}
+        # Merge: prefer higher of API score and our estimate (API can lag mid-turn)
+        for p in st.players:
+            est = self._award_score_now(p, name)
+            sc[p["color"]] = max(sc.get(p["color"], 0), est)
+        proj = {}
+        for p in st.players:
+            cur = float(sc.get(p["color"], 0))
+            grow = self._award_growth(p, name)
+            # Production awards compound; stock awards less so
+            compound = 1.0 + (0.06 if name.lower() == "banker" else 0.03) * st.gens_left
+            proj[p["color"]] = cur * compound + grow * st.gens_left
+        mine = proj.get(st.my_color, 0)
+        sigma = 1.2 + 0.55 * st.gens_left
+        others = sorted([v for c, v in proj.items() if c != st.my_color], reverse=True)
+        def beat(x):
+            return 1 / (1 + math.exp(-(mine - x) / max(0.8, sigma)))
+        p_first = 1.0
+        for x in others:
+            p_first *= beat(x)
+        p_second = 0.0
+        if others:
+            p_top2 = beat(others[1]) if len(others) > 1 else 1.0
+            p_second = max(0.0, p_top2 - p_first) if st.np > 2 else 0.0
+        return p_first, p_second, proj, sc
+
+    def award_value(self, o, ctx):
+        best = -10
+        cost = 8
+        m = re.search(r"(\d+)", text(o.get("title")))
+        if m:
+            cost = int(m.group(1))
+        for sub in o.get("options", []):
+            name = text(sub.get("title"))
+            aw = next((a for a in self.st.g.get("awards", []) if a.get("name") == name), None)
+            if not aw:
+                continue
+            if "award" in ABL:
+                return super().award_value(o, ctx)
+            p1, p2, proj, sc_now = self.project_award(aw)
+            mine_now = sc_now.get(self.st.my_color, 0)
+            top_now = max(sc_now.values()) if sc_now else 0
+            mine_proj = proj.get(self.st.my_color, 0)
+            top_proj = max((v for c, v in proj.items() if c != self.st.my_color), default=0)
+            # Games 2/3/5: never fund an award we are not projected to win.
+            # Game 5: bots funded Banker/Landlord/Miner while trailing hard → gifted Katya 12 VP.
+            need = 0.68 if self.st.np <= 2 else (0.62 if self.st.np <= 3 else 0.60)
+            # Long games: production awards swing more — demand higher confidence
+            if self.st.gens_left >= 5 and name.lower() in ("banker", "landlord", "miner", "thermalist"):
+                need = max(need, 0.70)
+            if self.level >= 4 and p1 < need:
+                continue
+            if self.level >= 4 and mine_now + 0.01 < top_now:
+                continue  # currently trailing
+            # Require a comfortable projected margin (not a coin-flip lead)
+            margin_need = 2.0 + (1.5 if self.st.gens_left >= 5 else 0.0) + (1.0 if self.st.np >= 4 else 0.0)
+            if self.level >= 4 and mine_proj < top_proj + margin_need:
+                continue
+            exp = 5 * p1 + (2 * p2 if self.st.np > 2 else 0.0)
+            opp_gain = (1 - p1) * 5 / max(1, self.st.np - 1)
+            best = max(best, self.st.mc(exp - 0.75 * opp_gain) - cost * self.st.money_weight())
+        return best
+
+    def milestone_value(self, o):
+        st = self.st
+        cost = 8
+        m = re.search(r"(\d+)", text(o.get("title")))
+        if m:
+            cost = int(m.group(1))
+        urgent = any(x in text(o) for x in getattr(self, "urgent_ms", ()))
+        # P4: 5 VP for 8 M€ is excellent — claim when offered (Eric Lobbyist gen 1)
+        cash = st.me.get("megacredits", 0) or 0
+        bonus = 8.0 + (3.0 if urgent else 1.0) + (2.0 if cash >= cost + 4 else 0.0)
+        return st.mc(5 + (2.0 if urgent else 0.5)) - cost * st.money_weight() + bonus
+
+    def _with_eric(self, o, base, card_name=None):
+        """Blend rollout score with Eric frequency prior for this menu option."""
+        try:
+            title = text(o.get("title"))
+            return base + eric.prior_for_option(self.st, title, card_name)
+        except Exception:
+            return base
+
+    def option_value(self, o, ctx):
+        t = text(o.get("title")).lower()
+        st = self.st
+        if t.strip() == "undo last action":
+            return -1e9
+        # Eric-style soft prior (data); applied to menu kinds below via _with_eric
+        if t.startswith("pass for this generation"):
+            # holding money is fine when there's time to use it; in the last generation it's wasted.
+            spare = max(0, st.me.get("megacredits", 0) - 8)
+            lost = spare * (1 - st.money_weight()) * 0.15
+            # P2: Eric almost never passes while he still has affordable playable cards
+            playable_pen = 0.0
+            hand = st.view.get("cardsInHand") or []
+            cash = st.me.get("megacredits", 0) or 0
+            steel_v = (st.me.get("steelValue") or 2)
+            ti_v = (st.me.get("titaniumValue") or 3)
+            budget = cash + (st.me.get("steel") or 0) * steel_v + (st.me.get("titanium") or 0) * ti_v
+            for c in hand:
+                if c.get("isDisabled"):
+                    continue
+                cost = c.get("calculatedCost", 0) or 0
+                if cost <= 0:
+                    continue
+                try:
+                    if _reqs_ok(c["name"], st) and cost <= budget + 2 and self.project_net(c, ctx) > -5:
+                        playable_pen += 5.5  # play what you buy
+                except Exception:
+                    if cost <= cash:
+                        playable_pen += 3.0
+            if (st.me.get("availableBlueCardActionCount") or 0) > 0:
+                playable_pen += 4.0
+            # Late cash-out: holding greenery/city SP money and passing is worse
+            if st.gens_left <= 3 and cash >= 18:
+                playable_pen += 3.0
+            return self._with_eric(o, -lost - playable_pen)
+        if "milestone" in t:
+            if "milestone" in self.forgot:
+                return -5
+            return self._with_eric(o, self.milestone_value(o))
+        if "trade" in t:
+            # Colonies meta: trade most generations; stronger early in long games (energy economy)
+            v = 5.0 + 1.8 * min(3.5, st.gens_left)
+            gen = st.g.get("generation", 1)
+            if gen <= 5 and st.gens_left >= 6:
+                v += 2.0
+            if (st.me.get("energyProduction") or 0) >= 1:
+                v += 1.0  # free/cheap trades
+            return self._with_eric(o, v)
+        if "delegate" in t or "send a delegate" in t or "lobby" in t:
+            free = ("lobby" in t or "free" in t or "available" in t)
+            return self._with_eric(o, _delegate_action_value(st, free))
+        if "sell patents" in t:
+            return self._with_eric(o, self._sell_patents_value(o))
+        if "standard project" in t:
+            return self._with_eric(o, self._standard_projects_menu_value(o, ctx))
+        # World Government Terraforming / solar-phase parameter pick
+        if any(p in t for p in ("increase temperature", "increase oxygen", "add an ocean", "raise the venus", "increase venus")) or (
+            "world government" in t or (t.strip() in ("temperature", "oxygen", "ocean", "oceans", "venus"))
+        ):
+            return self._wgt_param_value(t)
+        if "convert 8 heat" in t or ("heat" in t and "temperature" in t and "convert" in t):
+            return st.global_value("temperature") - (2 if "convert" in self.forgot else 0)
+        if "plants into greenery" in t or ("convert" in t and "greenery" in t):
+            return st.global_value("oxygen") + st.vp_value() + 1 - (3 if "convert" in self.forgot else 0)
+        if "ceo" in t or "opg" in t or "once per game" in t:
+            return self._with_eric(o, ceo_mod.opg_action_score(st))
+        sub = ceo_mod.score_ceo_suboption(o, st)
+        if sub is not None:
+            return self._with_eric(o, sub)
+        # Play project / blue actions / etc. from v1 — add Eric prior on top
+        base = super().option_value(o, ctx)
+        # If this is a projectCard option, bias by best card's Eric tag prior
+        card = None
+        if o.get("cards"):
+            try:
+                card = max(o["cards"], key=lambda c: self.project_net(c, ctx) if not c.get("isDisabled") else -999).get("name")
+            except Exception:
+                card = (o["cards"][0] or {}).get("name")
+        return self._with_eric(o, base, card)
+
+    def _sell_patents_value(self, o):
+        """P1: almost never sell early/mid when solvent. Only dump truly dead cards when broke
+        or in the last ~20% of the game (Eric cash-out)."""
+        st = self.st
+        cards = [c for c in (o.get("cards") or st.view.get("cardsInHand") or []) if not c.get("isDisabled")]
+        if not cards:
+            return -4.0
+        ranked = []
+        for c in cards:
+            cost = c.get("calculatedCost", 0) or 0
+            hold = _practical_hold_ev(c["name"], cost, st)
+            ranked.append((hold, c))
+        ranked.sort(key=lambda x: x[0])
+        dead = [(h, c) for h, c in ranked if h < 3.5]
+        keepish = len(ranked) - len(dead)
+        cash0 = st.me.get("megacredits", 0) or 0
+        gen = st.g.get("generation", 1)
+        mcprod = _mcprod(st.me)
+        near = _near_term_play_budget(st, 3.0)
+        playable_soon = 0
+        for h, c in ranked:
+            if h < 3.5:
+                continue
+            cost = c.get("calculatedCost", 0) or 0
+            if _reqs_ok(c["name"], st) and cost <= max(near, cash0 + 1):
+                playable_soon += 1
+        blue = (st.me.get("availableBlueCardActionCount") or 0) > 0
+        # Hard gate (approved plan): forbid Sell Patents unless insolvent OR last ~20% of game
+        cashout = st.gens_left <= max(2.5, 0.22 * (gen + st.gens_left))
+        solvent = cash0 >= 15 or (cash0 >= 8 and (playable_soon >= 1 or blue or mcprod >= 3))
+        if solvent and not cashout:
+            # Still allow a tiny preference over pass when broke-ish with ONLY dead cards and 0 cash path
+            if cash0 >= 20 or playable_soon >= 1 or blue:
+                return -18.0 - 2.0 * playable_soon - (3.0 if blue else 0.0)
+            if cash0 >= 10 and keepish >= 1:
+                return -12.0
+        if not dead:
+            return -1.5 - 0.05 * keepish - (6.0 if solvent and not cashout else 0.0)
+        # How many dead cards are worth selling this action (cap by hand, usually up to ~4)
+        n_sell = min(len(dead), 4 if cash0 < 10 else 2)
+        if cashout and cash0 < 25:
+            n_sell = min(len(dead), 6)
+        gain = n_sell * st.money_weight()
+        cash = cash0 + n_sell
+        unlock = 0.0
+        dead_names = {c["name"] for _, c in dead[:n_sell]}
+        for h, c in ranked:
+            if c["name"] in dead_names:
+                continue
+            if h < 3.5:
+                continue  # also weak — don't "unlock" another dead card
+            cost = c.get("calculatedCost", 0) or 0
+            if _req_gap(c["name"], st) > 0.5:
+                continue
+            tags = (all_cards().get(c["name"]) or {}).get("tags") or []
+            pay = cash
+            if "building" in tags:
+                pay += (st.me.get("steel") or 0) * (st.me.get("steelValue") or 2)
+            if "space" in tags:
+                pay += (st.me.get("titanium") or 0) * (st.me.get("titaniumValue") or 3)
+            if cost <= pay:
+                bd = behaviors().get(c["name"], {})
+                play = behavior_value(bd.get("behavior"), st) - cost * st.money_weight()
+                unlock = max(unlock, min(14.0, play * 0.4 + 2.0))
+        lean = 1.0 + (1.5 if gen <= 5 and cash0 < 8 else 0.0)
+        fat = 0.35 * max(0, len(dead) - 1)
+        raw = gain * lean + unlock + fat - 0.15 * keepish
+        if gen <= 8 and playable_soon >= 1 and cash0 >= 6:
+            raw -= 6.0 + 2.0 * playable_soon
+        if gen <= 6 and mcprod < 5 and playable_soon >= 1:
+            raw -= 4.0
+        if solvent and not cashout:
+            raw -= 10.0
+        return raw
+
+    def _standard_projects_menu_value(self, o, ctx):
+        """Score opening Standard projects — live API often sends a bare option with no card list."""
+        if o.get("cards"):
+            return self.best_project(o, ctx) - 0.5
+        st, me = self.st, self.st.me
+        mw = st.money_weight()
+        budget = (me.get("megacredits", 0) or 0) + (me.get("steel", 0) or 0) * (me.get("steelValue") or 2)             + (me.get("titanium", 0) or 0) * (me.get("titaniumValue") or 3)
+        best = -1.0
+        gen = st.g.get("generation", 1)
+        cashout = st.gens_left <= 3.5 or (st.gens_left / max(1.0, gen + st.gens_left)) <= 0.28
+        for key, eff in SP_TABLE:
+            cost = _SP_COSTS.get(key, 15)
+            if cost > budget:
+                continue
+            v = behavior_value(eff, st) - cost * mw
+            # Early long game: Power Plant / Colony are economy; TR SPs less so
+            if gen <= 5 and st.gens_left >= 6:
+                if "Power Plant" in key or "Build Colony" in key or "City" in key:
+                    v += 3.0
+                elif "Asteroid" in key or "Aquifer" in key or "Air Scrapping" in key:
+                    v -= 1.5  # TR can wait while engine is thin
+            # P5: late cash-out — City / Greenery / Air Scrapping / Asteroid spike; Sell Patents dies
+            if cashout:
+                if any(x in key for x in ("Greenery", "City", "Air Scrapping", "Aquifer")):
+                    v += 6.0 + 1.5 * max(0.0, 3.5 - st.gens_left)
+                elif "Asteroid" in key:
+                    v += 2.5
+                elif "Sell Patents" in key or "Power Plant" in key:
+                    v -= 4.0
+            try:
+                v += eric.prior_for_standard_project(st, key)
+            except Exception:
+                pass
+            best = max(best, v)
+        return best
+
+    def choose(self, seq, ctx):
+        seq = list(seq)
+        if seq and all(isinstance(x, str) and x in PARTIES for x in seq):
+            vals = [_party_place_value(self.st, name) for name in seq]
+            return seq[self.pick(vals)]
+        return super().choose(seq, ctx)
+
+    def corp_value(self, name):
+        bd = behaviors().get(name, {})
+        start = bd.get("startingMegaCredits") or all_cards().get(name, {}).get("startingMegaCredits") or 0
+        v = start + behavior_value(bd.get("behavior"), self.st)
+        v += behavior_value(bd.get("firstAction"), self.st) if isinstance(bd.get("firstAction"), dict) else 0
+        moon_req = bool((self.st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion"))
+        v += meta.corp_bias(name, self.st.np, moon_required=moon_req)
+        # Merger pays 42 after picking: corps that leave you solvent after the fee are better
+        if any((x.get("name") == "Merger") for x in (self.st.me.get("tableau") or [])):
+            v += 0.25 * start
+            if start < 42:
+                v -= (42 - start) * 0.15
+        return v
+
+    def project_net(self, c, ctx):
+        name, cost = c["name"], c.get("calculatedCost", 0)
+        is_sp = ":SP" in name or c.get("standardProjectCanPayWith") is not None
+        if not is_sp and not _reqs_ok(name, self.st):
+            return -50  # unmet requirements — never treat as a playable engine card
+        if is_sp:
+            eff = next((e for k, e in SP_TABLE if k in name), None)
+            v = behavior_value(eff, self.st) if eff else 1.0
+            low = name.lower()
+            if getattr(self.st, "moon_left", 0) > 0 and any(k in low for k in ("moon", "habitat", "mine", "road", "lunar")):
+                v += 4.0 + 0.35 * min(12.0, self.st.moon_left)
+        else:
+            v = self.cv(name)
+        me = self.st.me
+        steel_v = me.get("steelValue") or 2
+        ti_v = me.get("titaniumValue") or 3
+        tags = (all_cards().get(name) or {}).get("tags") or []
+        pay = (me.get("megacredits", 0) or 0)
+        if "building" in tags or (is_sp and ("Plant" in name or "City" in name or "Colony" in name)):
+            pay += (me.get("steel", 0) or 0) * steel_v
+        if "space" in tags or (is_sp and ("Asteroid" in name or "Air" in name)):
+            pay += (me.get("titanium", 0) or 0) * ti_v
+        if cost > pay:
+            return -50
+        net = v - cost * self.st.money_weight()
+        # P3: Thin MC engine — income/production first (Eric builds MCp before warehousing VP)
+        gen = self.st.g.get("generation", 1)
+        mcprod = _mcprod(me)
+        if self.st.gens_left >= 4 and mcprod < 10:
+            bd = behaviors().get(name, {})
+            prod = (bd.get("behavior") or {}).get("production") or {}
+            mc_gain = prod.get("megacredits") or 0
+            urgency = 1.0 + (0.35 if mcprod < 4 else 0.0) + (0.5 if mcprod < 0 else 0.0)
+            if isinstance(mc_gain, (int, float)) and mc_gain > 0:
+                net += (10.0 + 5.0 * mc_gain) * urgency  # Eric production-first engine
+            elif any(isinstance(n, (int, float)) and n > 0 for n in prod.values()):
+                net += (6.0 + 2.0 * sum(n for n in prod.values() if isinstance(n, (int, float)) and n > 0)) * urgency
+            if (bd.get("behavior") or {}).get("drawCard"):
+                net += 3.5
+            low = name.lower()
+            if "colony" in low or "trade" in low:
+                net += 3.5
+            vp = bd.get("vp", (all_cards().get(name) or {}).get("victoryPoints"))
+            if (not prod) and isinstance(vp, (int, float)) and vp <= 1 and cost <= 8:
+                net -= 2.5
+            # Emergency: after gen 3 with MCp < 3, any income card jumps the queue
+            if gen >= 3 and mcprod < 3 and isinstance(mc_gain, (int, float)) and mc_gain > 0:
+                net += 6.0
+        # P5: late standard-project cash-out
+        if is_sp and self.st.gens_left <= 3.5:
+            low = name.lower()
+            if any(k in low for k in ("greenery", "city", "air scrap", "aquifer")):
+                net += 5.0 + 2.0 * max(0.0, 3.5 - self.st.gens_left)
+            if "sell patent" in low:
+                net -= 12.0
+        # P2: bump playing affordable hand cards (play what you buy)
+        if not is_sp and cost <= ((me.get("megacredits", 0) or 0) + 2):
+            try:
+                net += 1.5 * eric.prior_for_kind(self.st, "play_card")
+            except Exception:
+                net += 1.5
+        try:
+            net += eric.prior_for_card(self.st, name)
+            net += 1.0 * eric.prior_for_kind(self.st, "play_card")
+        except Exception:
+            pass
+        return net
+
+    def best_action_value(self, o):
+        vals = []
+        for c in o.get("cards", []):
+            a = behaviors().get(c["name"], {}).get("action")
+            vals.append(behavior_value(a, self.st) if a else 3.0)
+        return max(vals or [2.0])
+
+    def choose_cards(self, node, ctx):
+        t = text(node.get("title")).lower()
+        if "buy" in t and self.k.get("full") and "initial" not in t and "buy" not in ABL:
+            return self._buy(node)
+        cards = [c for c in node["cards"] if not c.get("isDisabled")]
+        lo, hi = node.get("min", 0), min(node.get("max", 1), len(cards))
+        lo = min(lo, hi)
+        if "sell" in t and cards:
+            # Sell cards whose practical hold EV is poor; never dump a card still on a real plan
+            ranked = sorted(cards, key=lambda c: _practical_hold_ev(
+                c["name"], c.get("calculatedCost", 0) or 0, self.st))
+            dead = [c for c in ranked if _practical_hold_ev(
+                c["name"], c.get("calculatedCost", 0) or 0, self.st) < 3.5]
+            out = [c["name"] for c in dead[:hi]]
+            if len(out) < lo:
+                for c in ranked:
+                    if c["name"] not in out:
+                        out.append(c["name"])
+                    if len(out) >= lo:
+                        break
+            return out
+        # Setup / Co-leadership: pick the CEO that fits corp, preludes, and table
+        if ("select ceo" in t or (lo == hi == 1 and cards and all(c["name"] in ceo_mod.CEO for c in cards))):
+            ranked = sorted(cards, key=lambda c: -(ceo_mod.select_value(c["name"], self.st, ctx) + meta.ceo_select_bias(c["name"])))
+            return [c["name"] for c in ranked[:max(lo, 1)]]
+        # Merger second corporation: same corp_value, but bias to high starting MC (pay 42)
+        if "corporation" in t and any(
+            (x.get("name") == "Merger") for x in (self.st.me.get("tableau") or [])
+        ):
+            ranked = sorted(cards, key=lambda c: -(self.corp_value(c["name"]) + 0.15 * (
+                (behaviors().get(c["name"]) or {}).get("startingMegaCredits")
+                or all_cards().get(c["name"], {}).get("startingMegaCredits") or 0)))
+            return [c["name"] for c in ranked[:max(lo, 1)]]
+        # Draft / keep-one: own EV + hate-draft cornerstones (meta scales by player count)
+        if self.k.get("full") and ("keep" in t or "draft" in t) and lo == hi == 1 and self.st.np > 1:
+            def draft_score(c):
+                cost = c.get("calculatedCost", 0) or 0
+                own = self.cv(c["name"]) - cost * 0.45
+                deny = meta.hate_weight(c["name"], self.st.np)
+                # slight extra denial if opponent engines look strong
+                return own + 0.55 * deny
+            ranked = sorted(cards, key=lambda c: -draft_score(c))
+            return [ranked[0]["name"]]
+        # Preludes: behavior + meta prior
+        if "prelude" in t and lo >= 1:
+            ranked = sorted(cards, key=lambda c: -(self.cv(c["name"]) + meta.prelude_bias(c["name"])))
+            return [c["name"] for c in ranked[:max(lo, min(hi, lo or 1))]]
+        return super().choose_cards(node, ctx)
+
+    def _buy(self, node):
+        """Buy cards Eric-style: ~2–3/gen when we can *play* them soon; never warehouse unaffordables.
+        Room is near-term play budget (few gens of MCp + partial TR), not full-game TR×gens."""
+        st, me = self.st, self.st.me
+        cards = [c for c in node["cards"] if not c.get("isDisabled")]
+        lo, hi = node.get("min", 0), min(node.get("max", 1), len(cards))
+        mw = st.money_weight()
+        mcprod = _mcprod(me)
+        near = _near_term_play_budget(st, 3.0)
+        hand = st.view.get("cardsInHand", [])
+        # Commit only for hand cards we can actually play soon (reqs met + cost in near budget)
+        committed = 0.0
+        for c in hand:
+            cost = c.get("calculatedCost", 0) or 0
+            if cost <= 0:
+                continue
+            if _reqs_ok(c["name"], st) and cost <= near and self.cv(c["name"]) > cost * mw * 0.35:
+                committed += cost
+        room = max(0.0, near - committed)
+        # Also allow one stretch card up to ~1.5× near if income is healthy
+        stretch = near * (1.5 if mcprod >= 6 else (1.15 if mcprod >= 3 else 1.0))
+        if st.gens_left >= 6:
+            thresh = -1.5
+        elif st.gens_left >= 3.5:
+            thresh = 0.0
+        else:
+            thresh = 2.0
+        scored = []
+        for c in cards:
+            cost = c.get("calculatedCost", all_cards().get(c["name"], {}).get("cost", 10)) or 0
+            net = self.cv(c["name"]) - cost * mw - 3
+            # Income fixes when engine is thin (Eric builds MCp before warehousing VP)
+            bd = behaviors().get(c["name"], {})
+            prod = (bd.get("behavior") or {}).get("production") or {}
+            mc_gain = prod.get("megacredits") or 0
+            if mcprod < 4 and isinstance(mc_gain, (int, float)) and mc_gain > 0:
+                net += 8.0 + 3.0 * mc_gain
+            elif mcprod < 0 and meta.is_income_fix(c["name"]):
+                net += 6
+            # Don't buy cards whose requirements are far off
+            gap = _req_gap(c["name"], st)
+            if gap >= 4:
+                net -= 8
+            elif gap >= 2:
+                net -= 3
+            scored.append((net, cost, c["name"], mc_gain if isinstance(mc_gain, (int, float)) else 0))
+        scored.sort(reverse=True)
+        out, cash = [], me.get("megacredits", 0) or 0
+        # Eric target, but cap hard when broke / fat unaffordable hand
+        try:
+            target = int(round(eric.buy_count_target(st)))
+        except Exception:
+            target = 2
+        unaffordable_hand = sum(1 for c in hand if (c.get("calculatedCost") or 0) > near)
+        if mcprod < 3:
+            target = min(target, 2 if any(s[3] > 0 for s in scored) else 1)
+        if unaffordable_hand >= 5:
+            target = min(target, 1)
+        if cash < 6:
+            target = min(target, 1)
+        for net, cost, name, mcg in scored:
+            if len(out) >= hi or (len(out) + 1) * 3 > cash:
+                break
+            if len(out) >= target:
+                break
+            # Thin engine (Eric builds income before warehouses): never buy above near-term
+            # play budget except a modest income-fixer (Food Factory-class, not Io Mining).
+            if mcprod < 4:
+                if mcg > 0 and cost <= min(near + 4, 16):
+                    cap = cost  # allow this income fixer
+                else:
+                    cap = min(room, max(8.0, near * 0.5))
+            else:
+                cap = stretch if mcg > 0 else room
+            if net > thresh and cost <= max(cap, 0):
+                out.append(name)
+                room = max(0.0, room - cost)
+        # Floor: long game with cash — one card if nothing else (avoid empty buys)
+        moon_or_venus = bool((st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion")
+                             or (st.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion"))
+        longish = st.gens_left >= 5 or (moon_or_venus and st.gens_left >= 3.5)
+        if not out and longish and cash >= 6 and scored:
+            for net, cost, name, mcg in scored:
+                if net <= -4:
+                    continue
+                if mcprod < 4:
+                    ok = (mcg > 0 and cost <= min(near + 4, 16)) or cost <= min(near * 0.55, 12)
+                else:
+                    ok = cost <= (stretch if mcg > 0 else near)
+                if ok:
+                    out.append(name); break
+        if getattr(st, "moon_left", 0) > 0 and cash >= 9:
+            for net, cost, name, mcg in scored:
+                if name in out:
+                    continue
+                tags = (all_cards().get(name) or {}).get("tags") or []
+                if "moon" in tags and net > thresh - 2 and len(out) < hi and (len(out) + 1) * 3 <= cash:
+                    if cost <= stretch:
+                        out.append(name); break
+        for _, _, name, _ in scored:
+            if len(out) >= lo:
+                break
+            if name not in out:
+                out.append(name)
+        return out
+
+    def choose_space(self, node, ctx):
+        """Placement with meta adjacency: own city↔greenery up, opp city greenery down hard."""
+        t = text(node.get("title")).lower()
+        adj = self.st.adjacency()
+        sp = self.st.spaces
+        me = self.st.my_color
+        vals = []
+        for sid in node["spaces"]:
+            s = sp.get(sid, {})
+            v = sum(BONUS_V.get(b, 0.5) for b in s.get("bonus", []))
+            for n in adj.get(sid, []):
+                ns = sp.get(n, {})
+                tt, col = ns.get("tileType"), ns.get("color")
+                if tt == 1:
+                    v += 2.2  # ocean adjacency
+                if "city" in t:
+                    if tt == 0:  # greenery
+                        v += 3.5 if col == me else 2.5  # any greenery scores for our city
+                    if tt is None and ns.get("spaceType") == "land":
+                        v += 0.5
+                    if tt == 2 and col != me:
+                        v -= 0.8  # crowding opponent cities is fine but no bonus
+                elif "greenery" in t or "forest" in t:
+                    if tt == 2 and col == me:
+                        v += 4.0  # feed our city
+                    elif tt == 0 and col == me:
+                        v += 0.6
+                    elif tt == 2 and col != me:
+                        # Gift VP to opponent cities — severe in 2–3p (game 3 lesson)
+                        v -= 4.0 if self.st.np <= 2 else (2.5 if self.st.np == 3 else 1.2)
+                elif "ocean" in t:
+                    if col and col != me:
+                        v -= 0.4
+            vals.append(v)
+        return node["spaces"][self.pick(vals)]
+
+    def _wgt_param_value(self, title_lower):
+        """FAN_STRATEGY: WGT on lagging Mars track when rushing; avoid Venus unless required."""
+        st = self.st
+        opts = (st.g.get("gameOptions") or {})
+        venus_req = bool(opts.get("requiresVenusTrackCompletion"))
+        moon_req = bool(opts.get("requiresMoonTrackCompletion"))
+        # Identify which parameter this option raises
+        if "temp" in title_lower:
+            param, left = "temperature", st.temp_left
+        elif "oxygen" in title_lower or "o2" in title_lower:
+            param, left = "oxygen", st.oxy_left
+        elif "ocean" in title_lower:
+            param, left = "oceans", st.ocean_left
+        elif "venus" in title_lower:
+            param, left = "venus", st.venus_left
+        else:
+            return st.tr_value() * 0.5
+        if left <= 0:
+            return -5.0
+        v = st.global_value(param)
+        # Prefer the lagging Mars track (bottleneck for game end)
+        mars_left = {"temperature": st.temp_left, "oxygen": st.oxy_left, "oceans": st.ocean_left}
+        if param in mars_left:
+            lag = max(mars_left.values()) if mars_left else 0
+            if left >= lag:
+                v += 3.0  # this is the bottleneck
+            if st.end_bias > 0:
+                v += 2.0  # we want the game shorter
+            if st.end_bias < 0 and not moon_req:
+                v -= 1.5  # stall: don't finish Mars for free
+        if param == "venus":
+            if not venus_req:
+                v -= 4.0  # rushers should not WGT Venus
+            else:
+                v += 1.0 if left >= max(st.temp_left, st.oxy_left, st.ocean_left, 1) else 0
+        return v

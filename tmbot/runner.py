@@ -7,7 +7,27 @@ from .moves import build, Infeasible, text as move_text
 from .evaluator import Brain
 from .evaluator_v1 import Brain as BrainV1
 from .evaluator_v2_premeta import Brain as BrainV2Old
+from .evaluator_v2_grok import Brain as BrainV2Grok
 from . import archive as game_archive
+
+
+def _journal_state(policy, view):
+    """Snapshot logged with each decision so postmortems can check the bot's own estimates."""
+    try:
+        me = view.get("thisPlayer") or {}
+        st = getattr(policy, "st", None)
+        return {
+            "gens_left": round(float(getattr(st, "gens_left", 0) or 0), 2),
+            "mc": me.get("megaCredits", me.get("megacredits")),
+            "mc_prod": me.get("megaCreditProduction", me.get("megacreditProduction")),
+            "energy_prod": me.get("energyProduction"),
+            "heat_prod": me.get("heatProduction"),
+            "tr": me.get("terraformRating"),
+            "hand": len(view.get("cardsInHand") or []),
+            "tableau": len(me.get("tableau") or []),
+        }
+    except Exception:
+        return {}
 
 
 class GameSession:
@@ -62,7 +82,7 @@ class SeatRunner(threading.Thread):
         session = self.sup.session_for(view["game"].get("spectatorId") or self.base + "|" + view["game"].get("name", ""))
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
-        policy = (BrainV1 if self.engine == "v1" else BrainV2Old if self.engine == "v2old" else Brain)(self.level, briefing, self.rng)
+        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok}.get(self.engine, Brain)(self.level, briefing, self.rng)
         name = view.get("thisPlayer", {}).get("name", "?")
         idle = 0.2 if not self.client.public else 2.0
         while not self.sup.stopping and not self.stop:
@@ -179,6 +199,7 @@ class SeatRunner(threading.Thread):
                         "response": resp,
                         "top_options": top_vals,
                         "level": self.level,
+                        "state": _journal_state(policy_used, view),
                     })
                 except Exception:
                     pass

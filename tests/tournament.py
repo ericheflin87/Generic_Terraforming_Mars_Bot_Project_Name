@@ -13,8 +13,8 @@ def main(n_games, levels, expansions):
         rot = levels[gi % len(levels):] + levels[:gi % len(levels)]  # rotate seat order / first player
         links = create(n_players=len(levels), expansions=expansions, seed=int(os.environ.get("TM_SEED_BASE", 1000)) + gi)
         for link, lv in zip(links, rot):
-            eng = 'v1' if str(lv).endswith('o') else ('v2old' if str(lv).endswith('p') else 'v2')
-            seats.append((gi, lv, sup.add_seat(link, int(str(lv).rstrip('obp')), seed=gi * 100 + len(seats), engine=eng)))
+            eng = {'o': 'v1', 'p': 'v2old', 'g': 'v2grok'}.get(str(lv)[-1], 'v2')
+            seats.append((gi, lv, sup.add_seat(link, int(str(lv).rstrip('obpg')), seed=gi * 100 + len(seats), engine=eng)))
     sup.wait(int(os.environ.get("TM_TIMEOUT", 3000)))
     sup.stopping = True
     res = collections.defaultdict(lambda: dict(games=0, wins=0, vp=0, rank=0))

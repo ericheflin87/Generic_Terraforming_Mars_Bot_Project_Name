@@ -1,0 +1,2520 @@
+{
+ "_source": {
+  "commit": "fb6971189dfdcfd303de8f209a1c17bec5f1b9ae",
+  "declared": 127,
+  "imperative": 109,
+  "parse_failed": [
+   "Floater Technology"
+  ],
+  "repo": "terraforming-mars/terraforming-mars"
+ },
+ "cards": {
+  "AI Central": {
+   "action": {
+    "drawCard": {
+     "count": 2
+    }
+   },
+   "text": "Draw 2 cards.",
+   "vp": 1
+  },
+  "Aerial Mappers": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "drawCard": 1,
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 floater on this card and draw a card"
+      },
+      {
+       "addResourcesToAnyCard": {
+        "count": 1,
+        "type": "FLOATER"
+       },
+       "title": "Add 1 floater to ANY card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER",
+   "vp": 1
+  },
+  "Aeron Genomics": {
+   "imperative": true,
+   "resourceType": "ANIMAL",
+   "text": "Discard up to 2 of your claimed underground resource tokens to place the same number of animals on ANY card.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Agro-Drones": {
+   "imperative": true,
+   "text": "Spend 1 steel and 1 energy to gain 3 plants."
+  },
+  "Ambient": {
+   "imperative": true,
+   "text": "When temperature is maxed, spend 8 heat gain 1 TR. "
+  },
+  "Ancient Shipyards": {
+   "imperative": true,
+   "resourceType": "RESOURCE_CUBE",
+   "text": "Steal 2 M€ from each player and add a resource cube here.",
+   "vp": {
+    "each": -1,
+    "resourcesHere": {}
+   }
+  },
+  "Anthozoa": {
+   "action": {
+    "addResources": 1,
+    "spend": {
+     "plants": 1
+    }
+   },
+   "resourceType": "ANIMAL",
+   "text": "Spend 1 plant to add an animal to this card.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Ants": {
+   "action": {
+    "addResources": 1,
+    "removeResourcesFromAnyCard": {
+     "source": "all",
+     "type": "MICROBE"
+    }
+   },
+   "resourceType": "MICROBE",
+   "text": "Remove 1 microbe from any card to add 1 to this card.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Anubis Securities": {
+   "imperative": true,
+   "text": "Discard ALL of your corruption and gain 6 M€ for each unit discarded."
+  },
+  "Apollo": {
+   "imperative": true
+  },
+  "Applied Science": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "resourcesHere": 1
+       },
+       "standardResource": 1,
+       "title": "Spend 1 science resource here to gain 1 standard resource"
+      },
+      {
+       "addResourcesToAnyCard": {
+        "count": 1,
+        "min": 1,
+        "mustHaveCard": true,
+        "robotCards": true
+       },
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Spend 1 science resource here to gain 1 resource on ANY CARD WITH A RESOURCE."
+      }
+     ]
+    }
+   },
+   "resourceType": "SCIENCE",
+   "text": "Remove 1 resource here to either add 1 resource to ANY CARD WITH A RESOURCE or gain 1 standard resource."
+  },
+  "Aquifer Pumping": {
+   "action": {
+    "ocean": {},
+    "spend": {
+     "canUseSteel": true,
+     "megacredits": 8
+    }
+   },
+   "text": "Spend 8 M€ to place 1 ocean tile. STEEL MAY BE USED as if you were playing a building card."
+  },
+  "Arborist Collective": {
+   "action": {
+    "production": {
+     "plants": 1
+    },
+    "spend": {
+     "resourcesHere": 2
+    },
+    "stock": {
+     "plants": 2
+    }
+   },
+   "resourceType": "ACTIVIST",
+   "text": "Spend 2 activists here to increase your plant production 1 step and gain 2 plants."
+  },
+  "Arcadian Communities": {
+   "imperative": true
+  },
+  "Asimov": {
+   "imperative": true
+  },
+  "Asteroid Deflection System": {
+   "imperative": true,
+   "resourceType": "ASTEROID",
+   "text": "REVEAL AND DISCARD the top card of the deck. If it has a space tag, add an asteroid here.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Asteroid Hollowing": {
+   "action": {
+    "addResources": 1,
+    "production": {
+     "megacredits": 1
+    },
+    "spend": {
+     "titanium": 1
+    }
+   },
+   "resourceType": "ASTEROID",
+   "text": "Spend 1 titanium to add 1 asteroid resource here and increase M€ production 1 step.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Asteroid Rights": {
+   "imperative": true,
+   "resourceType": "ASTEROID"
+  },
+  "AstroDrill": {
+   "imperative": true,
+   "resourceType": "ASTEROID",
+   "text": "Add an asteroid resource to ANY card OR gain any standard resource, OR remove an asteroid resource from this card to gain 3 titanium."
+  },
+  "Atmo Collectors": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "resourcesHere": 1
+       },
+       "stock": {
+        "titanium": 2
+       },
+       "title": "Remove 1 floater to gain 2 titanium"
+      },
+      {
+       "spend": {
+        "resourcesHere": 1
+       },
+       "stock": {
+        "energy": 3
+       },
+       "title": "Remove 1 floater to gain 3 energy"
+      },
+      {
+       "spend": {
+        "resourcesHere": 1
+       },
+       "stock": {
+        "heat": 4
+       },
+       "title": "Remove 1 floater to gain 4 heat"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Battery Factory": {
+   "action": {
+    "spend": {
+     "energy": 1
+    },
+    "stock": {
+     "megacredits": {
+      "tag": "POWER"
+     }
+    }
+   },
+   "text": "Spend 1 energy to gain 1 M€ for each power tag you have."
+  },
+  "Bio Printing Facility": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "addResourcesToAnyCard": {
+        "count": 1,
+        "mustHaveCard": true,
+        "type": "ANIMAL"
+       },
+       "spend": {
+        "energy": 2
+       },
+       "title": "Spend 2 energy to add 1 animal to another card"
+      },
+      {
+       "spend": {
+        "energy": 2
+       },
+       "stock": {
+        "plants": 2
+       },
+       "title": "Spend 2 energy to gain 2 plants"
+      }
+     ]
+    }
+   },
+   "text": "Spend 2 energy to gain 2 plants OR to add 1 animal to ANOTHER card."
+  },
+  "Bio-Sol": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "MICROBE"
+    }
+   },
+   "resourceType": "MICROBE",
+   "text": "Add 1 microbe to ANY card",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Bioengineering Enclosure": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "excludeThis": true,
+     "mustHaveCard": true,
+     "type": "ANIMAL"
+    },
+    "spend": {
+     "resourcesHere": 1
+    }
+   },
+   "resourceType": "ANIMAL",
+   "text": "Remove 1 animal from THIS card to add 1 animal to ANOTHER card."
+  },
+  "Birds": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Bjorn": {
+   "imperative": true
+  },
+  "Board of Directors": {
+   "imperative": true,
+   "resourceType": "DIRECTOR"
+  },
+  "Breeding Farms": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "mustHaveCard": true,
+     "type": "ANIMAL"
+    },
+    "spend": {
+     "plants": 1
+    }
+   },
+   "text": "Spend 1 plant to add 1 animal to ANY card."
+  },
+  "Business Network": {
+   "action": {
+    "drawCard": {
+     "count": 1,
+     "pay": true
+    }
+   }
+  },
+  "Caesar": {
+   "imperative": true
+  },
+  "Caretaker Contract": {
+   "action": {
+    "spend": {
+     "heat": 8
+    },
+    "tr": 1
+   },
+   "text": "Spend 8 heat to increase your terraform rating 1 step."
+  },
+  "Celestic": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 1,
+     "type": "FLOATER"
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Add a floater to ANY card. 1 VP per 3 floaters on this card.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Ceres Tech Market": {
+   "imperative": true,
+   "text": "Discard any number of cards from your hand to gain 2 M€ for each discarded card.",
+   "vp": 1
+  },
+  "Chemical Factory": {
+   "action": {
+    "spend": {
+     "plants": 1
+    },
+    "underworld": {
+     "excavate": 1
+    }
+   },
+   "text": "Spend 1 plant to excavate an underground resource."
+  },
+  "Clarke": {
+   "imperative": true
+  },
+  "Clone Troopers (II)": {
+   "imperative": true,
+   "resourceType": "CLONE_TROOPER",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Cloud Tourism": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "FLOATER",
+   "text": "Add 1 floater to this card.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": 1
+   }
+  },
+  "Cloud Vortex Outpost": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "excludeThis": true,
+     "mustHaveCard": true,
+     "type": "FLOATER"
+    },
+    "spend": {
+     "resourcesHere": 1
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Remove 1 floater from THIS card to add 1 floater to ANOTHER card"
+  },
+  "Collegium Copernicus": {
+   "imperative": true,
+   "resourceType": "DATA"
+  },
+  "Comet Aiming": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "ocean": {},
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 asteroid here to place an ocean"
+      },
+      {
+       "addResourcesToAnyCard": {
+        "count": 1,
+        "mustHaveCard": true,
+        "type": "ASTEROID"
+       },
+       "spend": {
+        "titanium": 1
+       },
+       "title": "Spend 1 titanium to add 1 asteroid to any card"
+      }
+     ]
+    }
+   },
+   "resourceType": "ASTEROID"
+  },
+  "Convert Heat": {
+   "imperative": true
+  },
+  "Convert Plants": {
+   "imperative": true
+  },
+  "Copernicus Tower": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 science resource to increase TR 1 step",
+       "tr": 1
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 science resource to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "SCIENCE",
+   "text": "Add 1 science resource here, or spend 1 science resource here to raise your TR 1 step.",
+   "vp": {
+    "tag": "MOON"
+   }
+  },
+  "Corporate Theft": {
+   "imperative": true,
+   "text": "Pay 5 M€ to steal ANY 1 resource from another player. ",
+   "vp": -1
+  },
+  "Cryptocurrency": {
+   "imperative": true,
+   "resourceType": "DATA"
+  },
+  "Cultivation of Venus": {
+   "action": {
+    "global": {
+     "venus": 1
+    },
+    "spend": {
+     "plants": 3
+    }
+   },
+   "text": "Spend 3 plants to raise Venus 1 step.",
+   "vp": {
+    "per": 2,
+    "tag": "VENUS"
+   }
+  },
+  "Darkside Incubation Plant": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "moon": {
+        "habitatRate": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Spend 2 microbes to raise the habitat rate 1 step."
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 microbe to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "MICROBE",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Darkside Observatory": {
+   "imperative": true
+  },
+  "Darkside Smugglers\\' Union": {
+   "imperative": true,
+   "text": "Perform a trade action."
+  },
+  "Deep Foundations": {
+   "imperative": true,
+   "text": "Pay 20 M€ (STEEL MAY BE USED). Pick a valid space for a city on Mars. "
+  },
+  "Delta Project": {
+   "imperative": true,
+   "text": "Spend any amount of energy to move that number of steps on the Delta Project track. Each step requires having all the matching tags in play up to that level; wild tags can replace missing ones. Gain resources next to your position."
+  },
+  "Demetron Labs": {
+   "action": {
+    "spend": {
+     "resourcesHere": 3
+    },
+    "underworld": {
+     "identify": {
+      "claim": 1,
+      "count": 3
+     }
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Spend 3 data here to identify 3 underground resources. Claim 1 of them."
+  },
+  "Deuterium Export": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "production": {
+        "energy": 1
+       },
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 floater to raise energy production 1 step"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Development Center": {
+   "action": {
+    "drawCard": 1,
+    "spend": {
+     "energy": 1
+    }
+   },
+   "text": "Spend 1 energy to draw a card."
+  },
+  "Directed Heat Usage": {
+   "action": {
+    "or": {
+     "behaviors": [
+      {
+       "spend": {
+        "heat": 3
+       },
+       "stock": {
+        "megacredits": 4
+       },
+       "title": "Spend 3 heat to gain 4 M€"
+      },
+      {
+       "spend": {
+        "heat": 3
+       },
+       "stock": {
+        "plants": 2
+       },
+       "title": "Spend 3 heat to gain 2 plants"
+      }
+     ]
+    }
+   },
+   "text": "Spend 3 heat to gain either 4 M€ or 2 plants."
+  },
+  "Directed Impactors": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "temperature": 1
+       },
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 asteroid to raise temperature 1 step"
+      },
+      {
+       "addResourcesToAnyCard": {
+        "count": 1,
+        "type": "ASTEROID"
+       },
+       "spend": {
+        "canUseTitanium": true,
+        "megacredits": 6
+       },
+       "title": "Pay 6 M€ to add 1 asteroid to a card"
+      }
+     ]
+    }
+   },
+   "resourceType": "ASTEROID"
+  },
+  "Dirigibles": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "mustHaveCard": true,
+     "type": "FLOATER"
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Add 1 floater to ANY card"
+  },
+  "Duncan": {
+   "imperative": true
+  },
+  "Dyson Screens": {
+   "action": {
+    "production": {
+     "energy": 1,
+     "heat": 1
+    },
+    "spend": {
+     "titanium": 2
+    }
+   },
+   "text": "Pay 2 titanium to raise your heat and energy production 1 step each.",
+   "vp": 1
+  },
+  "Earthquake Machine": {
+   "action": {
+    "spend": {
+     "energy": 1
+    },
+    "underworld": {
+     "excavate": 1
+    }
+   },
+   "text": "Spend 1 energy to excavate an underground resource."
+  },
+  "Economic Espionage": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "DATA"
+    },
+    "spend": {
+     "megacredits": 2
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Spend 2 M€ to Add 1 data to ANY card.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Electro Catapult": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "plants": 1
+       },
+       "stock": {
+        "megacredits": 7
+       },
+       "title": "Spend 1 plant to gain 7 M€."
+      },
+      {
+       "spend": {
+        "steel": 1
+       },
+       "stock": {
+        "megacredits": 7
+       },
+       "title": "Spend 1 steel to gain 7 M€."
+      }
+     ]
+    }
+   },
+   "text": "Spend 1 plant or 1 steel to gain 7 M€.",
+   "vp": 1
+  },
+  "Ender": {
+   "imperative": true
+  },
+  "Energy Market": {
+   "imperative": true
+  },
+  "Equatorial Magnetizer": {
+   "action": {
+    "production": {
+     "energy": -1
+    },
+    "tr": 1
+   },
+   "text": "Decrease your energy production 1 step to increase your terraform rating 1 step."
+  },
+  "Eris": {
+   "imperative": true,
+   "text": "Place a new hazard tile adjacent to NO OTHER TILE, OR remove a hazard tile to gain 1 TR."
+  },
+  "Exploitation Of Venus": {
+   "action": {
+    "global": {
+     "venus": 1
+    },
+    "spend": {
+     "corruption": 1
+    }
+   },
+   "text": "Pay 1 corruption to terraform Venus 1 step."
+  },
+  "Extractor Balloons": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "venus": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Remove 2 floaters here to raise Venus 1 step."
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater to this card."
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Extreme-Cold Fungus": {
+   "imperative": true
+  },
+  "Extremophiles": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "MICROBE"
+    }
+   },
+   "resourceType": "MICROBE",
+   "text": "Add 1 microbe to ANY card.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Factorum": {
+   "imperative": true,
+   "text": "Increase your energy production 1 step IF YOU HAVE NO ENERGY RESOURCES, or spend 3M€ to draw a building card."
+  },
+  "Fish": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Floater Technology": {
+   "imperative": true,
+   "text": "Add 1 floater to ANOTHER card."
+  },
+  "Floater-Urbanism": {
+   "action": {
+    "addResources": 1,
+    "removeResourcesFromAnyCard": {
+     "source": "self",
+     "type": "FLOATER"
+    }
+   },
+   "resourceType": "VENUSIAN_HABITAT",
+   "text": "Spend 1 floater from any card to add 1 Venusian habitat on this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Floating Habs": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 1,
+     "type": "FLOATER"
+    },
+    "spend": {
+     "megacredits": 2
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Spend 2 M€ to add 1 floater to ANY card",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Floating Refinery": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "removeResourcesFromAnyCard": {
+        "count": 2,
+        "type": "FLOATER"
+       },
+       "stock": {
+        "megacredits": 2,
+        "titanium": 1
+       },
+       "title": "Remove 2 floaters from ANY CARD to gain 1 titanium and 2 M€"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Floating Trade Hub": {
+   "imperative": true,
+   "resourceType": "FLOATER"
+  },
+  "Floyd": {
+   "imperative": true
+  },
+  "Floyd Continuum": {
+   "imperative": true,
+   "text": "Gain 3 M€ per completed terraforming parameter."
+  },
+  "Focused Organization": {
+   "imperative": true,
+   "text": "Discard 1 card and spend 1 standard resource to draw 1 card and gain 1 standard resource."
+  },
+  "Forced Precipitation": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "venus": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Remove 2 floaters here to raise Venus 1 step"
+      },
+      {
+       "addResources": 1,
+       "spend": {
+        "megacredits": 2
+       },
+       "title": "Pay 2 M€ to add 1 floater to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "GHG Producing Bacteria": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "temperature": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Remove 2 microbes to raise temperature 1 step"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 microbe to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "MICROBE"
+  },
+  "Gagarin Mobile Base": {
+   "imperative": true,
+   "text": "Move the Base to ANY nearest empty area where it has not yet been. Collect the bonus."
+  },
+  "Gaia": {
+   "imperative": true
+  },
+  "Geologist Team": {
+   "action": {
+    "underworld": {
+     "identify": 1
+    }
+   },
+   "text": "Identify 1 underground resource."
+  },
+  "Greta": {
+   "imperative": true
+  },
+  "Grey Market Exploitation": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "megacredits": 1
+       },
+       "standardResource": 1,
+       "title": "Spend 1 M€ to gain 1 standard resource."
+      },
+      {
+       "spend": {
+        "corruption": 1
+       },
+       "standardResource": 3,
+       "title": "Spend 1 corruption to gain 3 of the same standard resource."
+      }
+     ]
+    }
+   }
+  },
+  "HAL 9000": {
+   "imperative": true
+  },
+  "HE3 Refinery": {
+   "action": {
+    "stock": {
+     "megacredits": {
+      "moon": {
+       "miningRate": {}
+      }
+     }
+    }
+   },
+   "text": "Gain 1 M€ for each level of mining rate."
+  },
+  "Hadesphere": {
+   "action": {
+    "underworld": {
+     "excavate": 1
+    }
+   },
+   "text": "Excavate an underground resource."
+  },
+  "Henkei Genetics": {
+   "action": {
+    "spend": {
+     "corruption": 1
+    }
+   },
+   "resourceType": "MICROBE",
+   "text": "Pay 1 corruption to place 3 microbes on each card, up 2 to cards.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Hi-Tech Lab": {
+   "imperative": true,
+   "text": "Spend any amount of energy to draw the same number of cards. TAKE 1 INTO HAND AND DISCARD THE REST.",
+   "vp": 1
+  },
+  "Hospitals": {
+   "action": {
+    "spend": {
+     "resourceFromAnyCard": {
+      "type": "DISEASE"
+     }
+    },
+    "stock": {
+     "megacredits": {
+      "cities": {}
+     }
+    }
+   },
+   "resourceType": "DISEASE",
+   "text": "Remove a disease from ANY OF YOUR CARDS to gain 1 M€ per city in play.",
+   "vp": 1
+  },
+  "Huan": {
+   "imperative": true
+  },
+  "Icy Impactors": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "ocean": {
+        "firstPlayerPlaces": true
+       },
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Spend 1 asteroid here to place an ocean (first player chooses where to place it)"
+      },
+      {
+       "addResources": 2,
+       "spend": {
+        "canUseTitanium": true,
+        "megacredits": 10
+       },
+       "title": "Spend 10 M€ to add 2 asteroids here"
+      }
+     ]
+    }
+   },
+   "resourceType": "ASTEROID"
+  },
+  "Industrial Center": {
+   "action": {
+    "production": {
+     "steel": 1
+    },
+    "spend": {
+     "megacredits": 7
+    }
+   },
+   "text": "Spend 7 M€ to increase your steel production 1 step."
+  },
+  "Ingrid": {
+   "imperative": true
+  },
+  "Inventors\\' Guild": {
+   "action": {
+    "drawCard": {
+     "count": 1,
+     "pay": true
+    }
+   }
+  },
+  "Investigative Journalism": {
+   "imperative": true,
+   "resourceType": "JOURNALISM",
+   "text": "Spend 5 M€ and remove 1 corruption from ANOTHER player with more corruption than you to add 1 journalism resource on this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Ironworks": {
+   "action": {
+    "global": {
+     "oxygen": 1
+    },
+    "spend": {
+     "energy": 4
+    },
+    "stock": {
+     "steel": 1
+    }
+   },
+   "text": "Spend 4 energy to gain 1 steel and raise oxygen 1 step."
+  },
+  "Jansson": {
+   "imperative": true
+  },
+  "Jenson-Boyle & Co": {
+   "action": {
+    "or": {
+     "behaviors": [
+      {
+       "spend": {
+        "corruption": 1
+       },
+       "stock": {
+        "steel": 5
+       },
+       "title": "Spend 1 corruption to gain 5 steel."
+      },
+      {
+       "spend": {
+        "corruption": 1
+       },
+       "stock": {
+        "titanium": 3
+       },
+       "title": "Spend 1 corruption to gain 3 titanium."
+      },
+      {
+       "spend": {
+        "corruption": 1
+       },
+       "stock": {
+        "plants": 4
+       },
+       "title": "Spend 1 corruption to gain 4 plants."
+      },
+      {
+       "spend": {
+        "corruption": 1
+       },
+       "stock": {
+        "heat": 8
+       },
+       "title": "Spend 1 corruption to gain 8 heat."
+      }
+     ]
+    }
+   }
+  },
+  "Jet Stream Microscrappers": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "venus": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Remove 2 floaters to raise Venus 1 step"
+      },
+      {
+       "addResources": 2,
+       "spend": {
+        "titanium": 1
+       },
+       "title": "Spend 1 titanium to add 2 floaters to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Jovian Lanterns": {
+   "action": {
+    "addResources": 2,
+    "spend": {
+     "titanium": 1
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Spend 1 titanium to add 2 floaters here.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Junk Ventures": {
+   "imperative": true
+  },
+  "Jupiter Floating Station": {
+   "imperative": true,
+   "resourceType": "FLOATER",
+   "vp": 1
+  },
+  "Karen": {
+   "imperative": true
+  },
+  "Keplertec": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 1,
+     "mustHaveCard": true,
+     "type": "FIGHTER"
+    },
+    "spend": {
+     "titanium": 1
+    }
+   },
+   "resourceType": "FIGHTER",
+   "text": "Spend 1 titanium to put a fighter resource on ANY card."
+  },
+  "Kuiper Cooperative": {
+   "action": {
+    "addResources": {
+     "tag": "SPACE"
+    }
+   },
+   "resourceType": "ASTEROID",
+   "text": "Add 1 asteroid here for every space tag you have."
+  },
+  "Livestock": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Local Shading": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "production": {
+        "megacredits": 1
+       },
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 floater to increase M€ production 1 step"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Lowell": {
+   "imperative": true
+  },
+  "Luna Archives": {
+   "action": {
+    "addResources": {
+     "tag": "MOON"
+    }
+   },
+   "resourceType": "SCIENCE",
+   "text": "Add 1 science resource here for each Moon tag you have."
+  },
+  "Luna Hyperloop Corporation": {
+   "action": {
+    "stock": {
+     "megacredits": {
+      "all": true,
+      "moon": {
+       "road": {}
+      }
+     }
+    }
+   },
+   "text": "Gain 1 M€ for each road tile on The Moon",
+   "vp": {
+    "all": true,
+    "moon": {
+     "road": {}
+    }
+   }
+  },
+  "Luna Political Institute": {
+   "action": {
+    "turmoil": {
+     "sendDelegates": {
+      "count": 1
+     }
+    }
+   },
+   "text": "Place one of your delegates in any party."
+  },
+  "Luna Trade Station": {
+   "action": {
+    "stock": {
+     "megacredits": {
+      "each": 2,
+      "moon": {
+       "habitat": {}
+      }
+     }
+    }
+   },
+   "text": "Gain 2 M€ for each habitat tile on The Moon."
+  },
+  "Lunar Observation Post": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "DATA"
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Add 1 data resource to ANY card",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Main Belt Asteroids": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "ASTEROID"
+    }
+   },
+   "resourceType": "ASTEROID",
+   "text": "Gain 1 asteroid to ANY CARD.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Maria": {
+   "imperative": true
+  },
+  "Mars Maths": {
+   "imperative": true,
+   "text": "Take another two actions this turn."
+  },
+  "Mars Nomads": {
+   "imperative": true,
+   "text": "MOVE THE NOMADS to an adjacent, non-reserved empty area and collect THE PLACEMENT BONUS "
+  },
+  "Martian Culture": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "DATA"
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Add 1 data to ANY card.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Martian Express": {
+   "imperative": true,
+   "resourceType": "WARE",
+   "text": "Remove all wares from here and gain 1 M€ for each ware removed.",
+   "vp": 1
+  },
+  "Martian Media Center": {
+   "action": {
+    "spend": {
+     "megacredits": 3
+    },
+    "turmoil": {
+     "sendDelegates": {
+      "count": 1
+     }
+    }
+   },
+   "text": "Pay 3 M€ to add a delegate to any party."
+  },
+  "Martian Rails": {
+   "action": {
+    "spend": {
+     "energy": 1
+    },
+    "stock": {
+     "megacredits": {
+      "cities": {
+       "where": "onmars"
+      }
+     }
+    }
+   },
+   "text": "Spend 1 energy to gain 1 M€ for each city tile ON MARS."
+  },
+  "Martian Zoo": {
+   "imperative": true,
+   "resourceType": "ANIMAL",
+   "text": "Gain 1M€ per animal here.",
+   "vp": 1
+  },
+  "Maxwell Base": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 1,
+     "mustHaveCard": true,
+     "tag": "VENUS"
+    }
+   },
+   "text": "Add 1 resource to ANOTHER VENUS CARD.",
+   "vp": 3
+  },
+  "Meltworks": {
+   "action": {
+    "spend": {
+     "heat": 5
+    },
+    "stock": {
+     "steel": 3
+    }
+   },
+   "text": "Spend 5 heat to gain 3 steel."
+  },
+  "Micro-Geodesics": {
+   "imperative": true,
+   "resourceType": "MICROBE",
+   "text": "Spend 1 microbe from ANY card and discard 1 of your claimed underground resource tokens to gain 3 plants."
+  },
+  "Microgravimetry": {
+   "action": {
+    "spend": {
+     "energy": 2
+    },
+    "underworld": {
+     "identify": {
+      "claim": 1,
+      "count": 3
+     }
+    }
+   },
+   "text": "Spend 2 energy identify 3 underground resources. Then claim 1 of them.",
+   "vp": 1
+  },
+  "Mind Set Mars": {
+   "imperative": true,
+   "resourceType": "AGENDA"
+  },
+  "Mining Market Insider": {
+   "action": {
+    "drawCard": 1,
+    "spend": {
+     "resourcesHere": 4
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Spend 4 data resources on this card to draw a card."
+  },
+  "Mohole Lake": {
+   "imperative": true,
+   "text": "Add a microbe or animal to ANOTHER card."
+  },
+  "Monopoly": {
+   "imperative": true,
+   "text": "Spend 1 corruption to increase any production 1 step.",
+   "vp": -2
+  },
+  "Musk": {
+   "imperative": true
+  },
+  "Nanotech Industries": {
+   "imperative": true,
+   "resourceType": "SCIENCE",
+   "text": "Add 1 science resource to ANY card [except those giving 2 or more VP per 1 science resource.]",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Naomi": {
+   "imperative": true
+  },
+  "Neil": {
+   "imperative": true
+  },
+  "Nitrite Reducing Bacteria": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "resourcesHere": 3
+       },
+       "title": "Remove 3 microbes to increase your terraform rating 1 step",
+       "tr": 1
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 microbe to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "MICROBE"
+  },
+  "Nobel Labs": {
+   "imperative": true,
+   "text": "Add 2 microbes OR 2 data OR 2 floaters to ANY card."
+  },
+  "Odyssey": {
+   "imperative": true,
+   "text": "Pay for and play an event card you have already played that has a base cost of 16M€ or less (INCLUDING events that place special tiles,) after which discard that card."
+  },
+  "Orbital Cleanup": {
+   "action": {
+    "stock": {
+     "megacredits": {
+      "tag": "SCIENCE"
+     }
+    }
+   },
+   "text": "Gain 1 M€ per science tag you have.",
+   "vp": 2
+  },
+  "Ore Processor": {
+   "action": {
+    "global": {
+     "oxygen": 1
+    },
+    "spend": {
+     "energy": 4
+    },
+    "stock": {
+     "titanium": 1
+    }
+   },
+   "text": "Spend 4 energy to gain 1 titanium and increase oxygen 1 step."
+  },
+  "Oscar": {
+   "imperative": true
+  },
+  "Ozone Generators": {
+   "action": {
+    "spend": {
+     "energy": 3
+    },
+    "tr": 1
+   },
+   "text": "Spend 3 energy to gain 1 TR."
+  },
+  "Palladin Shipping": {
+   "action": {
+    "global": {
+     "temperature": 1
+    },
+    "spend": {
+     "titanium": 2
+    }
+   },
+   "text": "Spend 2 titanium to raise the temperature 1 step."
+  },
+  "Penguins": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Personal Spacecruiser": {
+   "action": {
+    "spend": {
+     "energy": 1
+    },
+    "stock": {
+     "megacredits": {
+      "each": 2,
+      "underworld": {
+       "corruption": {}
+      }
+     }
+    }
+   },
+   "text": "Spend 1 energy to gain 2 M€ for each corruption resource you have."
+  },
+  "Petra": {
+   "imperative": true
+  },
+  "Physics Complex": {
+   "action": {
+    "addResources": 1,
+    "spend": {
+     "energy": 6
+    }
+   },
+   "resourceType": "SCIENCE",
+   "text": "Spend 6 energy to add a science resource to this card.",
+   "vp": {
+    "each": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Playwrights": {
+   "imperative": true,
+   "text": "Replay a played event from any player (INCLUDING events that place special tiles) by paying its cost ONLY in M€ (discounts and rebates apply), then REMOVE IT FROM PLAY."
+  },
+  "Pollinators": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal on this card",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Power Infrastructure": {
+   "imperative": true,
+   "text": "Spend any amount of energy and gain that amount of M€."
+  },
+  "Predators": {
+   "action": {
+    "addResources": 1,
+    "removeResourcesFromAnyCard": {
+     "source": "all",
+     "type": "ANIMAL"
+    }
+   },
+   "resourceType": "ANIMAL",
+   "text": "Remove 1 animal from any card and add it to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Pride of the Earth Arkship": {
+   "action": {
+    "addResources": {
+     "per": 5,
+     "tag": "SCIENCE"
+    }
+   },
+   "resourceType": "SCIENCE",
+   "text": "Add 1 science resource here per every 5 science tags you have.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Private Military Contractor": {
+   "action": {
+    "addResources": 1,
+    "spend": {
+     "titanium": 1
+    }
+   },
+   "resourceType": "FIGHTER",
+   "text": "Spend 1 titanium to add 1 fighter resource to this card."
+  },
+  "Processor Factory": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 2,
+     "type": "DATA"
+    },
+    "spend": {
+     "steel": 1
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Spend 1 steel to add 2 data resources to ANY card.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Project Workshop": {
+   "imperative": true,
+   "text": "Flip and discard a played blue card to convert any VP on it into TR and draw 2 cards, or spend 3 M€ to draw a blue card."
+  },
+  "Psychrophiles": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "MICROBE",
+   "text": "Add 1 microbe to this card."
+  },
+  "Quill": {
+   "imperative": true
+  },
+  "Red Ships": {
+   "imperative": true,
+   "text": "Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean."
+  },
+  "Red Spot Observatory": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "drawCard": 1,
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 floater here to draw a card"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Add 1 floater to this card, or spend 1 floater here to draw a card.",
+   "vp": 2
+  },
+  "Refugee Camps": {
+   "action": {
+    "addResources": 1,
+    "production": {
+     "megacredits": -1
+    }
+   },
+   "resourceType": "CAMP",
+   "text": "Decrease your M€ production 1 step to add a camp resource to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Regolith Eaters": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "oxygen": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Remove 2 microbes to raise oxygen level 1 step"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 microbe to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "MICROBE"
+  },
+  "Restricted Area": {
+   "action": {
+    "drawCard": 1,
+    "spend": {
+     "megacredits": 2
+    }
+   },
+   "text": "Spend 2 M€ to draw a card."
+  },
+  "Robin Haulings": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "venus": 1
+       },
+       "spend": {
+        "resourcesHere": 3
+       },
+       "title": "Spend 3 floaters here to raise Venus 1 step"
+      },
+      {
+       "global": {
+        "oxygen": 1
+       },
+       "spend": {
+        "resourcesHere": 3
+       },
+       "title": "Spend 3 floaters here to raise oxygen 1 step"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Remove 3 floaters from this card to raise Venus 1 step or raise oxygen 1 step"
+  },
+  "Robinson Industries": {
+   "imperative": true,
+   "text": "Spend 4 M€ to increase (one of) your LOWEST production 1 step."
+  },
+  "Rogers": {
+   "imperative": true
+  },
+  "Rotator Impacts": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "venus": 1
+       },
+       "spend": {
+        "resourcesHere": 1
+       },
+       "title": "Remove 1 asteroid to raise Venus 1 step"
+      },
+      {
+       "addResources": 1,
+       "spend": {
+        "canUseTitanium": true,
+        "megacredits": 6
+       },
+       "title": "Pay 6 M€ to add 1 asteroid to this card"
+      }
+     ]
+    }
+   },
+   "resourceType": "ASTEROID"
+  },
+  "Rust Eating Bacteria": {
+   "action": {
+    "addResources": 2,
+    "spend": {
+     "steel": 1
+    }
+   },
+   "resourceType": "MICROBE",
+   "text": "Spend 1 steel to add 2 microbes here.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Ryu": {
+   "imperative": true
+  },
+  "Saturn Surfing": {
+   "imperative": true,
+   "resourceType": "FLOATER",
+   "text": "Spend 1 floater from here to gain 1 M€ from each floater here, INCLUDING THE PAID FLOATER. Max 5.",
+   "vp": 1
+  },
+  "Search For Life": {
+   "imperative": true,
+   "resourceType": "SCIENCE",
+   "text": "Spend 1 M€ to reveal the top card of the draw deck. If that card has a microbe tag, add a science resource here."
+  },
+  "Search for Life Underground": {
+   "imperative": true,
+   "resourceType": "SCIENCE",
+   "text": "Spend 1 M€ to identify an underground resource. If it depicts at least 1 microbe, add a science resource here."
+  },
+  "Security Fleet": {
+   "action": {
+    "addResources": 1,
+    "spend": {
+     "titanium": 1
+    }
+   },
+   "resourceType": "FIGHTER",
+   "text": "Spend 1 titanium to add 1 fighter resource to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Self-replicating Robots": {
+   "imperative": true,
+   "text": "Reveal and place a SPACE OR BUILDING card here from hand, and place 2 resources on it, OR double the resources on a card here."
+  },
+  "Sell Patents": {
+   "imperative": true
+  },
+  "Septem Tribus": {
+   "imperative": true,
+   "text": "Gain 2 M€ for each party where you have at least 1 delegate."
+  },
+  "Shara": {
+   "imperative": true
+  },
+  "Small Animals": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal to this card.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Solar Panel Foundry": {
+   "action": {
+    "production": {
+     "energy": 1
+    },
+    "spend": {
+     "steel": 2
+    }
+   },
+   "text": "Spend 2 steel to increase your energy production 1 step."
+  },
+  "Solarpedia": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 2,
+     "type": "DATA"
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Add 2 data to ANY card.",
+   "vp": {
+    "per": 6,
+    "resourcesHere": {}
+   }
+  },
+  "Space Elevator": {
+   "action": {
+    "spend": {
+     "steel": 1
+    },
+    "stock": {
+     "megacredits": 5
+    }
+   },
+   "text": "Spend 1 steel to gain 5 M€.",
+   "vp": 2
+  },
+  "Space Mirrors": {
+   "action": {
+    "production": {
+     "energy": 1
+    },
+    "spend": {
+     "megacredits": 7
+    }
+   },
+   "text": "Spend 7 M€ to increase your energy production 1 step."
+  },
+  "Space Privateers": {
+   "imperative": true,
+   "resourceType": "FIGHTER",
+   "text": "Steal up to 1 M€ per fighter here, from EACH OTHER player. ",
+   "vp": -2
+  },
+  "Space Wargames": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "addResources": 2,
+       "spend": {
+        "titanium": 1
+       },
+       "title": "Spend 1 titanium to add 2 fighter resources to this card."
+      },
+      {
+       "spend": {
+        "resourcesHere": 6
+       },
+       "title": "Spend 6 fighter resources on this card to take first player next generation.",
+       "underworld": {
+        "markThisGeneration": {}
+       }
+      }
+     ]
+    }
+   },
+   "resourceType": "FIGHTER",
+   "vp": {
+    "tag": "JOVIAN"
+   }
+  },
+  "St. Joseph of Cupertino Mission": {
+   "imperative": true,
+   "text": "Pay 5 M€ (STEEL MAY BE USED) to build 1 Cathedral in a city. Max 1 per city. City owner can pay 2 M€ to draw 1 card."
+  },
+  "Standard Technology:u": {
+   "imperative": true
+  },
+  "Steelworks": {
+   "action": {
+    "global": {
+     "oxygen": 1
+    },
+    "spend": {
+     "energy": 4
+    },
+    "stock": {
+     "steel": 2
+    }
+   },
+   "text": "Spend 4 energy to gain 2 steel and increase oxygen 1 step."
+  },
+  "Stefan": {
+   "imperative": true
+  },
+  "Stem Field Subsidies": {
+   "action": {
+    "spend": {
+     "resourcesHere": 2
+    },
+    "underworld": {
+     "identify": {
+      "claim": 1,
+      "count": 3
+     }
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Spend 2 resources here to identify 3 underground resources. Claim 1 of them."
+  },
+  "Stormcraft Incorporated": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 1,
+     "type": "FLOATER"
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Add a floater to ANY card."
+  },
+  "Stratopolis": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 2,
+     "tag": "VENUS",
+     "type": "FLOATER"
+    }
+   },
+   "resourceType": "FLOATER",
+   "text": "Add 2 floaters to ANY VENUS CARD.",
+   "vp": {
+    "per": 3,
+    "resourcesHere": {}
+   }
+  },
+  "Stratospheric Birds": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal to this card.",
+   "vp": {
+    "resourcesHere": {}
+   }
+  },
+  "Sub-Crust Measurements": {
+   "action": {
+    "drawCard": 1
+   },
+   "text": "Draw a card.",
+   "vp": 2
+  },
+  "Sub-zero Salt Fish": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal to this card.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Sulphur-Eating Bacteria": {
+   "imperative": true,
+   "resourceType": "MICROBE"
+  },
+  "Symbiotic Fungus": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "autoSelect": true,
+     "count": 1,
+     "type": "MICROBE"
+    }
+   },
+   "text": "Add a microbe to ANOTHER card."
+  },
+  "Tardigrades": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "MICROBE",
+   "text": "Add 1 microbe to this card.",
+   "vp": {
+    "per": 4,
+    "resourcesHere": {}
+   }
+  },
+  "Tate": {
+   "imperative": true
+  },
+  "Tempest Consultancy": {
+   "imperative": true,
+   "text": "Place 1 delegate in any party for every 5 Moon tags you have [max 3.]"
+  },
+  "Teslaract": {
+   "imperative": true,
+   "text": "Spend 1 energy production to gain 1 plant production."
+  },
+  "The Archaic Foundation Institute": {
+   "imperative": true,
+   "resourceType": "RESOURCE_CUBE",
+   "text": "Remove 3 cubes here; gain 1 TR."
+  },
+  "The Darkside of The Moon Syndicate": {
+   "imperative": true,
+   "resourceType": "SYNDICATE_FLEET"
+  },
+  "Thermophiles": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "global": {
+        "venus": 1
+       },
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Spend 2 microbes here to raise Venus 1 step."
+      },
+      {
+       "addResourcesToAnyCard": {
+        "autoSelect": true,
+        "count": 1,
+        "tag": "VENUS",
+        "type": "MICROBE"
+       },
+       "title": "Select a Venus card to add 1 microbe"
+      }
+     ]
+    }
+   },
+   "resourceType": "MICROBE"
+  },
+  "Think Tank": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "type": "DATA"
+    },
+    "spend": {
+     "megacredits": 2
+    }
+   },
+   "resourceType": "DATA",
+   "text": "Spend 2 M€ to place 1 data on any card."
+  },
+  "Titan Air-scrapping": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "resourcesHere": 2
+       },
+       "title": "Remove 2 floaters here to increase your TR 1 step",
+       "tr": 1
+      },
+      {
+       "addResources": 2,
+       "spend": {
+        "titanium": 1
+       },
+       "title": "Spend 1 titanium to add 2 floaters here"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER",
+   "vp": 2
+  },
+  "Titan Floating Launch-pad": {
+   "imperative": true,
+   "resourceType": "FLOATER",
+   "text": "Add 1 floater to ANY JOVIAN CARD or spend 1 floater here to trade for free.",
+   "vp": 1
+  },
+  "Titan Manufacturing Colony": {
+   "action": {
+    "spend": {
+     "resourcesHere": 1
+    },
+    "underworld": {
+     "excavate": 1
+    }
+   },
+   "resourceType": "TOOL",
+   "text": "Spend 1 tool resource on this card to excavate an underground resource."
+  },
+  "Titan Shuttles": {
+   "imperative": true,
+   "resourceType": "FLOATER",
+   "vp": 1
+  },
+  "Tosche Station (IV)": {
+   "imperative": true,
+   "text": "Spend X energy (max 4) and gain X-1 plants."
+  },
+  "Tunnel Boring Machine": {
+   "action": {
+    "spend": {
+     "energy": 3
+    },
+    "underworld": {
+     "excavate": 2
+    }
+   },
+   "text": "Pay 3 energy to excavate 2 underground resources."
+  },
+  "Tycho Magnetics": {
+   "imperative": true,
+   "text": "Spend any amount of energy to draw the that many cards. Keep 1 and discard the rest."
+  },
+  "Ulrich": {
+   "imperative": true
+  },
+  "Underground Detonations": {
+   "action": {
+    "production": {
+     "heat": 2
+    },
+    "spend": {
+     "megacredits": 10
+    }
+   },
+   "text": "Spend 10M€ to increase your heat production 2 steps."
+  },
+  "Underground Shelters": {
+   "imperative": true,
+   "text": "Place your player cube on one of your claimed underground resource tokens without a cube on it."
+  },
+  "United Nations Mars Initiative": {
+   "imperative": true,
+   "text": "If your Terraform Rating was raised this generation, you may pay 3 M€ to raise it 1 step more."
+  },
+  "Utopia Invest": {
+   "action": {
+    "or": {
+     "behaviors": [
+      {
+       "production": {
+        "megacredits": -1
+       },
+       "stock": {
+        "megacredits": 4
+       },
+       "title": "Decrease M€ production"
+      },
+      {
+       "production": {
+        "steel": -1
+       },
+       "stock": {
+        "steel": 4
+       },
+       "title": "Decrease steel production"
+      },
+      {
+       "production": {
+        "titanium": -1
+       },
+       "stock": {
+        "titanium": 4
+       },
+       "title": "Decrease titanium production"
+      },
+      {
+       "production": {
+        "plants": -1
+       },
+       "stock": {
+        "plants": 4
+       },
+       "title": "Decrease plants production"
+      },
+      {
+       "production": {
+        "energy": -1
+       },
+       "stock": {
+        "energy": 4
+       },
+       "title": "Decrease energy production"
+      },
+      {
+       "production": {
+        "heat": -1
+       },
+       "stock": {
+        "heat": 4
+       },
+       "title": "Decrease heat production"
+      }
+     ],
+     "title": "Select production to decrease one step and gain 4 resources"
+    }
+   },
+   "text": "Decrease any production to gain 4 resources of that kind."
+  },
+  "Venera Base": {
+   "action": {
+    "addResourcesToAnyCard": {
+     "count": 1,
+     "mustHaveCard": true,
+     "tag": "VENUS",
+     "type": "FLOATER"
+    }
+   },
+   "text": "Add 1 floater to ANY Venus card",
+   "vp": {
+    "per": 2,
+    "tag": "VENUS"
+   }
+  },
+  "Venus Magnetizer": {
+   "action": {
+    "global": {
+     "venus": 1
+    },
+    "production": {
+     "energy": -1
+    }
+   },
+   "text": "Decrease your energy production 1 step to raise Venus 1 step."
+  },
+  "Venus Orbital Survey": {
+   "imperative": true
+  },
+  "Venus Shuttles": {
+   "imperative": true,
+   "text": "Spend 12 M€ to raise Venus 1 step. This cost is REDUCED BY 1 FOR EACH VENUS TAG you have."
+  },
+  "Venusian Insects": {
+   "action": {
+    "addResources": 1
+   },
+   "resourceType": "MICROBE",
+   "text": "Add 1 microbe to this card.",
+   "vp": {
+    "per": 2,
+    "resourcesHere": {}
+   }
+  },
+  "Vermin": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "addResources": 1,
+       "title": "Add one animal here"
+      },
+      {
+       "addResourcesToAnyCard": {
+        "count": 1,
+        "mustHaveCard": true,
+        "type": "MICROBE"
+       },
+       "title": "Add 1 microbe to ANY card"
+      }
+     ]
+    }
+   },
+   "resourceType": "ANIMAL",
+   "text": "Add 1 animal here or 1 microbe to ANOTHER card."
+  },
+  "Viron": {
+   "imperative": true,
+   "text": "Use a blue card action that has already been used this generation."
+  },
+  "Voltagon": {
+   "action": {
+    "or": {
+     "behaviors": [
+      {
+       "global": {
+        "oxygen": 1
+       },
+       "log": "${player} spent 8 energy to raise oxygen 1 step.",
+       "spend": {
+        "energy": 8
+       },
+       "title": "Spend 8 energy to raise oxygen 1 step."
+      },
+      {
+       "global": {
+        "venus": 1
+       },
+       "log": "${player} spent 8 energy to raise Venus 1 step.",
+       "spend": {
+        "energy": 8
+       },
+       "title": "Spend 8 energy to raise Venus 1 step."
+      }
+     ]
+    }
+   },
+   "text": "Spend 8 energy to raise oxygen or Venus 1 step."
+  },
+  "Voltaic Metallurgy": {
+   "imperative": true,
+   "text": "Spend any number of steel to gain the same amount of titanium (max is the number of power tags you have.)"
+  },
+  "Water Import From Europa": {
+   "action": {
+    "ocean": {},
+    "spend": {
+     "canUseTitanium": true,
+     "megacredits": 12
+    }
+   },
+   "text": "Pay 12 M€ to place an ocean tile. TITANIUM MAY BE USED as if playing a space card.",
+   "vp": {
+    "tag": "JOVIAN"
+   }
+  },
+  "Water Splitting Plant": {
+   "action": {
+    "global": {
+     "oxygen": 1
+    },
+    "spend": {
+     "energy": 3
+    }
+   },
+   "text": "Spend 3 energy to raise oxygen 1 step."
+  },
+  "Weather Balloons": {
+   "action": {
+    "or": {
+     "autoSelect": true,
+     "behaviors": [
+      {
+       "spend": {
+        "resourcesHere": 1
+       },
+       "stock": {
+        "megacredits": {
+         "cities": {
+          "where": "onmars"
+         }
+        }
+       },
+       "title": "Spend 1 floater here to gain 1 M€ per city on Mars"
+      },
+      {
+       "addResources": 1,
+       "title": "Add 1 floater here"
+      }
+     ]
+    }
+   },
+   "resourceType": "FLOATER"
+  },
+  "Will": {
+   "imperative": true
+  },
+  "World Government Advisor": {
+   "imperative": true,
+   "text": "RAISE 1 GLOBAL PARAMETER WITHOUT GETTING ANY TR OR OTHER BONUSES."
+  },
+  "Xavier": {
+   "imperative": true
+  },
+  "Xu": {
+   "imperative": true
+  },
+  "Yvonne": {
+   "imperative": true
+  },
+  "Zan": {
+   "imperative": true
+  }
+ }
+}

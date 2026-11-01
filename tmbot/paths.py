@@ -27,7 +27,7 @@ def default_home() -> Path:
 
 
 HOME = default_home()
-ARCHIVES_DIR = BOT_ROOT / "archives"
+ARCHIVES_DIR = Path(os.environ["TMBOT_ARCHIVES"]) if os.environ.get("TMBOT_ARCHIVES") else BOT_ROOT / "archives"  # bench games go elsewhere
 HOME_ARCHIVES = HOME / "archives"
 
 

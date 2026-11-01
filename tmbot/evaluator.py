@@ -25,6 +25,7 @@ from .moves import text
 from . import ceo as ceo_mod
 from . import meta_priors as meta
 from . import eric_style as eric
+from . import actions as acts
 
 GROWTH = float(__import__("os").environ.get("TMBOT_GROWTH", 0.05))  # engine return per generation of a reinvested M€ (tuned on local self-play)
 import os as _os
@@ -156,6 +157,31 @@ class State(v1.State):
         v = self.tr_value() + self.end_bias
         return v
 
+    def heat_rate(self):
+        """M€-production equivalent of one heat production."""
+        if self.temp_left <= 0:
+            return 0.15
+        return 0.8 if self.temp_left >= 4 else 0.5
+
+    def energy_demand(self):
+        """Energy per generation we have real uses for: colony trades plus card actions that spend
+        energy, plus cards in hand that need energy production to play."""
+        me = self.me
+        d = 0.0
+        if (self.g.get("colonies") or []) and (self.g.get("gameOptions") or {}).get("expansions", {}).get("colonies", True):
+            d += 3.0 * max(1, me.get("fleetSize") or 1)
+        for c in me.get("tableau") or []:
+            a = (acts.actions().get(c.get("name")) or {}).get("action") or {}
+            sp = a.get("spend") or {}
+            if isinstance(sp.get("energy"), (int, float)):
+                d += sp["energy"]
+        for c in self.view.get("cardsInHand") or []:
+            prod = ((behaviors().get(c.get("name")) or {}).get("behavior") or {}).get("production") or {}
+            e = prod.get("energy")
+            if isinstance(e, (int, float)) and e < 0:
+                d += 0.5 * -e
+        return d
+
     def prod_value(self, kind, n):
         if n == 0:
             return 0.0
@@ -171,10 +197,20 @@ class State(v1.State):
             vp = self.stream_vp(lambda k: max(gvp / 8.0, 1.6 * vp_per_mc(k)) if k >= 0 else 0)
             vp *= 0.85  # last partial batch of plants is often wasted
         elif kind == "heat":
-            hv = 1.0 / 8.0 if self.temp_left > 0 else 0.0
-            vp = self.stream_vp(lambda k: max(hv * (1.0 + (k > 0)), 0.3 * vp_per_mc(k)))
+            # Heat only matters while temperature can still rise (8 heat = 1 TR). It used to score
+            # 2x a M€ production, which made heat/energy look like the best engine in the game.
+            vp = self.stream_vp(lambda k: self.heat_rate() * vp_per_mc(k))
         elif kind == "energy":
-            vp = self.stream_vp(lambda k: 1.3 * vp_per_mc(k) + (1 / 16.0 if self.temp_left else 0))
+            # Energy is worth a lot only up to what we can spend it on (trades, energy-eating
+            # actions); the rest just turns into heat next generation. Schlit built 9 Power Plants.
+            demand, have = self.energy_demand(), (self.me.get("energyProduction") or 0)
+            if n > 0:
+                useful = max(0, min(n, demand - have))
+            else:
+                useful = max(0, min(-n, demand - (have + n)))
+            frac = useful / abs(n)
+            per = frac * 1.5 + (1 - frac) * self.heat_rate()
+            vp = self.stream_vp(lambda k: per * vp_per_mc(k))
         else:
             vp = self.stream_vp(vp_per_mc)
         # Long Venus+Mars / early gens: production is the whole game — bump MC/steel/ti especially
@@ -821,7 +857,11 @@ class Brain(v1.Brain):
                     if cost <= cash:
                         playable_pen += 3.0
             if (st.me.get("availableBlueCardActionCount") or 0) > 0:
-                playable_pen += 4.0
+                # only a loss if one of those actions is actually worth taking
+                live = [acts.action_value(c.get("name"), st) for c in (st.me.get("tableau") or [])
+                        if acts.actions().get(c.get("name"))]
+                if any(v is not None and v > 0.5 for v in live):
+                    playable_pen += 4.0
             # Late cash-out: holding greenery/city SP money and passing is worse
             if st.gens_left <= 3 and cash >= 18:
                 playable_pen += 3.0
@@ -829,6 +869,11 @@ class Brain(v1.Brain):
         if "milestone" in t:
             if "milestone" in self.forgot:
                 return -5
+            if self.level >= 4:
+                # The server only offers a claim we can make. 5 VP for 8 M€, and the slot can be
+                # gone next turn: take it before anything else. (Schlit sat on one for 2 gens
+                # because card plays scored 95-347 against the milestone's 45.)
+                return 1000.0
             return self._with_eric(o, self.milestone_value(o))
         if "trade" in t:
             # Colonies meta: trade most generations; stronger early in long games (energy economy)
@@ -860,6 +905,10 @@ class Brain(v1.Brain):
         sub = ceo_mod.score_ceo_suboption(o, st)
         if sub is not None:
             return self._with_eric(o, sub)
+        # Choices inside a card action (e.g. Utopia Invest: which production to cut for 4 resources)
+        sub = acts.or_option_value(t, st)
+        if sub is not None:
+            return sub
         # Play project / blue actions / etc. from v1 — add Eric prior on top
         base = super().option_value(o, ctx)
         # If this is a projectCard option, bias by best card's Eric tag prior
@@ -960,11 +1009,13 @@ class Brain(v1.Brain):
             cost = _SP_COSTS.get(key, 15)
             if cost > budget:
                 continue
+            if "Power Plant" in key and st.energy_demand() <= (me.get("energyProduction") or 0):
+                continue  # energy we can't use
             v = behavior_value(eff, st) - cost * mw
             # Early long game: Power Plant / Colony are economy; TR SPs less so
             if gen <= 5 and st.gens_left >= 6:
-                if "Power Plant" in key or "Build Colony" in key or "City" in key:
-                    v += 3.0
+                if "Build Colony" in key or "City" in key:
+                    v += 3.0  # Power Plant's worth now comes from energy demand in prod_value
                 elif "Asteroid" in key or "Aquifer" in key or "Air Scrapping" in key:
                     v -= 1.5  # TR can wait while engine is thin
             # P5: late cash-out — City / Greenery / Air Scrapping / Asteroid spike; Sell Patents dies
@@ -1012,6 +1063,8 @@ class Brain(v1.Brain):
             eff = next((e for k, e in SP_TABLE if k in name), None)
             v = behavior_value(eff, self.st) if eff else 1.0
             low = name.lower()
+            if "power plant" in low and self.st.energy_demand() <= (self.st.me.get("energyProduction") or 0):
+                return -8.0  # 11 M€ for energy we can't use (game s8b15e9776bbb: 9 of these, 99 M€)
             if getattr(self.st, "moon_left", 0) > 0 and any(k in low for k in ("moon", "habitat", "mine", "road", "lunar")):
                 v += 4.0 + 0.35 * min(12.0, self.st.moon_left)
         else:
@@ -1072,19 +1125,94 @@ class Brain(v1.Brain):
         return net
 
     def best_action_value(self, o):
+        """Best net value among the offered card actions (spend and production cuts included)."""
         vals = []
         for c in o.get("cards", []):
-            a = behaviors().get(c["name"], {}).get("action")
-            vals.append(behavior_value(a, self.st) if a else 3.0)
-        return max(vals or [2.0])
+            if c.get("isDisabled"):
+                continue
+            v = acts.action_value(c["name"], self.st)
+            if v is not None:
+                vals.append(v)
+        return max(vals) if vals else -2.0
 
     def choose_cards(self, node, ctx):
+        """Remember the opening corporation / prelude picks so the opening buy can budget for them."""
+        t = text(node.get("title")).lower()
+        if "initial" in t and "buy" in t and self.k.get("full") and "ibuy" not in ABL:
+            return self._initial_buy(node, ctx)
+        out = self._choose_cards_core(node, ctx)
+        if isinstance(ctx, dict) and self.st.g.get("generation", 1) <= 1:
+            if "corporation" in t:
+                ctx["opening_corp"] = out[0] if out else None
+            elif "prelude" in t:
+                ctx.setdefault("opening_preludes", []).extend(out)
+        return out
+
+    def _initial_buy(self, node, ctx):
+        """Opening hand: buy only what we can pay for AND play in the first ~2 generations.
+        Game s8b15e9776bbb: Gary kept 8, Schlit 7, then sold 13 of them in generation 1
+        (Ants, Venus Magnetizer, Giant Solar Shade... requirements far away)."""
+        st = self.st
+        cards = [c for c in node["cards"] if not c.get("isDisabled")]
+        lo, hi = node.get("min", 0), min(node.get("max", 10), len(cards))
+        ctx = ctx if isinstance(ctx, dict) else {}
+        corp = ctx.get("opening_corp")
+        bd = behaviors().get(corp or "", {})
+        start = bd.get("startingMegaCredits") or all_cards().get(corp or "", {}).get("startingMegaCredits") or 42
+        mcprod = ((bd.get("behavior") or {}).get("production") or {}).get("megacredits") or 0
+        pre_mc = 0
+        for p in ctx.get("opening_preludes") or []:
+            pb = (behaviors().get(p) or {}).get("behavior") or {}
+            s = (pb.get("stock") or {}).get("megacredits")
+            pre_mc += s if isinstance(s, (int, float)) else 0
+            pm = (pb.get("production") or {}).get("megacredits")
+            mcprod += pm if isinstance(pm, (int, float)) else 0
+        if corp == "Merger" or "Merger" in (ctx.get("opening_preludes") or []):
+            pre_mc -= 42  # Merger's second corporation costs 42 M€
+        tr = (st.me.get("terraformRating") or 20)
+        # money for buying + playing across gen 1 and gen 2
+        pool = start + pre_mc + (tr + mcprod) * 1.0
+        mw = st.money_weight()
+        scored = []
+        for c in cards:
+            cost = c.get("calculatedCost", all_cards().get(c["name"], {}).get("cost", 10)) or 0
+            gap = _req_gap(c["name"], st)
+            if gap >= 3:
+                continue  # can't play it for many generations: this is what got sold in gen 1
+            net = self.cv(c["name"]) - cost * mw - 3 - (6 if gap >= 1.5 else 0)
+            scored.append((net, cost, c["name"]))
+        scored.sort(reverse=True)
+        out, spent = [], 0.0
+        for net, cost, name in scored:
+            if len(out) >= hi or net <= 0:
+                break
+            # every card costs 3 now; the first few must also be playable from the pool
+            need = 3 + (cost if len(out) < 4 else cost * 0.4)
+            if spent + need > pool:
+                continue
+            out.append(name)
+            spent += need
+        for net, cost, name in scored:
+            if len(out) >= lo:
+                break
+            if name not in out:
+                out.append(name)
+        return out
+
+    def _choose_cards_core(self, node, ctx):
         t = text(node.get("title")).lower()
         if "buy" in t and self.k.get("full") and "initial" not in t and "buy" not in ABL:
             return self._buy(node)
         cards = [c for c in node["cards"] if not c.get("isDisabled")]
         lo, hi = node.get("min", 0), min(node.get("max", 1), len(cards))
         lo = min(lo, hi)
+        if "perform an action" in t and cards:
+            # Pick the card whose action is worth most now (not the card's general value)
+            def av(c):
+                v = acts.action_value(c["name"], self.st)
+                return -999.0 if v is None else v
+            ranked = sorted(cards, key=lambda c: -av(c))
+            return [c["name"] for c in ranked[:max(lo, 1)]]
         if "sell" in t and cards:
             # Sell cards whose practical hold EV is poor; never dump a card still on a real plan
             ranked = sorted(cards, key=lambda c: _practical_hold_ev(
