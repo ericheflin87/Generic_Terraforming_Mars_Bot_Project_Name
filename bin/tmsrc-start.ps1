@@ -6,6 +6,7 @@ if (-not (Test-Path "$Src\build\src\server\server.js")) {
     Write-Host "Server isn't built yet. Run these once in $Src :  npm ci   then   npm run build"
     exit 1
 }
+New-Item -ItemType Directory -Force "$Src\db\files" | Out-Null  # the server won't create this itself
 $env:HOST = "127.0.0.1"
 $env:PORT = "$Port"
 $env:LOCAL_FS_DB = "1"
