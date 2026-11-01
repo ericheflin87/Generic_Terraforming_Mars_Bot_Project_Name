@@ -420,8 +420,11 @@ def test_sell_dead_cards_beats_pass_with_fat_unplayable_hand():
     v_pass = b.option_value(pas, {})
     assert v_sell > v_pass, (v_sell, v_pass)
     picked = b.choose_cards(sell, {})
-    assert "Penguins" in picked or "Breathing Filters" in picked or "Stratospheric Birds" in picked, picked
-    assert "Power Plant" not in picked, picked  # still a real short-term play
+    # Sell what the hand can't fund (Nov 1: was "sell far-requirement cards", but Penguins and
+    # Stratospheric Birds are strong late plays with 12 gens left; the excess is the 36 M€ card)
+    assert 1 <= len(picked) <= 4, picked
+    for keep in ("Power Plant", "Penguins", "Sky Docks", "Stratospheric Birds"):
+        assert keep not in picked, picked
 
 
 def test_early_production_outweighs_cheap_vp_event():
@@ -810,6 +813,32 @@ def test_journal_state_snapshot():
     s = _journal_state(b, v)
     assert s["gens_left"] > 0 and s["mc"] == 12 and s["mc_prod"] == 3
 
+
+
+def test_no_gen1_hand_dump_when_broke():
+    """Live Nov 1: both bots ended gen 1 with 3-7 M€ and sold their whole hand (including Luna
+    Archives bought that generation). Broke at the end of gen 1 is normal; pass and keep the cards."""
+    from tmbot.evaluator import all_cards
+    for names, mc, mp in ((["Luna Archives", "Earth Elevator", "Lunar Trade Fleet", "Harvest"], 3, -2),
+                          (["Mangrove", "Beam From A Thorium Asteroid", "AI Controlled Mine Network"], 7, 0)):
+        hand = [{"name": n, "calculatedCost": all_cards()[n].get("cost", 10)} for n in names]
+        b = _brain(_turmoil_view(gen=1, mc=mc, mcprod=mp, hand=hand))
+        sell = {"type": "card", "title": "Sell patents", "min": 1, "max": len(hand), "cards": hand}
+        v_sell = b.option_value(sell, {})
+        v_pass = b.option_value({"type": "option", "title": "Pass for this generation"}, {})
+        assert v_pass > v_sell, (names, v_sell, v_pass)
+        assert len(b._sell_plan(hand)[0]) == 0, names
+
+
+def test_sell_pick_matches_sell_value():
+    """The cards picked are exactly the ones the sell value counted (never the whole hand by default)."""
+    hand = [{"name": "Io Mining Industries", "calculatedCost": 39}, {"name": "Comet", "calculatedCost": 21},
+            {"name": "Power Plant", "calculatedCost": 4}]
+    b = _brain(_turmoil_view(gen=6, mc=0, mcprod=0, hand=hand))
+    sell = {"type": "card", "title": "Sell patents", "min": 1, "max": 3, "cards": hand}
+    planned = [c["name"] for c in b._sell_plan(hand)[0]]
+    assert b.choose_cards(sell, {}) == planned[:3] or (not planned and len(b.choose_cards(sell, {})) == 1)
+    assert "Power Plant" not in planned
 
 if __name__ == "__main__":
     for k, f in list(globals().items()):

@@ -979,57 +979,82 @@ class Brain(v1.Brain):
                 card = (o["cards"][0] or {}).get("name")
         return self._with_eric(o, base, card)
 
+    def _sell_keep(self, c):
+        """(dead, keep_value) for one hand card when deciding Sell Patents.
+        Dead = can't be played before the game ends: a max requirement already passed, a
+        requirement that can't arrive in time, or a cost we can't reach. A live card keeps at
+        least what a fresh card is worth (community table: ~3.5 M€ early, ~2 late), or more
+        when playing it later clearly pays. Live bug (Nov 1): the old hold score subtracted most
+        of the cost, so every card not playable today scored below zero and both bots sold
+        their whole hand at the end of gen 1, including a card bought minutes earlier."""
+        st = self.st
+        name = c["name"]
+        cost = c.get("calculatedCost", 0) or 0
+        gl = max(0.5, st.gens_left)
+        gap = _req_gap(name, st)
+        tags = (all_cards().get(name) or {}).get("tags") or []
+        pay = st.me.get("megacredits", 0) or 0
+        if "building" in tags:
+            pay += (st.me.get("steel") or 0) * (st.me.get("steelValue") or 2)
+        if "space" in tags:
+            pay += (st.me.get("titanium") or 0) * (st.me.get("titaniumValue") or 3)
+        income = max(4.0, _mcprod(st.me) + 0.45 * (st.me.get("terraformRating") or 20))
+        gens_to_pay = max(0.0, cost - pay) / income
+        if gap >= 99 or gap > 1.7 * gl or gens_to_pay > 0.6 * gl:  # tracks move ~1.6 steps/gen at most
+            return True, 0.0
+        if st.gens_left <= 1.2 and (gap > 0.05 or cost > pay):
+            return True, 0.0  # final generation: anything not playable now scores nothing
+        mw = st.money_weight()
+        floor = 2.0 + 1.5 * min(1.0, st.gens_left / 8.0)
+        try:
+            later = 0.5 * max(0.0, self.cv(name) - cost * mw)
+        except Exception:
+            later = 0.0
+        return False, max(floor, later)
+
+    def _sell_plan(self, cards):
+        """Cards worth selling now (dead ones, cheapest first) and the M€-now gain."""
+        st = self.st
+        mw = st.money_weight()
+        scored = [(self._sell_keep(c), c) for c in cards]
+        # More hand than money: live cards that don't fit what we can spend before the end are
+        # dead too (keep the best ones; a 16-card hand on 0 cash can't all be played)
+        me = st.me
+        budget = ((me.get("megacredits", 0) or 0) + (me.get("steel") or 0) * (me.get("steelValue") or 2)
+                  + (me.get("titanium") or 0) * (me.get("titaniumValue") or 3))
+        gl = max(0.5, st.gens_left)
+        income = max(4.0, _mcprod(me) + 0.45 * (me.get("terraformRating") or 20))
+        # Half of future income (growing ~1 M€/gen) is left for today's hand; the rest buys new cards
+        budget += 0.5 * (income * gl + 0.5 * gl * gl)
+        live = sorted([(k, c) for (d, k), c in scored if not d],
+                      key=lambda x: (-x[0], x[1].get("calculatedCost", 0) or 0))
+        spent, excess = 0.0, set()
+        for k, c in live:
+            cost = c.get("calculatedCost", 0) or 0
+            if spent + cost <= budget:
+                spent += cost
+            else:
+                excess.add(c["name"])
+        scored = [((d or c["name"] in excess, 0.0 if c["name"] in excess else k), c) for (d, k), c in scored]
+        dead = [c for (d, _k), c in scored if d]
+        return dead, mw * len(dead), scored
+
     def _sell_patents_value(self, o):
-        """P1: almost never sell early/mid when solvent. Only dump truly dead cards when broke
-        or in the last ~20% of the game (Eric cash-out)."""
+        """Sell only cards that can't be played before the game ends (1 M€ each), plus a small
+        bonus when the cash makes a good card playable right now. A live card is never sold:
+        it is worth ~2-3.5 M€ in hand and the cash rarely buys anything this generation."""
         st = self.st
         cards = [c for c in (o.get("cards") or st.view.get("cardsInHand") or []) if not c.get("isDisabled")]
         if not cards:
             return -4.0
-        ranked = []
-        for c in cards:
-            cost = c.get("calculatedCost", 0) or 0
-            hold = _practical_hold_ev(c["name"], cost, st)
-            ranked.append((hold, c))
-        ranked.sort(key=lambda x: x[0])
-        dead = [(h, c) for h, c in ranked if h < 3.5]
-        keepish = len(ranked) - len(dead)
+        sold, gain, scored = self._sell_plan(cards)
+        if not sold:
+            return -10.0
         cash0 = st.me.get("megacredits", 0) or 0
-        gen = st.g.get("generation", 1)
-        mcprod = _mcprod(st.me)
-        near = _near_term_play_budget(st, 3.0)
-        playable_soon = 0
-        for h, c in ranked:
-            if h < 3.5:
-                continue
-            cost = c.get("calculatedCost", 0) or 0
-            if _reqs_ok(c["name"], st) and cost <= max(near, cash0 + 1):
-                playable_soon += 1
-        blue = (st.me.get("availableBlueCardActionCount") or 0) > 0
-        # Hard gate (approved plan): forbid Sell Patents unless insolvent OR last ~20% of game
-        cashout = st.gens_left <= max(2.5, 0.22 * (gen + st.gens_left))
-        solvent = cash0 >= 15 or (cash0 >= 8 and (playable_soon >= 1 or blue or mcprod >= 3))
-        if solvent and not cashout:
-            # Still allow a tiny preference over pass when broke-ish with ONLY dead cards and 0 cash path
-            if cash0 >= 20 or playable_soon >= 1 or blue:
-                return -18.0 - 2.0 * playable_soon - (3.0 if blue else 0.0)
-            if cash0 >= 10 and keepish >= 1:
-                return -12.0
-        if not dead:
-            return -1.5 - 0.05 * keepish - (6.0 if solvent and not cashout else 0.0)
-        # Plain economics: a sold card returns 1 M€ and gives up whatever it was still worth.
-        # (Grok's version stacked "lean", "fat" and "unlock" bonuses that scored selling 3 cards
-        # at +12..+16 whenever the bot was broke; a held card is worth ~3.5 M€ to a good player.)
-        n_sell = min(len(dead), 4 if cash0 < 10 else 2)
-        if cashout and cash0 < 25:
-            n_sell = min(len(dead), 6)
-        sold = dead[:n_sell]
-        gain = sum(st.money_weight() - 0.5 * max(0.0, h) for h, _ in sold)
-        # Bonus only when the sale makes a specific good card affordable right now
         unlock = 0.0
-        sold_names = {c["name"] for _, c in sold}
-        for h, c in ranked:
-            if c["name"] in sold_names or h < 3.5 or _req_gap(c["name"], st) > 0.5:
+        sold_names = {c["name"] for c in sold}
+        for (dead, _k), c in scored:
+            if dead or c["name"] in sold_names or _req_gap(c["name"], st) > 0.5:
                 continue
             cost = c.get("calculatedCost", 0) or 0
             tags = (all_cards().get(c["name"]) or {}).get("tags") or []
@@ -1038,13 +1063,11 @@ class Brain(v1.Brain):
                 pay += (st.me.get("steel") or 0) * (st.me.get("steelValue") or 2)
             if "space" in tags:
                 pay += (st.me.get("titanium") or 0) * (st.me.get("titaniumValue") or 3)
-            if pay < cost <= pay + n_sell:
-                play = self.cv(c["name"]) - cost * st.money_weight()  # project_net would say "unaffordable"
+            if pay < cost <= pay + len(sold):
+                play = self.cv(c["name"]) - cost * st.money_weight()
                 unlock = max(unlock, min(6.0, 0.5 * max(0.0, play)))
-        raw = gain + unlock
-        if solvent and not cashout:
-            raw -= 10.0
-        return raw
+        # Selling costs an action; dead cards keep, so without an unlock it is a small, late chore
+        return gain + unlock - 1.0
 
     def _standard_projects_menu_value(self, o, ctx):
         """Score opening Standard projects — live API often sends a bare option with no card list."""
@@ -1325,14 +1348,11 @@ class Brain(v1.Brain):
             ranked = sorted(cards, key=lambda c: -av(c))
             return [c["name"] for c in ranked[:max(lo, 1)]]
         if "sell" in t and cards:
-            # Sell cards whose practical hold EV is poor; never dump a card still on a real plan
-            ranked = sorted(cards, key=lambda c: _practical_hold_ev(
-                c["name"], c.get("calculatedCost", 0) or 0, self.st))
-            dead = [c for c in ranked if _practical_hold_ev(
-                c["name"], c.get("calculatedCost", 0) or 0, self.st) < 3.5]
-            out = [c["name"] for c in dead[:hi]]
+            # Sell exactly the cards the sell value counted: dead ones only (see _sell_keep)
+            sold, _gain, scored = self._sell_plan(cards)
+            out = [c["name"] for c in sold[:hi]]
             if len(out) < lo:
-                for c in ranked:
+                for (_d, k), c in sorted(scored, key=lambda x: x[0][1]):
                     if c["name"] not in out:
                         out.append(c["name"])
                     if len(out) >= lo:
