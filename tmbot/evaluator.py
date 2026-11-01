@@ -257,6 +257,8 @@ def behavior_value(b, st, know=1.0):
         v += st.mc(base) + 2
     if "tile" in b:
         v += 3
+    if isinstance(b.get("moon"), dict):
+        v += moon_value(b["moon"], st)
     dc = b.get("drawCard")
     cnt = dc if isinstance(dc, (int, float)) else (dc.get("count", 1) if isinstance(dc, dict) and isinstance(dc.get("count", 1), (int, float)) else (1 if dc else 0))
     if cnt:
@@ -273,6 +275,44 @@ def behavior_value(b, st, know=1.0):
         opts = b["or"].get("behaviors") or []
         v += max([behavior_value(o, st, know) for o in opts] or [0])
     return v * know
+
+
+_MOON_TILE_RATE = {"habitatTile": "habitatRate", "mineTile": "miningRate", "roadTile": "logisticRate"}
+
+
+def moon_rate_left(st, key):
+    mo = st.g.get("moon") or {}
+    alt = {"logisticRate": "logisticsRate"}.get(key, key)
+    if not mo:
+        return 0
+    return max(0, 8 - int(mo.get(key) or mo.get(alt) or 0))
+
+
+def moon_value(mo, st):
+    """The Moon: each rate step is +1 TR (and moves the end when the Moon must be completed);
+    roads score 1 VP, mines/habitats 1 VP per adjacent road. This used to be ignored entirely,
+    so the bots placed zero Moon tiles in two straight games while Eric took ~13 TR from it."""
+    v = 0.0
+    step = st.tr_value() + st.end_bias
+    for k, n in mo.items():
+        if k in _MOON_TILE_RATE:
+            if moon_rate_left(st, _MOON_TILE_RATE[k]) > 0:
+                v += step
+            v += st.mc(1.0 if k == "roadTile" else 0.8) + 1.5  # tile VP + placement bonus
+        elif k in ("habitatRate", "miningRate", "logisticRate") and isinstance(n, (int, float)):
+            v += min(n, moon_rate_left(st, k)) * step
+        elif k == "tile":
+            v += 2.0
+    return v
+
+
+# Moon standard projects (cost, alloy needed up front) -- missing from v1's SP_TABLE
+MOON_SP = [
+    ("Lunar Habitat", {"moon": {"habitatTile": {}}, "production": {"megacredits": 1}}, 22, "titanium"),
+    ("Lunar Mine", {"moon": {"mineTile": {}}, "production": {"steel": 1}}, 20, "titanium"),
+    ("Road Infrastructure", {"moon": {"roadTile": {}}}, 18, "steel"),
+]
+SP_ALL = list(SP_TABLE) + [(k, e) for k, e, _, _ in MOON_SP]
 
 
 def card_draw_value(st):
@@ -354,11 +394,7 @@ def card_value(name, st, know=1.0, played=False):
     if c.get("cardDiscount") and st.gens_left > 2.5:
         v += 2.0 + 0.8 * min(4.0, st.gens_left)
     # Moon cards when track completion is required (FAN_STRATEGY + game 5)
-    if "moon" in (tags or []) and (st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion"):
-        # Game 5: Katya scored ~30+ VP from Moon cards while bots placed zero moon tiles.
-        # Bias harder when many moon rates remain; still soft so behavior rollout leads.
-        moon_left = getattr(st, "moon_left", 0) or 0
-        v += meta.MOON_CARD_BIAS + 0.55 * min(6.0, st.gens_left) + 0.25 * min(12.0, moon_left)
+    # (A flat "Moon card bias" used to stand in here for the missing Moon model; see moon_value.)
     # Flat card VP that is already on the card (not resource-scaled) got underweighted vs TR in 5p
     if isinstance(vp, (int, float)) and vp >= 2 and G >= 4:
         v += st.mc(0.35 * min(4.0, G - 3))
@@ -371,6 +407,7 @@ PARTIES = ("Mars First", "Scientists", "Unity", "Greens", "Reds", "Kelvinists")
 _SP_COSTS = {
     "Power Plant": 11, "Asteroid": 14, "Aquifer": 18, "Greenery": 23, "City": 25,
     "Air Scrapping": 15, "Build Colony": 17, "Buffer Gas": 16,
+    "Lunar Habitat": 22, "Lunar Mine": 20, "Road Infrastructure": 18,
 }
 
 
@@ -1005,10 +1042,14 @@ class Brain(v1.Brain):
         best = -1.0
         gen = st.g.get("generation", 1)
         cashout = st.gens_left <= 3.5 or (st.gens_left / max(1.0, gen + st.gens_left)) <= 0.28
-        for key, eff in SP_TABLE:
+        for key, eff in SP_ALL:
             cost = _SP_COSTS.get(key, 15)
             if cost > budget:
                 continue
+            alloy = next((a for k, _, _, a in MOON_SP if k == key), None)
+            if alloy:
+                if not st.g.get("moon") or (me.get(alloy) or 0) < 1:
+                    continue  # Moon SPs need 1 steel/titanium up front (and the Moon in play)
             if "Power Plant" in key and st.energy_demand() <= (me.get("energyProduction") or 0):
                 continue  # energy we can't use
             v = behavior_value(eff, st) - cost * mw
@@ -1057,17 +1098,16 @@ class Brain(v1.Brain):
 
     def project_net(self, c, ctx):
         name, cost = c["name"], c.get("calculatedCost", 0)
-        is_sp = ":SP" in name or c.get("standardProjectCanPayWith") is not None
+        is_sp = (":SP" in name or c.get("standardProjectCanPayWith") is not None
+                 or any(name == k for k, _, _, _ in MOON_SP))
         if not is_sp and not _reqs_ok(name, self.st):
             return -50  # unmet requirements — never treat as a playable engine card
         if is_sp:
-            eff = next((e for k, e in SP_TABLE if k in name), None)
+            eff = next((e for k, e in SP_ALL if k in name), None)
             v = behavior_value(eff, self.st) if eff else 1.0
             low = name.lower()
             if "power plant" in low and self.st.energy_demand() <= (self.st.me.get("energyProduction") or 0):
                 return -8.0  # 11 M€ for energy we can't use (game s8b15e9776bbb: 9 of these, 99 M€)
-            if getattr(self.st, "moon_left", 0) > 0 and any(k in low for k in ("moon", "habitat", "mine", "road", "lunar")):
-                v += 4.0 + 0.35 * min(12.0, self.st.moon_left)
         else:
             v = self.cv(name)
         me = self.st.me
