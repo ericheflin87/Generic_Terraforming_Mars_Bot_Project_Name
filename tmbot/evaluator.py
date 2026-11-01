@@ -26,13 +26,17 @@ from . import ceo as ceo_mod
 from . import meta_priors as meta
 from . import eric_style as eric
 from . import actions as acts
+from . import tierlist as tier
 
-GROWTH = float(__import__("os").environ.get("TMBOT_GROWTH", 0.05))  # engine return per generation of a reinvested M€ (tuned on local self-play)
+GROWTH = float(__import__("os").environ.get("TMBOT_GROWTH", 0.20))  # return per generation of a reinvested M€.
+# 0.20 reproduces the community value table for 3p/WGT (1 M€-prod ~5-6 M€ in gen 1, 1 TR ~7.5 M€,
+# Ti-prod ~12.5); see STRATEGY_RESEARCH.md. The old 0.05 valued production ~3x too high.
 import os as _os
 ABL = set(_os.environ.get("TMBOT_ABL", "").split(","))  # tuning only: ablate parts back to v1
 KB = float(_os.environ.get("TMBOT_KB", 2.0))   # end-timing bias strength
-KP = float(_os.environ.get("TMBOT_KP", 1.3))   # production weight
-KD = float(_os.environ.get("TMBOT_KD", 1.5))   # extra card-draw value
+KP = float(_os.environ.get("TMBOT_KP", 1.0))   # production weight (1.0 = calibrated rollout, no extra push)
+KD = float(_os.environ.get("TMBOT_KD", 0.0))   # extra card-draw value (calibrated: a card ~3.5 M€ early, ~2 late)
+ERIC_W = float(_os.environ.get("TMBOT_ERIC_W", 0.3))  # weight of the Eric-style frequency priors
 LATE_RATE = 2.0 / 23   # VP per M€ when nothing is left but greenery standard projects (1 VP + 1 TR)
 
 
@@ -213,16 +217,8 @@ class State(v1.State):
             vp = self.stream_vp(lambda k: per * vp_per_mc(k))
         else:
             vp = self.stream_vp(vp_per_mc)
-        # Long Venus+Mars / early gens: production is the whole game — bump MC/steel/ti especially
-        gen = self.g.get("generation", 1)
-        early = 1.0
-        if gen <= 5 and self.gens_left >= 6:
-            early += 0.12 * (6 - gen)  # up to ~+60% at gen 1
-            if kind in ("megacredits", "steel", "titanium"):
-                early += 0.18
-            elif kind in ("energy", "heat", "plants"):
-                early += 0.08
-        return self.mc(vp) * n * early if n > 0 else self.mc(vp) * n * early
+        # (an "early game" multiplier of up to +78% used to sit here; the calibrated GROWTH replaces it)
+        return self.mc(vp) * n
 
 
 def behavior_value(b, st, know=1.0):
@@ -282,9 +278,9 @@ def behavior_value(b, st, know=1.0):
 def card_draw_value(st):
     """A drawn card is an option: worth more with time to play it (Eric's 'hold cards' style)."""
     # Meta: card draw is the #1 engine pillar; worth more in long/2p games.
-    long_bonus = 1.2 * min(1.0, max(0.0, (st.gens_left - 3) / 5))
-    p2 = 0.8 if st.np <= 2 else 0.0
-    return 1.5 + KD + 2.5 * min(1.0, (st.gens_left - 0.5) / 3) + long_bonus + p2
+    # Community value: a card ~3.5 M€ while there's time to play it, ~2 M€ in the last generation.
+    p2 = 0.5 if st.np <= 2 else 0.0
+    return 2.0 + KD + 1.5 * min(1.0, max(0.0, (st.gens_left - 0.5) / 3)) + p2
 
 
 def cards_per_gen(st):
@@ -661,7 +657,7 @@ class Brain(v1.Brain):
         return est
 
     def cv(self, name):
-        v = card_value(name, self.st, self.k["know"])
+        v = card_value(name, self.st, self.k["know"]) + tier.bonus(name, self.st)
         if self.level >= 4 and getattr(self, "lane", None):
             v += self.lane_bonus(name)
         return v
@@ -820,10 +816,14 @@ class Brain(v1.Brain):
         return st.mc(5 + (2.0 if urgent else 0.5)) - cost * st.money_weight() + bonus
 
     def _with_eric(self, o, base, card_name=None):
-        """Blend rollout score with Eric frequency prior for this menu option."""
+        """Rollout score plus Eric's frequency prior as a tie-breaker. A style prior must never
+        turn a losing move into a winning one (it used to add +4.5 to every card action,
+        including Utopia Invest cutting M€ production)."""
         try:
             title = text(o.get("title"))
-            return base + eric.prior_for_option(self.st, title, card_name)
+            if base < 0 and eric.option_kind(title) in ("card_action", "standard_project", "trade"):
+                return base
+            return base + ERIC_W * eric.prior_for_option(self.st, title, card_name)
         except Exception:
             return base
 
@@ -852,7 +852,7 @@ class Brain(v1.Brain):
                     continue
                 try:
                     if _reqs_ok(c["name"], st) and cost <= budget + 2 and self.project_net(c, ctx) > -5:
-                        playable_pen += 5.5  # play what you buy
+                        playable_pen += 2.0  # play what you buy
                 except Exception:
                     if cost <= cash:
                         playable_pen += 3.0
@@ -1027,7 +1027,7 @@ class Brain(v1.Brain):
                 elif "Sell Patents" in key or "Power Plant" in key:
                     v -= 4.0
             try:
-                v += eric.prior_for_standard_project(st, key)
+                v += ERIC_W * eric.prior_for_standard_project(st, key)
             except Exception:
                 pass
             best = max(best, v)
@@ -1047,6 +1047,7 @@ class Brain(v1.Brain):
         v += behavior_value(bd.get("firstAction"), self.st) if isinstance(bd.get("firstAction"), dict) else 0
         moon_req = bool((self.st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion"))
         v += meta.corp_bias(name, self.st.np, moon_required=moon_req)
+        v += tier.bonus(name, self.st, weight=0.25)  # corps matter all game: stronger prior
         # Merger pays 42 after picking: corps that leave you solvent after the fee are better
         if any((x.get("name") == "Merger") for x in (self.st.me.get("tableau") or [])):
             v += 0.25 * start
@@ -1081,47 +1082,27 @@ class Brain(v1.Brain):
         if cost > pay:
             return -50
         net = v - cost * self.st.money_weight()
-        # P3: Thin MC engine — income/production first (Eric builds MCp before warehousing VP)
-        gen = self.st.g.get("generation", 1)
+        # Thin M€ engine: a small push toward income cards. The rollout is calibrated now
+        # (1 M€-prod ~5 M€ in gen 1), so this is a nudge, not the +15..+29 it used to be.
         mcprod = _mcprod(me)
-        if self.st.gens_left >= 4 and mcprod < 10:
-            bd = behaviors().get(name, {})
-            prod = (bd.get("behavior") or {}).get("production") or {}
+        if not is_sp and self.st.gens_left >= 4 and mcprod < 6:
+            prod = (behaviors().get(name, {}).get("behavior") or {}).get("production") or {}
             mc_gain = prod.get("megacredits") or 0
-            urgency = 1.0 + (0.35 if mcprod < 4 else 0.0) + (0.5 if mcprod < 0 else 0.0)
             if isinstance(mc_gain, (int, float)) and mc_gain > 0:
-                net += (10.0 + 5.0 * mc_gain) * urgency  # Eric production-first engine
-            elif any(isinstance(n, (int, float)) and n > 0 for n in prod.values()):
-                net += (6.0 + 2.0 * sum(n for n in prod.values() if isinstance(n, (int, float)) and n > 0)) * urgency
-            if (bd.get("behavior") or {}).get("drawCard"):
-                net += 3.5
-            low = name.lower()
-            if "colony" in low or "trade" in low:
-                net += 3.5
-            vp = bd.get("vp", (all_cards().get(name) or {}).get("victoryPoints"))
-            if (not prod) and isinstance(vp, (int, float)) and vp <= 1 and cost <= 8:
-                net -= 2.5
-            # Emergency: after gen 3 with MCp < 3, any income card jumps the queue
-            if gen >= 3 and mcprod < 3 and isinstance(mc_gain, (int, float)) and mc_gain > 0:
-                net += 6.0
-        # P5: late standard-project cash-out
+                net += (1.5 + 1.0 * mc_gain) * (1.5 if mcprod < 3 else 1.0)
+        # Late standard-project cash-out
         if is_sp and self.st.gens_left <= 3.5:
             low = name.lower()
             if any(k in low for k in ("greenery", "city", "air scrap", "aquifer")):
-                net += 5.0 + 2.0 * max(0.0, 3.5 - self.st.gens_left)
+                net += 2.0 + 1.0 * max(0.0, 3.5 - self.st.gens_left)
             if "sell patent" in low:
                 net -= 12.0
-        # P2: bump playing affordable hand cards (play what you buy)
-        if not is_sp and cost <= ((me.get("megacredits", 0) or 0) + 2):
+        # Eric-style prior: once, at tie-breaker strength (was added three times, ~+43 M€ per card)
+        if not is_sp:
             try:
-                net += 1.5 * eric.prior_for_kind(self.st, "play_card")
+                net += ERIC_W * (eric.prior_for_card(self.st, name) + eric.prior_for_kind(self.st, "play_card"))
             except Exception:
-                net += 1.5
-        try:
-            net += eric.prior_for_card(self.st, name)
-            net += 1.0 * eric.prior_for_kind(self.st, "play_card")
-        except Exception:
-            pass
+                pass
         return net
 
     def best_action_value(self, o):
@@ -1148,6 +1129,39 @@ class Brain(v1.Brain):
                 ctx.setdefault("opening_preludes", []).extend(out)
         return out
 
+    # Preludes whose effect is custom code (no behavior the rollout can read): value them from the
+    # community tier list's money scale (avg prelude ~24.5 M€ at score ~65, ~1 M€ per point).
+    _TIER_VALUED = {"Merger", "Double Down", "Project Eden", "Executive Order", "By-Election",
+                    "Co-leadership", "New Partner", "Valuable Gases", "Survey Mission"}
+
+    def _prelude_value(self, name):
+        base = self.cv(name) + meta.prelude_bias(name)
+        s = tier.score(name)
+        no_behavior = not (behaviors().get(name) or {}).get("behavior")
+        if s is not None and (name in self._TIER_VALUED or no_behavior):
+            tv = 24.5 + (float(s) - 65.0)
+            if name == "Merger":
+                # a second corporation pays off every generation: worth more in long games
+                # (Eric's Moon+Venus games run ~16 gens; he opened Merger + Double Down)
+                tv *= max(0.8, min(1.4, self.st.gens_left / 9.0))
+            base = max(base, tv)
+        return base
+
+    def _prelude_pair(self, names):
+        """Pick 2 preludes as a pair: Double Down copies the other prelude's effect."""
+        vals = {n: self._prelude_value(n) for n in names}
+        best, pair = None, names[:2]
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                if "Double Down" in (a, b):
+                    other = b if a == "Double Down" else a
+                    v = 2 * vals[other] if other != "Double Down" else 0
+                else:
+                    v = vals[a] + vals[b]
+                if best is None or v > best:
+                    best, pair = v, [a, b]
+        return pair
+
     def _initial_buy(self, node, ctx):
         """Opening hand: buy only what we can pay for AND play in the first ~2 generations.
         Game s8b15e9776bbb: Gary kept 8, Schlit 7, then sold 13 of them in generation 1
@@ -1167,8 +1181,11 @@ class Brain(v1.Brain):
             pre_mc += s if isinstance(s, (int, float)) else 0
             pm = (pb.get("production") or {}).get("megacredits")
             mcprod += pm if isinstance(pm, (int, float)) else 0
-        if corp == "Merger" or "Merger" in (ctx.get("opening_preludes") or []):
-            pre_mc -= 42  # Merger's second corporation costs 42 M€
+        n_merge = (ctx.get("opening_preludes") or []).count("Merger")
+        if "Merger" in (ctx.get("opening_preludes") or []) and "Double Down" in (ctx.get("opening_preludes") or []):
+            n_merge += 1
+        # Each Merger brings a corp's starting M€ (~45) and costs 42; keep cash to cover the gap
+        pre_mc += n_merge * (45 - 42) - n_merge * 6
         tr = (st.me.get("terraformRating") or 20)
         # money for buying + playing across gen 1 and gen 2
         pool = start + pre_mc + (tr + mcprod) * 1.0
@@ -1229,7 +1246,8 @@ class Brain(v1.Brain):
             return out
         # Setup / Co-leadership: pick the CEO that fits corp, preludes, and table
         if ("select ceo" in t or (lo == hi == 1 and cards and all(c["name"] in ceo_mod.CEO for c in cards))):
-            ranked = sorted(cards, key=lambda c: -(ceo_mod.select_value(c["name"], self.st, ctx) + meta.ceo_select_bias(c["name"])))
+            ranked = sorted(cards, key=lambda c: -(ceo_mod.select_value(c["name"], self.st, ctx) + meta.ceo_select_bias(c["name"])
+                                                   + tier.bonus(c["name"], self.st, weight=0.25)))
             return [c["name"] for c in ranked[:max(lo, 1)]]
         # Merger second corporation: same corp_value, but bias to high starting MC (pay 42)
         if "corporation" in t and any(
@@ -1251,8 +1269,11 @@ class Brain(v1.Brain):
             return [ranked[0]["name"]]
         # Preludes: behavior + meta prior
         if "prelude" in t and lo >= 1:
-            ranked = sorted(cards, key=lambda c: -(self.cv(c["name"]) + meta.prelude_bias(c["name"])))
-            return [c["name"] for c in ranked[:max(lo, min(hi, lo or 1))]]
+            n_pick = max(lo, min(hi, lo or 1))
+            if n_pick == 2 and len(cards) >= 2:
+                return self._prelude_pair([c["name"] for c in cards])
+            ranked = sorted(cards, key=lambda c: -self._prelude_value(c["name"]))
+            return [c["name"] for c in ranked[:n_pick]]
         return super().choose_cards(node, ctx)
 
     def _buy(self, node):
@@ -1291,7 +1312,7 @@ class Brain(v1.Brain):
             prod = (bd.get("behavior") or {}).get("production") or {}
             mc_gain = prod.get("megacredits") or 0
             if mcprod < 4 and isinstance(mc_gain, (int, float)) and mc_gain > 0:
-                net += 8.0 + 3.0 * mc_gain
+                net += 2.0 + 1.0 * mc_gain
             elif mcprod < 0 and meta.is_income_fix(c["name"]):
                 net += 6
             # Don't buy cards whose requirements are far off

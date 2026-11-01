@@ -1,0 +1,4791 @@
+{
+"_source": {
+"commit": "adb211e7a7a4aa9fa7b0fe0bc50738f46001d20a",
+"count": 956,
+"format": "3P / WGT / all expansions",
+"license": "MIT (c) 2025 Ruslan Gayanov",
+"repo": "rusliksu/tm-tierlist"
+},
+"cards": {
+"16 Psyche": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"AI Central": {
+"score": 88,
+"tier": "A",
+"type": "project"
+},
+"AI Controlled Mine Network": {
+"score": 69,
+"tier": "C",
+"type": "automated"
+},
+"Acidizing": {
+"score": 64,
+"tier": "C",
+"type": "unknown"
+},
+"Acquired Company": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Acquired Space Agency": {
+"score": 72,
+"tier": "B",
+"type": "prelude"
+},
+"Adaptation Technology": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Adapted Lichen": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Adhai High Orbit Constructions": {
+"score": 48,
+"tier": "D",
+"type": "corporation"
+},
+"Advanced Alloys": {
+"score": 86,
+"tier": "A",
+"type": "project"
+},
+"Advanced Ecosystems": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Advanced Power Grid": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Advertising": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Aerial Lenses": {
+"score": 20,
+"tier": "F",
+"type": "project"
+},
+"Aerial Mappers": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Aerobraked Ammonia Asteroid": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Aeron Genomics": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Aerospace Mission": {
+"score": 80,
+"tier": "A",
+"type": "prelude"
+},
+"Aerosport Tournament": {
+"score": 44,
+"tier": "D",
+"type": "project"
+},
+"Agricola Inc": {
+"score": 55,
+"tier": "C",
+"type": "corporation"
+},
+"Agro-Drones": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Air Raid": {
+"score": 38,
+"tier": "D",
+"type": "project"
+},
+"Air-Scrapping Expedition": {
+"score": 57,
+"tier": "C",
+"type": "project"
+},
+"Airliners": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Albedo Plants": {
+"score": 60,
+"tier": "C",
+"type": "prelude"
+},
+"Algae": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Algae Bioreactors": {
+"score": 68,
+"tier": "C",
+"type": "automated"
+},
+"Allied Bank": {
+"score": 80,
+"tier": "A",
+"type": "prelude"
+},
+"Ambient": {
+"score": 65,
+"tier": "C",
+"type": "corporation"
+},
+"An Offer You Can't Refuse": {
+"score": 58,
+"tier": "C",
+"type": "event"
+},
+"Ancient Shipyards": {
+"score": 66,
+"tier": "C",
+"type": "active"
+},
+"Anthozoa": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Anti-Gravity Technology": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Anti-desertification Techniques": {
+"score": 52,
+"tier": "D",
+"type": "prelude"
+},
+"Anti-trust Crackdown": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Ants": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Anubis Securities": {
+"score": 81,
+"tier": "A",
+"type": "unknown"
+},
+"Aphrodite": {
+"score": 50,
+"tier": "D",
+"type": "corporation"
+},
+"Apollo": {
+"score": 70,
+"tier": "B",
+"type": "ceo"
+},
+"Applied Science": {
+"score": 55,
+"tier": "C",
+"type": "prelude"
+},
+"Aqueduct Systems": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Aquifer Pumping": {
+"score": 35,
+"tier": "D",
+"type": "project"
+},
+"Aquifer Turbines": {
+"score": 76,
+"tier": "B",
+"type": "prelude"
+},
+"Arborist Collective": {
+"score": 75,
+"tier": "B",
+"type": "unknown"
+},
+"Arcadian Communities": {
+"score": 57,
+"tier": "C",
+"type": "corporation"
+},
+"ArchaeBacteria": {
+"score": 57,
+"tier": "C",
+"type": "project"
+},
+"Archimedes Hydroponics Station": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Arctic Algae": {
+"score": 84,
+"tier": "A",
+"type": "project"
+},
+"Aridor": {
+"score": 71,
+"tier": "B",
+"type": "corporation"
+},
+"Aristarchus Road Network": {
+"score": 74,
+"tier": "B",
+"type": "automated"
+},
+"Arklight": {
+"score": 62,
+"tier": "C",
+"type": "corporation"
+},
+"Artesian Aquifer": {
+"score": 70,
+"tier": "B",
+"type": "unknown"
+},
+"Artificial Lake": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Artificial Photosynthesis": {
+"score": 57,
+"tier": "C",
+"type": "project"
+},
+"Asimov": {
+"score": 48,
+"tier": "D",
+"type": "ceo"
+},
+"Asteroid": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Asteroid Deflection System": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Asteroid Hollowing": {
+"score": 30,
+"tier": "F",
+"type": "project"
+},
+"Asteroid Mining": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Asteroid Mining Consortium": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Asteroid Resources": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Asteroid Rights": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Astra Mechanica": {
+"score": 83,
+"tier": "A",
+"type": "project"
+},
+"Astrodrill": {
+"score": 57,
+"tier": "C",
+"type": "corporation"
+},
+"Atalanta Planitia Lab": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Athena": {
+"score": 62,
+"tier": "C",
+"type": "corporation"
+},
+"Atmo Collectors": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Atmoscoop": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Atmospheric Enhancers": {
+"score": 78,
+"tier": "B",
+"type": "prelude"
+},
+"Aurorai": {
+"score": 70,
+"tier": "B",
+"type": "corporation"
+},
+"Bactoviral Research": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Banned Delegate": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Basic Infrastructure": {
+"score": 87,
+"tier": "A",
+"type": "prelude"
+},
+"Battery Factory": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Battery Shipment": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Beam From A Thorium Asteroid": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Behemoth Excavator": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Big Asteroid": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Bio Printing Facility": {
+"score": 57,
+"tier": "C",
+"type": "project"
+},
+"Bio-Fertilizer Facility": {
+"score": 72,
+"tier": "B",
+"type": "unknown"
+},
+"Bio-Sol": {
+"score": 50,
+"tier": "D",
+"type": "corporation"
+},
+"Biobatteries": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Bioengineering Enclosure": {
+"score": 65,
+"tier": "C",
+"type": "unknown"
+},
+"Biofuels": {
+"score": 40,
+"tier": "D",
+"type": "prelude"
+},
+"Biolab": {
+"score": 58,
+"tier": "C",
+"type": "prelude"
+},
+"Biomass Combustors": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Biosphere Support": {
+"score": 38,
+"tier": "D",
+"type": "prelude"
+},
+"Birds": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Bjorn": {
+"score": 42,
+"tier": "D",
+"type": "ceo"
+},
+"Black Polar Dust": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Board of Directors": {
+"score": 55,
+"tier": "C",
+"type": "prelude"
+},
+"Botanical Experience": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Breathing Filters": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Breeding Farms": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Bribed Committee": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Building Industries": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Bushes": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Business Contacts": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Business Empire": {
+"score": 80,
+"tier": "A",
+"type": "prelude"
+},
+"Business Network": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Butterfly Effect": {
+"score": 56,
+"tier": "C",
+"type": "unknown"
+},
+"CEO's Favorite Project": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"CO² Reducers": {
+"score": 78,
+"tier": "B",
+"type": "prelude"
+},
+"Caesar": {
+"score": 35,
+"tier": "D",
+"type": "ceo"
+},
+"Callisto Penal Mines": {
+"score": 46,
+"tier": "D",
+"type": "project"
+},
+"Canyon Survey": {
+"score": 72,
+"tier": "B",
+"type": "unknown"
+},
+"Capital": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Capital:ares": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Carbon Nanosystems": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Carbonate Processing": {
+"score": 46,
+"tier": "D",
+"type": "project"
+},
+"Caretaker Contract": {
+"score": 54,
+"tier": "D",
+"type": "project"
+},
+"Cartel": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Casino": {
+"score": 65,
+"tier": "C",
+"type": "unknown"
+},
+"Casinos": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Cassini Station": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Cave City": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Celestic": {
+"score": 52,
+"tier": "D",
+"type": "corporation"
+},
+"Central Reservoir": {
+"score": 84,
+"tier": "A",
+"type": "unknown"
+},
+"Ceres Spaceport": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Ceres Tech Market": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Charity Donation": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Chemical Factory": {
+"score": 52,
+"tier": "D",
+"type": "unknown"
+},
+"Cheung Shing MARS": {
+"score": 74,
+"tier": "B",
+"type": "corporation"
+},
+"Chimera": {
+"score": 55,
+"tier": "C",
+"type": "corporation"
+},
+"City Parks": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Clarke": {
+"score": 84,
+"tier": "A",
+"type": "ceo"
+},
+"Class-action Lawsuit": {
+"score": 58,
+"tier": "C",
+"type": "unknown"
+},
+"Cloud Seeding": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Cloud Tourism": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Cloud Vortex Outpost": {
+"score": 64,
+"tier": "C",
+"type": "unknown"
+},
+"Co-leadership": {
+"score": 72,
+"tier": "B",
+"type": "prelude"
+},
+"Collegium Copernicus": {
+"score": 62,
+"tier": "C",
+"type": "corporation"
+},
+"Colonial Envoys": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Colonial Representation": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Colonist Shuttles": {
+"score": 69,
+"tier": "C",
+"type": "automated"
+},
+"Colonizer Training Camp": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Colony Trade Hub": {
+"score": 66,
+"tier": "C",
+"type": "prelude"
+},
+"Comet": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Comet Aiming": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Comet for Venus": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Commercial District": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Commercial District:ares": {
+"score": 65,
+"tier": "C",
+"type": "unknown"
+},
+"Communication Center": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Community Services": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Conscription": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Controlled Bloom": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Convoy From Europa": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Coordinated Raid": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Copernicus Solar Arrays": {
+"score": 68,
+"tier": "C",
+"type": "automated"
+},
+"Copernicus Tower": {
+"score": 68,
+"tier": "C",
+"type": "active"
+},
+"Core Mine": {
+"score": 84,
+"tier": "A",
+"type": "prelude"
+},
+"Corona Extractor": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"Corporate Archives": {
+"score": 73,
+"tier": "B",
+"type": "prelude"
+},
+"Corporate Blackmail": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Corporate Stronghold": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Corporate Theft": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Corridors of Power": {
+"score": 74,
+"tier": "B",
+"type": "prelude"
+},
+"Corroder Suits": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Cosmic Radiation": {
+"score": 42,
+"tier": "D",
+"type": "event"
+},
+"Crash Site Cleanup": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Crashlanding": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Crater Survey": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"CrediCor": {
+"score": 88,
+"tier": "A",
+"type": "corporation"
+},
+"Crescent Research Association": {
+"score": 88,
+"tier": "A",
+"type": "corporation"
+},
+"Crew Training": {
+"score": 65,
+"tier": "C",
+"type": "prelude"
+},
+"Cryo-Sleep": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Cryptocurrency": {
+"score": 54,
+"tier": "D",
+"type": "project"
+},
+"Cultivation of Venus": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Cultural Metropolis": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Cupola City": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Curiosity II": {
+"score": 75,
+"tier": "B",
+"type": "corporation"
+},
+"Cut-throat Budgeting": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Cutting Edge Technology": {
+"score": 84,
+"tier": "A",
+"type": "project"
+},
+"Cyanobacteria": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Cyberia Systems": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Darkside Incubation Plant": {
+"score": 74,
+"tier": "B",
+"type": "active"
+},
+"Darkside Meteor Bombardment": {
+"score": 75,
+"tier": "B",
+"type": "event"
+},
+"Darkside Mining Syndicate": {
+"score": 82,
+"tier": "A",
+"type": "automated"
+},
+"Darkside Observatory": {
+"score": 68,
+"tier": "C",
+"type": "active"
+},
+"Darkside Smugglers' Union": {
+"score": 64,
+"tier": "C",
+"type": "active"
+},
+"Data Leak": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Dawn City": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Declaration of Independence": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Decomposers": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Deep Foundations": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Deep Lunar Mining": {
+"score": 83,
+"tier": "A",
+"type": "automated"
+},
+"Deep Space Operations": {
+"score": 70,
+"tier": "B",
+"type": "prelude"
+},
+"Deep Well Heating": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Deepmining": {
+"score": 59,
+"tier": "C",
+"type": "unknown"
+},
+"Deepnuking": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Deepwater Dome": {
+"score": 76,
+"tier": "B",
+"type": "unknown"
+},
+"Deimos Down": {
+"score": 86,
+"tier": "A",
+"type": "project"
+},
+"Deimos Down:ares": {
+"score": 84,
+"tier": "A",
+"type": "unknown"
+},
+"Deimos Down:promo": {
+"score": 83,
+"tier": "A",
+"type": "project"
+},
+"Delta Project": {
+"score": 72,
+"tier": "B",
+"type": "prelude"
+},
+"Demetron Labs": {
+"score": 78,
+"tier": "B",
+"type": "unknown"
+},
+"Design Company": {
+"score": 64,
+"tier": "C",
+"type": "prelude"
+},
+"Designed Microorganisms": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Designed Organisms": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Desperate Measures": {
+"score": 48,
+"tier": "D",
+"type": "unknown"
+},
+"Detective TV Series": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Deuterium Export": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Development Center": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Diaspora Movement": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Directed Heat Usage": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Directed Impactors": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Dirigibles": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Diversity Support": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Dome Farming": {
+"score": 63,
+"tier": "C",
+"type": "prelude"
+},
+"Domed Crater": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Donation": {
+"score": 45,
+"tier": "D",
+"type": "prelude"
+},
+"Double Down": {
+"score": 80,
+"tier": "A",
+"type": "prelude"
+},
+"Duncan": {
+"score": 62,
+"tier": "C",
+"type": "ceo"
+},
+"Dusk Laser Mining": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Dust Seals": {
+"score": 35,
+"tier": "D",
+"type": "project"
+},
+"Dust Storm": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Dyson Screens": {
+"score": 85,
+"tier": "A",
+"type": "project"
+},
+"Early Colonization": {
+"score": 77,
+"tier": "B",
+"type": "prelude"
+},
+"Early Expedition": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Early Settlement": {
+"score": 50,
+"tier": "D",
+"type": "prelude"
+},
+"Earth Catapult": {
+"score": 92,
+"tier": "S",
+"type": "project"
+},
+"Earth Elevator": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Earth Embassy": {
+"score": 68,
+"tier": "C",
+"type": "active"
+},
+"Earth Office": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Earthquake Machine": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Eccentric Sponsor": {
+"score": 58,
+"tier": "C",
+"type": "prelude"
+},
+"EcoLine": {
+"score": 85,
+"tier": "A",
+"type": "corporation"
+},
+"EcoTec": {
+"score": 64,
+"tier": "C",
+"type": "corporation"
+},
+"Ecological Survey": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Ecological Zone": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Ecological Zone:ares": {
+"score": 84,
+"tier": "A",
+"type": "unknown"
+},
+"Ecology Experts": {
+"score": 70,
+"tier": "B",
+"type": "prelude"
+},
+"Ecology Research": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Economic Espionage": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Economic Help": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Election Sponsorship": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Electro Catapult": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Ender": {
+"score": 70,
+"tier": "B",
+"type": "ceo"
+},
+"Energy Market": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Energy Saving": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Energy Tapping": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Envoys From Venus": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Eos Chasma National Park": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Equatorial Magnetizer": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Eris": {
+"score": 76,
+"tier": "B",
+"type": "corporation"
+},
+"Established Methods": {
+"score": 74,
+"tier": "B",
+"type": "prelude"
+},
+"Event Analysts": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Excavator Leasing": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Expedition Vehicles": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Expedition to the Surface - Venus": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Experienced Martians": {
+"score": 68,
+"tier": "C",
+"type": "prelude"
+},
+"Experimental Forest": {
+"score": 82,
+"tier": "A",
+"type": "prelude"
+},
+"Exploitation Of Venus": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Export Convoy": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Extractor Balloons": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Extreme-Cold Fungus": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Extremophiles": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Fabricated Scandal": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Factorum": {
+"score": 58,
+"tier": "C",
+"type": "corporation"
+},
+"Family Connections": {
+"score": 52,
+"tier": "D",
+"type": "unknown"
+},
+"Faraday": {
+"score": 68,
+"tier": "C",
+"type": "ceo"
+},
+"Farming": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Field-Capped City": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"First Lunar Settlement": {
+"score": 78,
+"tier": "B",
+"type": "prelude"
+},
+"Fish": {
+"score": 77,
+"tier": "B",
+"type": "project"
+},
+"Flat Mars Theory": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Floater Leasing": {
+"score": 38,
+"tier": "D",
+"type": "project"
+},
+"Floater Prototypes": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Floater Technology": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Floater-Urbanism": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Floating Habs": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Floating Refinery": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Floating Trade Hub": {
+"score": 64,
+"tier": "C",
+"type": "prelude"
+},
+"Flooding": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Floyd": {
+"score": 65,
+"tier": "C",
+"type": "ceo"
+},
+"Floyd Continuum": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Focused Organization": {
+"score": 62,
+"tier": "C",
+"type": "prelude"
+},
+"Food Factory": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Forced Precipitation": {
+"score": 46,
+"tier": "D",
+"type": "project"
+},
+"Forest Tunnels": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Free Trade Port": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Freyja Biodomes": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Friends in High Places": {
+"score": 56,
+"tier": "C",
+"type": "unknown"
+},
+"Frontier Town": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"Fuel Factory": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Fueled Generators": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Fusion Power": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"GHG Factories": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"GHG Import From Venus": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"GHG Producing Bacteria": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"GHG Shipment": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"GMO Contract": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Gagarin Mobile Base": {
+"score": 70,
+"tier": "B",
+"type": "corporation"
+},
+"Gaia": {
+"score": 28,
+"tier": "F",
+"type": "ceo"
+},
+"Gaia City": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Galilean Mining": {
+"score": 42,
+"tier": "D",
+"type": "prelude"
+},
+"Galilean Waystation": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Ganymede Colony": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Ganymede Trading Company": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Gas Trust": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Gene Repair": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Geodesic Tents": {
+"score": 73,
+"tier": "B",
+"type": "automated"
+},
+"Geological Expedition": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Geological Expertise": {
+"score": 81,
+"tier": "A",
+"type": "unknown"
+},
+"Geological Survey": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Geologist Team": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Geoscan Satellite": {
+"score": 64,
+"tier": "C",
+"type": "unknown"
+},
+"Geothermal Network": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Geothermal Power": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Giant Ice Asteroid": {
+"score": 90,
+"tier": "S",
+"type": "project"
+},
+"Giant Solar Collector": {
+"score": 66,
+"tier": "C",
+"type": "prelude"
+},
+"Giant Solar Shade": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Giant Space Mirror": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Global Audit": {
+"score": 58,
+"tier": "C",
+"type": "unknown"
+},
+"Gordon": {
+"score": 85,
+"tier": "A",
+"type": "ceo"
+},
+"Grand Luna Academy": {
+"score": 82,
+"tier": "A",
+"type": "automated"
+},
+"Grass": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Great Aquifer": {
+"score": 84,
+"tier": "A",
+"type": "prelude"
+},
+"Great Dam": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Great Dam:ares": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Great Dam:promo": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Great Escarpment Consortium": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Greenhouses": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Greta": {
+"score": 68,
+"tier": "C",
+"type": "ceo"
+},
+"Grey Market Exploitation": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Guerilla Ecologists": {
+"score": 58,
+"tier": "C",
+"type": "unknown"
+},
+"Gyropolis": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"HAL 9000": {
+"score": 45,
+"tier": "D",
+"type": "ceo"
+},
+"HE3 Fusion Plant": {
+"score": 69,
+"tier": "C",
+"type": "automated"
+},
+"HE3 Lobbyists": {
+"score": 75,
+"tier": "B",
+"type": "automated"
+},
+"HE3 Production Quotas": {
+"score": 66,
+"tier": "C",
+"type": "event"
+},
+"HE3 Refinery": {
+"score": 68,
+"tier": "C",
+"type": "active"
+},
+"Habitat 14": {
+"score": 67,
+"tier": "C",
+"type": "automated"
+},
+"Habitat Marte": {
+"score": 78,
+"tier": "B",
+"type": "corporation"
+},
+"Hackers": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Hackers:u": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Hadesphere": {
+"score": 73,
+"tier": "B",
+"type": "unknown"
+},
+"Harvest": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Heat Trappers": {
+"score": 49,
+"tier": "D",
+"type": "project"
+},
+"Heather": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"Heavy Duty Rovers": {
+"score": 68,
+"tier": "C",
+"type": "automated"
+},
+"Heavy Taxation": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Hecate Speditions": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Helion": {
+"score": 75,
+"tier": "B",
+"type": "corporation"
+},
+"Heliostat Mirror Array": {
+"score": 72,
+"tier": "B",
+"type": "automated"
+},
+"Henkei Genetics": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Herbivores": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Hermetic Order of Mars": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Hi-Tech Lab": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"High Circles": {
+"score": 85,
+"tier": "A",
+"type": "prelude"
+},
+"High Temp. Superconductors": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Hired Raiders": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Hired Raiders:u": {
+"score": 59,
+"tier": "C",
+"type": "unknown"
+},
+"Homeostasis Bureau": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Hospitals": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Hostile Takeover": {
+"score": 67,
+"tier": "C",
+"type": "event"
+},
+"House Printing": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Huan": {
+"score": 75,
+"tier": "B",
+"type": "ceo"
+},
+"Huge Asteroid": {
+"score": 66,
+"tier": "C",
+"type": "prelude"
+},
+"Huygens Observatory": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Hydrogen Bombardment": {
+"score": 80,
+"tier": "A",
+"type": "prelude"
+},
+"Hydrogen Processing Plant": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Hydrogen to Venus": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Hypersensitive Silicon Chip Factory": {
+"score": 75,
+"tier": "B",
+"type": "automated"
+},
+"Hyperspace Drive Prototype": {
+"score": 64,
+"tier": "C",
+"type": "unknown"
+},
+"Ice Asteroid": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Ice Cap Melting": {
+"score": 35,
+"tier": "D",
+"type": "project"
+},
+"Ice Moon Colony": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Icy Impactors": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Immigrant City": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Immigration Shuttles": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Impactor Swarm": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Import of Advanced GHG": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Imported GHG": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Imported Heavy Machinery": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Imported Hydrogen": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Imported Nitrogen": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Imported Nutrients": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Improved Moon Concrete": {
+"score": 74,
+"tier": "B",
+"type": "active"
+},
+"Incite": {
+"score": 65,
+"tier": "C",
+"type": "corporation"
+},
+"Indentured Workers": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Induced Tremor": {
+"score": 54,
+"tier": "D",
+"type": "unknown"
+},
+"Industrial Center": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Industrial Center:ares": {
+"score": 64,
+"tier": "C",
+"type": "unknown"
+},
+"Industrial Complex": {
+"score": 58,
+"tier": "C",
+"type": "prelude"
+},
+"Industrial Microbes": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Infrastructure Overload": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Ingrid": {
+"score": 78,
+"tier": "B",
+"type": "ceo"
+},
+"Inherited Fortune": {
+"score": 70,
+"tier": "B",
+"type": "unknown"
+},
+"Insects": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Insulation": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Interplanetary Cinematics": {
+"score": 74,
+"tier": "B",
+"type": "corporation"
+},
+"Interplanetary Colony Ship": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Interplanetary Trade": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Interplanetary Transport": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Interstellar Colony Ship": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Intragen Sanctuary Headquarters": {
+"score": 68,
+"tier": "C",
+"type": "corporation"
+},
+"Invention Contest": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Inventors' Guild": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Inventrix": {
+"score": 67,
+"tier": "C",
+"type": "corporation"
+},
+"Investigative Journalism": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Investment Loan": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Investor Plaza": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Io Mining Industries": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Io Research Outpost": {
+"score": 56,
+"tier": "C",
+"type": "prelude"
+},
+"Io Sulphur Research": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Iron Extraction Center": {
+"score": 67,
+"tier": "C",
+"type": "automated"
+},
+"Ironworks": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Ishtar Expedition": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Ishtar Mining": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Jansson": {
+"score": 60,
+"tier": "C",
+"type": "ceo"
+},
+"Jenson-Boyle & Co": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Jet Stream Microscrappers": {
+"score": 36,
+"tier": "D",
+"type": "project"
+},
+"Jovian Embassy": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Jovian Envoys": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Jovian Lanterns": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Junk Ventures": {
+"score": 52,
+"tier": "D",
+"type": "corporation"
+},
+"Jupiter Floating Station": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Kaguya Tech": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Karen": {
+"score": 73,
+"tier": "B",
+"type": "ceo"
+},
+"Kelp Farming": {
+"score": 87,
+"tier": "A",
+"type": "project"
+},
+"Keplertec": {
+"score": 72,
+"tier": "B",
+"type": "unknown"
+},
+"Kickstarter": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Kingdom of Tauraro": {
+"score": 58,
+"tier": "C",
+"type": "unknown"
+},
+"Kuiper Cooperative": {
+"score": 48,
+"tier": "D",
+"type": "corporation"
+},
+"L.T.F. Headquarters": {
+"score": 81,
+"tier": "A",
+"type": "automated"
+},
+"L.T.F. Privileges": {
+"score": 69,
+"tier": "C",
+"type": "active"
+},
+"L1 Trade Terminal": {
+"score": 84,
+"tier": "A",
+"type": "project"
+},
+"Labor Trafficking": {
+"score": 65,
+"tier": "C",
+"type": "unknown"
+},
+"Lagrange Observatory": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Lake Marineris": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Lakefront Resorts": {
+"score": 82,
+"tier": "A",
+"type": "corporation"
+},
+"Land Claim": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Landfill": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Large Convoy": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Last Resort Ingenuity": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Lava Flows": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Lava Flows:ares": {
+"score": 66,
+"tier": "C",
+"type": "unknown"
+},
+"Lava Tube Settlement": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Law Suit": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Lichen": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Lightning Harvest": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Livestock": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Loan": {
+"score": 44,
+"tier": "D",
+"type": "prelude"
+},
+"Lobby Halls": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Lobbying Network": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Local Heat Trapping": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Local Shading": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Lowell": {
+"score": 62,
+"tier": "C",
+"type": "ceo"
+},
+"Luna Archives": {
+"score": 74,
+"tier": "B",
+"type": "active"
+},
+"Luna Conference": {
+"score": 69,
+"tier": "C",
+"type": "event"
+},
+"Luna Ecumenopolis": {
+"score": 70,
+"tier": "B",
+"type": "automated"
+},
+"Luna First Incorporated": {
+"score": 91,
+"tier": "S",
+"type": "corporation"
+},
+"Luna Governor": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Luna Hyperloop Corporation": {
+"score": 78,
+"tier": "B",
+"type": "corporation"
+},
+"Luna Metropolis": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Luna Mining Hub": {
+"score": 78,
+"tier": "B",
+"type": "automated"
+},
+"Luna Political Institute": {
+"score": 69,
+"tier": "C",
+"type": "active"
+},
+"Luna Project Office": {
+"score": 69,
+"tier": "C",
+"type": "automated"
+},
+"Luna Resort": {
+"score": 74,
+"tier": "B",
+"type": "automated"
+},
+"Luna Senate": {
+"score": 84,
+"tier": "A",
+"type": "automated"
+},
+"Luna Staging Station": {
+"score": 74,
+"tier": "B",
+"type": "automated"
+},
+"Luna Trade Federation": {
+"score": 86,
+"tier": "A",
+"type": "corporation"
+},
+"Luna Trade Station": {
+"score": 79,
+"tier": "B",
+"type": "active"
+},
+"Luna Train Station": {
+"score": 77,
+"tier": "B",
+"type": "automated"
+},
+"Lunar Beam": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Lunar Dust Processing Plant": {
+"score": 69,
+"tier": "C",
+"type": "active"
+},
+"Lunar Embassy": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Lunar Exports": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Lunar Industry Complex": {
+"score": 85,
+"tier": "A",
+"type": "automated"
+},
+"Lunar Mine Urbanization": {
+"score": 73,
+"tier": "B",
+"type": "event"
+},
+"Lunar Mining": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Lunar Observation Post": {
+"score": 72,
+"tier": "B",
+"type": "active"
+},
+"Lunar Planning Office": {
+"score": 83,
+"tier": "A",
+"type": "prelude"
+},
+"Lunar Security Stations": {
+"score": 66,
+"tier": "C",
+"type": "active"
+},
+"Lunar Steel": {
+"score": 72,
+"tier": "B",
+"type": "active"
+},
+"Lunar Trade Fleet": {
+"score": 76,
+"tier": "B",
+"type": "automated"
+},
+"Luxury Estate": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Luxury Foods": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Magnetic Field Dome": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Magnetic Field Generators": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Magnetic Field Generators:ares": {
+"score": 54,
+"tier": "D",
+"type": "unknown"
+},
+"Magnetic Field Generators:promo": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Magnetic Shield": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Main Belt Asteroids": {
+"score": 57,
+"tier": "C",
+"type": "prelude"
+},
+"Man-made Volcano": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Mangrove": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Manutech": {
+"score": 88,
+"tier": "A",
+"type": "corporation"
+},
+"Mare Imbrium Mine": {
+"score": 81,
+"tier": "A",
+"type": "automated"
+},
+"Mare Nectaris Mine": {
+"score": 70,
+"tier": "B",
+"type": "automated"
+},
+"Mare Nubium Mine": {
+"score": 77,
+"tier": "B",
+"type": "automated"
+},
+"Mare Serenitatis Mine": {
+"score": 80,
+"tier": "A",
+"type": "automated"
+},
+"Maria": {
+"score": 62,
+"tier": "C",
+"type": "ceo"
+},
+"Market Manipulation": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Marketing Experts": {
+"score": 67,
+"tier": "C",
+"type": "unknown"
+},
+"Mars Direct": {
+"score": 65,
+"tier": "C",
+"type": "corporation"
+},
+"Mars Maths": {
+"score": 58,
+"tier": "C",
+"type": "corporation"
+},
+"Mars Nomads": {
+"score": 77,
+"tier": "B",
+"type": "project"
+},
+"Mars University": {
+"score": 88,
+"tier": "A",
+"type": "project"
+},
+"Martian Culture": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Martian Dust Processing Plant": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Martian Embassy": {
+"score": 67,
+"tier": "C",
+"type": "automated"
+},
+"Martian Express": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Martian Industries": {
+"score": 52,
+"tier": "D",
+"type": "prelude"
+},
+"Martian Insurance Group": {
+"score": 66,
+"tier": "C",
+"type": "corporation"
+},
+"Martian Lumber Corp": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Martian Media Center": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Martian Monuments": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Martian Nature Wonders": {
+"score": 54,
+"tier": "D",
+"type": "project"
+},
+"Martian Rails": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Martian Repository": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Martian Survey": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Martian Zoo": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Mass Converter": {
+"score": 86,
+"tier": "A",
+"type": "project"
+},
+"Maxwell Base": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Meat Industry": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Media Archives": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Media Frenzy": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Media Group": {
+"score": 84,
+"tier": "A",
+"type": "project"
+},
+"Medical Lab": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Meltworks": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Mercenary Squad": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Mercurian Alloys": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Merger": {
+"score": 72,
+"tier": "B",
+"type": "prelude"
+},
+"Metal-Rich Asteroid": {
+"score": 75,
+"tier": "B",
+"type": "prelude"
+},
+"Metallic Asteroid": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Metals Company": {
+"score": 80,
+"tier": "A",
+"type": "prelude"
+},
+"Methane From Titan": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Micro-Geodesics": {
+"score": 64,
+"tier": "C",
+"type": "unknown"
+},
+"Micro-Mills": {
+"score": 30,
+"tier": "F",
+"type": "project"
+},
+"Microbiology Patents": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Microgravimetry": {
+"score": 73,
+"tier": "B",
+"type": "unknown"
+},
+"Microgravity Nutrition": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Microprobing Technology": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Microsingularity Plant": {
+"score": 69,
+"tier": "C",
+"type": "automated"
+},
+"Midas": {
+"score": 50,
+"tier": "D",
+"type": "corporation"
+},
+"Mind Set Mars": {
+"score": 62,
+"tier": "C",
+"type": "corporation"
+},
+"Mine": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Mineral Deposit": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Mining Area": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Mining Area:ares": {
+"score": 76,
+"tier": "B",
+"type": "unknown"
+},
+"Mining Colony": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Mining Complex": {
+"score": 76,
+"tier": "B",
+"type": "prelude"
+},
+"Mining Expedition": {
+"score": 46,
+"tier": "D",
+"type": "project"
+},
+"Mining Guild": {
+"score": 60,
+"tier": "C",
+"type": "corporation"
+},
+"Mining Market Insider": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Mining Operations": {
+"score": 64,
+"tier": "C",
+"type": "prelude"
+},
+"Mining Quota": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Mining Rights": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Mining Rights:ares": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Mining Robots Manuf. Center": {
+"score": 80,
+"tier": "A",
+"type": "automated"
+},
+"Minority Refuge": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Miranda Resort": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Mohole": {
+"score": 52,
+"tier": "D",
+"type": "prelude"
+},
+"Mohole Area": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Mohole Area:ares": {
+"score": 76,
+"tier": "B",
+"type": "unknown"
+},
+"Mohole Excavation": {
+"score": 48,
+"tier": "D",
+"type": "prelude"
+},
+"Mohole Lake": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Molecular Printing": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Momentum Virium Habitat": {
+"score": 77,
+"tier": "B",
+"type": "automated"
+},
+"Monopoly": {
+"score": 68,
+"tier": "C",
+"type": "unknown"
+},
+"Mons Insurance": {
+"score": 73,
+"tier": "B",
+"type": "corporation"
+},
+"Moon Tether": {
+"score": 74,
+"tier": "B",
+"type": "active"
+},
+"Mooncrate Block Factory": {
+"score": 76,
+"tier": "B",
+"type": "active"
+},
+"Mooncrate Convoys To Mars": {
+"score": 65,
+"tier": "C",
+"type": "event"
+},
+"Morning Star Inc.": {
+"score": 74,
+"tier": "B",
+"type": "corporation"
+},
+"Moss": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Museum of Early Colonisation": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Musk": {
+"score": 70,
+"tier": "B",
+"type": "ceo"
+},
+"Nanofoundry": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Nanotech Industries": {
+"score": 70,
+"tier": "B",
+"type": "corporation"
+},
+"Naomi": {
+"score": 82,
+"tier": "A",
+"type": "ceo"
+},
+"Narrative Spin": {
+"score": 50,
+"tier": "D",
+"type": "unknown"
+},
+"Natural Preserve": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Natural Preserve:ares": {
+"score": 74,
+"tier": "B",
+"type": "unknown"
+},
+"Neil": {
+"score": 62,
+"tier": "C",
+"type": "ceo"
+},
+"Neptunian Power Consultants": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Neutralizer Factory": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Neutrinograph": {
+"score": 80,
+"tier": "A",
+"type": "unknown"
+},
+"New Colony Planning Initiatives": {
+"score": 70,
+"tier": "B",
+"type": "automated"
+},
+"New Holland": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"New Partner": {
+"score": 70,
+"tier": "B",
+"type": "prelude"
+},
+"New Venice": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Nightclubs": {
+"score": 58,
+"tier": "C",
+"type": "unknown"
+},
+"Nirgal Enterprises": {
+"score": 67,
+"tier": "C",
+"type": "corporation"
+},
+"Nitrite Reducing Bacteria": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Nitrogen Shipment": {
+"score": 36,
+"tier": "D",
+"type": "prelude"
+},
+"Nitrogen from Titan": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Nitrogen-Rich Asteroid": {
+"score": 86,
+"tier": "A",
+"type": "project"
+},
+"Nitrophilic Moss": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"Nobel Labs": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Nobel Prize": {
+"score": 45,
+"tier": "D",
+"type": "prelude"
+},
+"Noctis City": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"Noctis Farming": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Nuclear Power": {
+"score": 54,
+"tier": "D",
+"type": "project"
+},
+"Nuclear Zone": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Nuclear Zone:ares": {
+"score": 74,
+"tier": "B",
+"type": "unknown"
+},
+"Ocean City": {
+"score": 78,
+"tier": "B",
+"type": "unknown"
+},
+"Ocean Farm": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Ocean Sanctuary": {
+"score": 69,
+"tier": "C",
+"type": "unknown"
+},
+"Odyssey": {
+"score": 74,
+"tier": "B",
+"type": "corporation"
+},
+"Off-World City Living": {
+"score": 67,
+"tier": "C",
+"type": "automated"
+},
+"Off-World Tax Haven": {
+"score": 76,
+"tier": "B",
+"type": "unknown"
+},
+"Old Mining Colony": {
+"score": 60,
+"tier": "C",
+"type": "prelude"
+},
+"Old World Mafia": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Olympus Conference": {
+"score": 85,
+"tier": "A",
+"type": "project"
+},
+"Omnicourt": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Open City": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Optimal Aerobraking": {
+"score": 84,
+"tier": "A",
+"type": "project"
+},
+"Orbital Cleanup": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Orbital Construction Yard": {
+"score": 48,
+"tier": "D",
+"type": "prelude"
+},
+"Orbital Laboratories": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Orbital Laser Drill": {
+"score": 67,
+"tier": "C",
+"type": "unknown"
+},
+"Orbital Power Grid": {
+"score": 67,
+"tier": "C",
+"type": "automated"
+},
+"Orbital Reflectors": {
+"score": 35,
+"tier": "D",
+"type": "project"
+},
+"Ore Processor": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Oscar": {
+"score": 80,
+"tier": "A",
+"type": "ceo"
+},
+"Oumuamua Type Object Survey": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Outdoor Sports": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Ozone Generators": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"PR Office": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Palladin Shipping": {
+"score": 58,
+"tier": "C",
+"type": "corporation"
+},
+"Parliament Hall": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Patent Manipulation": {
+"score": 55,
+"tier": "C",
+"type": "unknown"
+},
+"Penguins": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Permafrost Extraction": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Peroxide Power": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Personal Agenda": {
+"score": 74,
+"tier": "B",
+"type": "prelude"
+},
+"Personal Spacecruiser": {
+"score": 59,
+"tier": "C",
+"type": "unknown"
+},
+"Petra": {
+"score": 60,
+"tier": "C",
+"type": "ceo"
+},
+"Pets": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Pharmacy Union": {
+"score": 66,
+"tier": "C",
+"type": "corporation"
+},
+"Philares": {
+"score": 80,
+"tier": "A",
+"type": "corporation"
+},
+"PhoboLog": {
+"score": 60,
+"tier": "C",
+"type": "corporation"
+},
+"Phobos Space Haven": {
+"score": 44,
+"tier": "D",
+"type": "project"
+},
+"Physics Complex": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Pioneer Settlement": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Planetary Alliance": {
+"score": 82,
+"tier": "A",
+"type": "prelude"
+},
+"Planetary Rights Buyout": {
+"score": 56,
+"tier": "C",
+"type": "unknown"
+},
+"Plant Tax": {
+"score": 49,
+"tier": "D",
+"type": "unknown"
+},
+"Plantation": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Playwrights": {
+"score": 70,
+"tier": "B",
+"type": "corporation"
+},
+"Point Luna": {
+"score": 90,
+"tier": "S",
+"type": "corporation"
+},
+"Polar Industries": {
+"score": 71,
+"tier": "B",
+"type": "prelude"
+},
+"Polaris": {
+"score": 86,
+"tier": "A",
+"type": "corporation"
+},
+"PolderTECH Dutch": {
+"score": 74,
+"tier": "B",
+"type": "corporation"
+},
+"Political Alliance": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Pollinators": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Polyphemos": {
+"score": 40,
+"tier": "D",
+"type": "corporation"
+},
+"Poseidon": {
+"score": 82,
+"tier": "A",
+"type": "corporation"
+},
+"Potatoes": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Power Generation": {
+"score": 68,
+"tier": "C",
+"type": "prelude"
+},
+"Power Grid": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Power Infrastructure": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Power Plant": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"Power Supply Consortium": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Predators": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Prefabrication of Human Habitats": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Preliminary Darkside": {
+"score": 76,
+"tier": "B",
+"type": "event"
+},
+"Preservation Program": {
+"score": 42,
+"tier": "D",
+"type": "prelude"
+},
+"Price Wars": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Pride of the Earth Arkship": {
+"score": 68,
+"tier": "C",
+"type": "active"
+},
+"Pristar": {
+"score": 60,
+"tier": "C",
+"type": "corporation"
+},
+"Private Investigator": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Private Military Contractor": {
+"score": 66,
+"tier": "C",
+"type": "unknown"
+},
+"Private Resorts": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Private Security": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Processor Factory": {
+"score": 68,
+"tier": "C",
+"type": "active"
+},
+"Productive Outpost": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Project Eden": {
+"score": 90,
+"tier": "S",
+"type": "prelude"
+},
+"Project Inspection": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Project Workshop": {
+"score": 55,
+"tier": "C",
+"type": "corporation"
+},
+"Prospecting": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Protected Growth": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Protected Habitats": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Protected Valley": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Psychrophiles": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Public Baths": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Public Celebrations": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Public Plans": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Public Spaceline": {
+"score": 70,
+"tier": "B",
+"type": "unknown"
+},
+"Public Sponsored Grant": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Quantum Communications": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Quantum Extractor": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Quill": {
+"score": 48,
+"tier": "D",
+"type": "ceo"
+},
+"Racketeering": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Rad-Chem Factory": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Rad-Suits": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Rare-Earth Elements": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Recession": {
+"score": 66,
+"tier": "C",
+"type": "prelude"
+},
+"Reckless Detonation": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Recruitment": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Recyclon": {
+"score": 48,
+"tier": "D",
+"type": "corporation"
+},
+"Red Appeasement": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Red City": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Red Ships": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Red Spot Observatory": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Red Tourism Wave": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Refugee Camps": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Rego Plastics": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Regolith Eaters": {
+"score": 46,
+"tier": "D",
+"type": "project"
+},
+"Release of Inert Gases": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Research": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Research & Development Hub": {
+"score": 66,
+"tier": "C",
+"type": "unknown"
+},
+"Research Colony": {
+"score": 87,
+"tier": "A",
+"type": "project"
+},
+"Research Coordination": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Research Grant": {
+"score": 64,
+"tier": "C",
+"type": "prelude"
+},
+"Research Network": {
+"score": 68,
+"tier": "C",
+"type": "prelude"
+},
+"Research Outpost": {
+"score": 90,
+"tier": "S",
+"type": "project"
+},
+"Restricted Area": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Restricted Area:ares": {
+"score": 74,
+"tier": "B",
+"type": "unknown"
+},
+"Return to Abandoned Technology": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Revolting Colonists": {
+"score": 40,
+"tier": "D",
+"type": "event"
+},
+"Rich Deposits": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Rim Freighters": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Ringcom": {
+"score": 85,
+"tier": "A",
+"type": "corporation"
+},
+"Rise To Power": {
+"score": 66,
+"tier": "C",
+"type": "prelude"
+},
+"Road Piracy": {
+"score": 62,
+"tier": "C",
+"type": "event"
+},
+"Robin Haulings": {
+"score": 55,
+"tier": "C",
+"type": "corporation"
+},
+"Robinson Industries": {
+"score": 58,
+"tier": "C",
+"type": "corporation"
+},
+"Robot Moles": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Robot Pollinators": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Robotic Workforce": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Rogers": {
+"score": 66,
+"tier": "C",
+"type": "ceo"
+},
+"Rotator Impacts": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Rover Construction": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Rover Drivers Union": {
+"score": 79,
+"tier": "B",
+"type": "automated"
+},
+"Rust Eating Bacteria": {
+"score": 66,
+"tier": "C",
+"type": "active"
+},
+"Ryu": {
+"score": 80,
+"tier": "A",
+"type": "ceo"
+},
+"SF Memorial": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Sabotage": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Sagitta Frontier Services": {
+"score": 77,
+"tier": "B",
+"type": "corporation"
+},
+"Satellites": {
+"score": 59,
+"tier": "C",
+"type": "project"
+},
+"Saturn Surfing": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Saturn Systems": {
+"score": 72,
+"tier": "B",
+"type": "corporation"
+},
+"Scapegoat": {
+"score": 52,
+"tier": "D",
+"type": "unknown"
+},
+"Search For Life": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Search for Life Underground": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Secret Labs": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Secret Research": {
+"score": 71,
+"tier": "B",
+"type": "unknown"
+},
+"Security Fleet": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Self-Sufficient Settlement": {
+"score": 53,
+"tier": "D",
+"type": "prelude"
+},
+"Self-replicating Robots": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Septem Tribus": {
+"score": 66,
+"tier": "C",
+"type": "corporation"
+},
+"Server Sabotage": {
+"score": 52,
+"tier": "D",
+"type": "unknown"
+},
+"Shara": {
+"score": 52,
+"tier": "D",
+"type": "ceo"
+},
+"Shuttles": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Sinus Irdium Road Network": {
+"score": 76,
+"tier": "B",
+"type": "automated"
+},
+"Sister Planet Support": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Sky Docks": {
+"score": 91,
+"tier": "S",
+"type": "project"
+},
+"Small Animals": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Small Asteroid": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Small Comet": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Small Duty Rovers": {
+"score": 75,
+"tier": "B",
+"type": "automated"
+},
+"Small Open Pit Mine": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Smelting Plant": {
+"score": 72,
+"tier": "B",
+"type": "prelude"
+},
+"Snow Algae": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Social Events": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Society Support": {
+"score": 30,
+"tier": "F",
+"type": "prelude"
+},
+"Soil Bacteria": {
+"score": 65,
+"tier": "C",
+"type": "prelude"
+},
+"Soil Detoxification": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Soil Enrichment": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Soil Export": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Soil Factory": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Soil Studies": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"SolBank": {
+"score": 80,
+"tier": "A",
+"type": "corporation"
+},
+"Solar Farm": {
+"score": 66,
+"tier": "C",
+"type": "unknown"
+},
+"Solar Logistics": {
+"score": 88,
+"tier": "A",
+"type": "project"
+},
+"Solar Panel Foundry": {
+"score": 69,
+"tier": "C",
+"type": "active"
+},
+"Solar Power": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Solar Probe": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Solar Reflectors": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Solar Storm": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Solar Wind Power": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Solarnet": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Solarpedia": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Soletta": {
+"score": 46,
+"tier": "D",
+"type": "project"
+},
+"Soylent Seedling Systems": {
+"score": 68,
+"tier": "C",
+"type": "corporation"
+},
+"Space Debris Cleaning Operation": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Space Elevator": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Space Hotels": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Space Lanes": {
+"score": 73,
+"tier": "B",
+"type": "prelude"
+},
+"Space Mirrors": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Space Port": {
+"score": 80,
+"tier": "A",
+"type": "project"
+},
+"Space Port Colony": {
+"score": 93,
+"tier": "S",
+"type": "project"
+},
+"Space Privateers": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Space Relay": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Space Station": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Space Wargames": {
+"score": 66,
+"tier": "C",
+"type": "unknown"
+},
+"Special Design": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Special Permit": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Specialized Settlement": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Sphere Habitats": {
+"score": 68,
+"tier": "C",
+"type": "automated"
+},
+"Spin-Inducing Asteroid": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Spin-off Department": {
+"score": 86,
+"tier": "A",
+"type": "project"
+},
+"Spire": {
+"score": 77,
+"tier": "B",
+"type": "corporation"
+},
+"Splice": {
+"score": 55,
+"tier": "C",
+"type": "corporation"
+},
+"Sponsored Academies": {
+"score": 69,
+"tier": "C",
+"type": "project"
+},
+"Sponsored Mohole": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Sponsoring Nation": {
+"score": 71,
+"tier": "B",
+"type": "project"
+},
+"Sponsors": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"St. Joseph of Cupertino Mission": {
+"score": 40,
+"tier": "D",
+"type": "project"
+},
+"Staged Protests": {
+"score": 50,
+"tier": "D",
+"type": "unknown"
+},
+"Staging Station \"Behemoth\"": {
+"score": 80,
+"tier": "A",
+"type": "automated"
+},
+"Standard Technology": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Standard Technology:u": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Stanford Torus": {
+"score": 50,
+"tier": "D",
+"type": "project"
+},
+"Star Vegas": {
+"score": 58,
+"tier": "C",
+"type": "unknown"
+},
+"Static Harvesting": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Steel Market Monopolists": {
+"score": 67,
+"tier": "C",
+"type": "active"
+},
+"Steelaris": {
+"score": 70,
+"tier": "B",
+"type": "corporation"
+},
+"Steelworks": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Stefan": {
+"score": 74,
+"tier": "B",
+"type": "ceo"
+},
+"Stem Field Subsidies": {
+"score": 72,
+"tier": "B",
+"type": "unknown"
+},
+"Sterling Vents": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Sting Operation": {
+"score": 62,
+"tier": "C",
+"type": "unknown"
+},
+"Stormcraft Incorporated": {
+"score": 54,
+"tier": "D",
+"type": "corporation"
+},
+"Strategic Base Planning": {
+"score": 74,
+"tier": "B",
+"type": "prelude"
+},
+"Stratopolis": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Stratospheric Birds": {
+"score": 83,
+"tier": "A",
+"type": "project"
+},
+"Stratospheric Expedition": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Strip Mine": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Sub-Crust Measurements": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Sub-zero Salt Fish": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Subnautic Pirates": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Subterranean Habitats": {
+"score": 69,
+"tier": "C",
+"type": "active"
+},
+"Subterranean Reservoir": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Subterranean Sea": {
+"score": 67,
+"tier": "C",
+"type": "unknown"
+},
+"Suitable Infrastructure": {
+"score": 84,
+"tier": "A",
+"type": "prelude"
+},
+"Sulphur Exports": {
+"score": 45,
+"tier": "D",
+"type": "project"
+},
+"Sulphur-Eating Bacteria": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Summit Logistics": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Supercapacitors": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Supermarkets": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Supplier": {
+"score": 66,
+"tier": "C",
+"type": "prelude"
+},
+"Supply Drop": {
+"score": 74,
+"tier": "B",
+"type": "prelude"
+},
+"Supported Research": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Survey Mission": {
+"score": 76,
+"tier": "B",
+"type": "prelude"
+},
+"Symbiotic Fungus": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Syndicate Pirate Raids": {
+"score": 60,
+"tier": "C",
+"type": "event"
+},
+"Tardigrades": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Tate": {
+"score": 62,
+"tier": "C",
+"type": "ceo"
+},
+"Technology Demonstration": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Tectonic Stress Power": {
+"score": 53,
+"tier": "D",
+"type": "project"
+},
+"Tempest Consultancy": {
+"score": 66,
+"tier": "C",
+"type": "corporation"
+},
+"Teractor": {
+"score": 78,
+"tier": "B",
+"type": "corporation"
+},
+"TerraLabs Research": {
+"score": 38,
+"tier": "D",
+"type": "corporation"
+},
+"Terraforming Contract": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Terraforming Control Station": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Terraforming Deal": {
+"score": 78,
+"tier": "B",
+"type": "prelude"
+},
+"Terraforming Ganymede": {
+"score": 85,
+"tier": "A",
+"type": "project"
+},
+"Terraforming Robots": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Teslaract": {
+"score": 44,
+"tier": "D",
+"type": "project"
+},
+"Tharsis Republic": {
+"score": 68,
+"tier": "C",
+"type": "corporation"
+},
+"The Archaic Foundation Institute": {
+"score": 81,
+"tier": "A",
+"type": "corporation"
+},
+"The Darkside of The Moon Syndicate": {
+"score": 82,
+"tier": "A",
+"type": "corporation"
+},
+"The Grand Luna Capital Group": {
+"score": 42,
+"tier": "D",
+"type": "corporation"
+},
+"The New Space Race": {
+"score": 70,
+"tier": "B",
+"type": "prelude"
+},
+"The Womb": {
+"score": 78,
+"tier": "B",
+"type": "automated"
+},
+"Thermophiles": {
+"score": 52,
+"tier": "D",
+"type": "project"
+},
+"Think Tank": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Thiolava Vents": {
+"score": 65,
+"tier": "C",
+"type": "unknown"
+},
+"Thorgate": {
+"score": 64,
+"tier": "C",
+"type": "corporation"
+},
+"Thorium Rush": {
+"score": 84,
+"tier": "A",
+"type": "event"
+},
+"Titan Air-scrapping": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Titan Floating Launch-pad": {
+"score": 66,
+"tier": "C",
+"type": "project"
+},
+"Titan Manufacturing Colony": {
+"score": 67,
+"tier": "C",
+"type": "unknown"
+},
+"Titan Shuttles": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Titanium Extraction Center": {
+"score": 76,
+"tier": "B",
+"type": "automated"
+},
+"Titanium Market Monopolists": {
+"score": 69,
+"tier": "C",
+"type": "active"
+},
+"Titanium Mine": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Toll Station": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Topsoil Contract": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Towing A Comet": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Trade Advance": {
+"score": 68,
+"tier": "C",
+"type": "prelude"
+},
+"Trade Envoys": {
+"score": 77,
+"tier": "B",
+"type": "project"
+},
+"Trading Colony": {
+"score": 78,
+"tier": "B",
+"type": "project"
+},
+"Trans-Neptune Probe": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Trees": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Tropical Resort": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Tundra Farming": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"Tunnel Boring Machine": {
+"score": 67,
+"tier": "C",
+"type": "unknown"
+},
+"Tunneling Loophole": {
+"score": 50,
+"tier": "D",
+"type": "unknown"
+},
+"Tunneling Operation": {
+"score": 82,
+"tier": "A",
+"type": "unknown"
+},
+"Tunneling Subcontractor": {
+"score": 59,
+"tier": "C",
+"type": "unknown"
+},
+"Tycho Magnetics": {
+"score": 72,
+"tier": "B",
+"type": "corporation"
+},
+"Tycho Road Network": {
+"score": 69,
+"tier": "C",
+"type": "automated"
+},
+"UNMI Contractor": {
+"score": 82,
+"tier": "A",
+"type": "prelude"
+},
+"Ulrich": {
+"score": 68,
+"tier": "C",
+"type": "ceo"
+},
+"Underground Amusement Park": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Underground City": {
+"score": 42,
+"tier": "D",
+"type": "project"
+},
+"Underground Detonations": {
+"score": 15,
+"tier": "F",
+"type": "project"
+},
+"Underground Detonators": {
+"score": 72,
+"tier": "B",
+"type": "event"
+},
+"Underground Habitat": {
+"score": 66,
+"tier": "C",
+"type": "unknown"
+},
+"Underground Railway": {
+"score": 60,
+"tier": "C",
+"type": "unknown"
+},
+"Underground Research Center": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Underground Settlement": {
+"score": 78,
+"tier": "B",
+"type": "unknown"
+},
+"Underground Shelters": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Underground Smuggling Ring": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Undermoon Drug Lords Network": {
+"score": 73,
+"tier": "B",
+"type": "automated"
+},
+"Unexpected Application": {
+"score": 65,
+"tier": "C",
+"type": "project"
+},
+"United Nations Mars Initiative": {
+"score": 42,
+"tier": "D",
+"type": "corporation"
+},
+"United Nations Mission One": {
+"score": 60,
+"tier": "C",
+"type": "corporation"
+},
+"Urban Decomposers": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Urbanized Area": {
+"score": 55,
+"tier": "C",
+"type": "project"
+},
+"Utopia Invest": {
+"score": 62,
+"tier": "C",
+"type": "corporation"
+},
+"Valley Trust": {
+"score": 70,
+"tier": "B",
+"type": "corporation"
+},
+"Valuable Gases": {
+"score": 76,
+"tier": "B",
+"type": "prelude"
+},
+"Van Allen": {
+"score": 75,
+"tier": "B",
+"type": "ceo"
+},
+"Venera Base": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Venus Allies": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Venus Contract": {
+"score": 46,
+"tier": "D",
+"type": "prelude"
+},
+"Venus First": {
+"score": 73,
+"tier": "B",
+"type": "prelude"
+},
+"Venus Governor": {
+"score": 74,
+"tier": "B",
+"type": "project"
+},
+"Venus L1 Shade": {
+"score": 60,
+"tier": "C",
+"type": "prelude"
+},
+"Venus Magnetizer": {
+"score": 35,
+"tier": "D",
+"type": "project"
+},
+"Venus Orbital Survey": {
+"score": 82,
+"tier": "A",
+"type": "project"
+},
+"Venus Shuttles": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Venus Soils": {
+"score": 44,
+"tier": "D",
+"type": "project"
+},
+"Venus Trade Hub": {
+"score": 67,
+"tier": "C",
+"type": "project"
+},
+"Venus Waystation": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Venusian Animals": {
+"score": 72,
+"tier": "B",
+"type": "project"
+},
+"Venusian Insects": {
+"score": 62,
+"tier": "C",
+"type": "project"
+},
+"Venusian Plants": {
+"score": 57,
+"tier": "C",
+"type": "project"
+},
+"Vermin": {
+"score": 63,
+"tier": "C",
+"type": "project"
+},
+"Vesta Shipyard": {
+"score": 68,
+"tier": "C",
+"type": "project"
+},
+"Viral Enhancers": {
+"score": 70,
+"tier": "B",
+"type": "project"
+},
+"Viron": {
+"score": 60,
+"tier": "C",
+"type": "corporation"
+},
+"Virus": {
+"score": 76,
+"tier": "B",
+"type": "project"
+},
+"Vital Colony": {
+"score": 79,
+"tier": "B",
+"type": "prelude"
+},
+"Vitor": {
+"score": 85,
+"tier": "A",
+"type": "corporation"
+},
+"Voltagon": {
+"score": 63,
+"tier": "C",
+"type": "unknown"
+},
+"Voltaic Metallurgy": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Volunteer Mining Initiative": {
+"score": 57,
+"tier": "C",
+"type": "unknown"
+},
+"Vote Of No Confidence": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"WG Project": {
+"score": 75,
+"tier": "B",
+"type": "project"
+},
+"Warp Drive": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Water Import From Europa": {
+"score": 60,
+"tier": "C",
+"type": "project"
+},
+"Water Splitting Plant": {
+"score": 48,
+"tier": "D",
+"type": "project"
+},
+"Water Treatment Complex": {
+"score": 78,
+"tier": "B",
+"type": "automated"
+},
+"Water to Venus": {
+"score": 56,
+"tier": "C",
+"type": "project"
+},
+"Wave Power": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"We Grow As One": {
+"score": 68,
+"tier": "C",
+"type": "event"
+},
+"Weather Balloons": {
+"score": 61,
+"tier": "C",
+"type": "project"
+},
+"Wetlands": {
+"score": 77,
+"tier": "B",
+"type": "project"
+},
+"Whales": {
+"score": 61,
+"tier": "C",
+"type": "unknown"
+},
+"Wildlife Dome": {
+"score": 73,
+"tier": "B",
+"type": "project"
+},
+"Will": {
+"score": 52,
+"tier": "D",
+"type": "ceo"
+},
+"Windmills": {
+"score": 64,
+"tier": "C",
+"type": "project"
+},
+"World Government Advisor": {
+"score": 70,
+"tier": "B",
+"type": "prelude"
+},
+"Worms": {
+"score": 58,
+"tier": "C",
+"type": "project"
+},
+"Xavier": {
+"score": 72,
+"tier": "B",
+"type": "ceo"
+},
+"Xu": {
+"score": 55,
+"tier": "C",
+"type": "ceo"
+},
+"Yvonne": {
+"score": 56,
+"tier": "C",
+"type": "ceo"
+},
+"Zan": {
+"score": 78,
+"tier": "B",
+"type": "ceo"
+},
+"Zeppelins": {
+"score": 48,
+"tier": "D",
+"type": "project"
+}
+}
+}

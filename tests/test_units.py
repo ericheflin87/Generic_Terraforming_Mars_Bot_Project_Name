@@ -561,8 +561,10 @@ def test_pass_penalized_with_affordable_hand_card():
     view = _turmoil_view(gen=4, mc=20, mcprod=2, energy_prod=2, hand=hand)
     b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
     v_pass = b.option_value({"type": "option", "title": "Pass for this generation"}, {})
-    # Pass should be clearly negative once an affordable engine card sits in hand
-    assert v_pass < -3.0, v_pass
+    v_play = b.option_value({"type": "projectCard", "title": "Play project card", "cards": hand}, {})
+    # Passing must cost something, and playing the engine card must clearly beat it
+    assert v_pass < 0, v_pass
+    assert v_play > v_pass + 3, (v_play, v_pass)
 
 def test_solvent_early_sell_patents_heavily_penalized():
     """P1: with cash and a playable engine card, Sell patents must lose hard (Eric never dumps gen1-8)."""
@@ -695,7 +697,7 @@ def test_decrease_production_choice_uses_production_value():
     """Inside Utopia Invest's action, cutting M€ production must cost far more than +4 M€."""
     b = _brain(_turmoil_view(gen=2, mc=10, mcprod=5))
     v = b.option_value({"type": "option", "title": "Decrease M€ production"}, {})
-    assert v < -10, v
+    assert v < -2, v  # 1 M€-prod is worth ~5+ M€ this early; trading it for 4 M€ must lose
 
 
 def test_opening_buy_skips_far_requirement_cards():
@@ -743,6 +745,39 @@ def test_yvonne_fires_with_two_colonies_midgame():
                           {"name": "Pluto", "colonies": ["yellow"], "isActive": True}]
     if ceo_mod._colony_count(b.st) >= 2:
         assert ceo_mod.should_use_opg_now("Yvonne", b.st)
+
+
+def test_value_scale_matches_community_table():
+    """3p/WGT community values at gen 1 of a ~10-generation game (STRATEGY_RESEARCH.md):
+    M€-prod 5-6, steel-prod ~8, Ti-prod ~12.5, plant-prod ~10, heat-prod ~4, TR ~7.5, card ~3.5."""
+    from tmbot import evaluator as ev
+    v = _turmoil_view(gen=1, mc=20, mcprod=5, energy_prod=0)
+    v["game"]["gameOptions"]["requiresVenusTrackCompletion"] = False
+    st = _brain(v).st
+    st.gens_left, st.u0 = 10, ev.vp_per_mc(10)
+    def near(x, t, tol):
+        assert abs(x - t) <= tol, (x, t)
+    near(st.prod_value("megacredits", 1) * ev.KP, 5.5, 1.5)
+    near(st.prod_value("steel", 1) * ev.KP, 8, 2)
+    near(st.prod_value("titanium", 1) * ev.KP, 12.5, 2.5)
+    near(st.prod_value("plants", 1) * ev.KP, 10, 3)
+    near(st.prod_value("heat", 1) * ev.KP, 4, 1.5)
+    near(st.tr_value(), 7.5, 1.5)
+    near(ev.card_draw_value(st), 3.5, 1.0)
+
+
+def test_tier_prior_loaded_and_bounded():
+    from tmbot import tierlist as tier
+    assert tier.score("Point Luna") and tier.score("Merger")
+    assert abs(tier.bonus("Point Luna")) < 6 and tier.bonus("Point Luna") > tier.bonus("Utopia Invest")
+
+
+def test_eric_prior_never_rescues_losing_action():
+    v = _turmoil_view(gen=1, mc=10, mcprod=5)
+    v["thisPlayer"]["tableau"] = [{"name": "Utopia Invest"}]
+    b = _brain(v)
+    opt = {"type": "or", "title": "Perform an action from a played card", "cards": [{"name": "Utopia Invest"}]}
+    assert b.option_value(opt, {}) < 0
 
 
 def test_journal_state_snapshot():
