@@ -58,7 +58,141 @@ They started the game on the new engine. Both sold their hand at the end of gen 
 
 ---
 
+## Game s8afb08a16ee3: 4 players, 12 gens. Eric 129, Katya 87, Fred 72, Schlit 64
+
+Amazonis Planitia, draft, two corps, Moon + Venus required, Turmoil, Colonies, CEOs. The game ended in gen 12, so every "payback" number below counts the production phases at the end of gens 1–11 (the gen-12 production phase pays money nobody can spend).
+
+How the score built up (VP at the end of each generation):
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 19 | 20 | 19 | 25 | 26 | 39 | 41 | 48 | 73 | 93 | 129 |
+| Katya | 22 | 21 | 22 | 22 | 23 | 25 | 26 | 29 | 32 | 41 | 57 | 87 |
+| M€ prod Eric | 0 | 5 | 10 | 10 | 11 | 11 | 14 | 14 | 22 | 27 | 52 | 58 |
+| M€ prod Katya | 7 | 5 | 7 | 7 | 9 | 10 | 13 | 14 | 15 | 19 | 22 | 26 |
+
+(M€ production is rebuilt from the game log, so treat it as ±1.) Both of you scored 70–80% of your points in gens 9–12. The whole game was decided by how early each engine started.
+
+### Eric
+
+You won by 42 and did several things exactly right:
+- **Terran milestone in gen 7.** Last game you were one generation late; this time you got it.
+- **Funded 3 awards and won all 3** (Innovator 60 vs 36, Physicist 24 vs 14, Full Moon tied). That's 15 VP.
+- **Bjorn in gen 11** stole 13 M€ (X+2 grows every generation, so late is right).
+- **50 cards bought at 1 M€ (TerraLabs)**, saving ~100 M€ over the game, and 64 cards played.
+
+Where the remaining points were:
+
+1. **M€ production flat at 10–14 from gen 3 to gen 8 (six generations).**
+   - Your VP sat at 19–26 through gen 6, and in gen 4 you played one card (Neptunian Power Consultants).
+   - TerraLabs + Merger → Factorum leaves about 9 M€ after the 42 M€ Merger payment, so gen 1 had no plays. That's the price of the cheap-cards engine.
+   - Then Corrosive Rain took 10 M€ at the end of gen 3. It was announced as the "coming" event two generations earlier.
+   - The engine only started with Quantum Communications (+5, gen 7) and Cartel (+9, gen 9).
+   - **What to do:** in gens 2–6, when you choose between a TR/VP card and a production card at similar cost, take the production card. Each step of M€ production bought in gen 4 pays 8 times in a 12-gen game. The same step bought in gen 9 pays 3 times.
+2. **+25 M€ production in gen 11, which paid out once.**
+   - Gen 11 plays: Toll Station (+9 for 12 M€), HE3 Lobbyists (+4 for 7), Casinos (+4 for 5), Callisto Penal Mines (+3), Protected Valley (+2). Your production went 27 → 52.
+   - Each of those paid out exactly once: the gen-11 production phase. Toll Station + HE3 Lobbyists + Casinos cost 22 M€ and three actions and returned 17 M€.
+   - Callisto (2 VP) and Protected Valley (a greenery on an ocean space) were fine because they also score.
+   - **Rule:** with N production phases left, a pure production card is worth buying only if production × N > cost. In a 4-player Amazonis game that ends around gen 12–13, from gen 10 on, pick VP and TR cards over production.
+   - If Toll Station was already in your hand earlier, it belonged in gen 6–8. +9 for 12 M€ is one of the best production cards in a 4-player game.
+3. **Sponsor was one card away when the last milestone slot closed.**
+   - By gen 7 you had 2 of the 3 cards costing 20+ M€: Asteroid Mining (gen 6) and Ice Moon Colony (gen 7).
+   - Your third, Strip Mine (25), came in gen 9. Schlit took the last slot (Landshaper) in gen 8.
+   - In gen 8 you spent about 50 M€ on eight small cards: Inventors' Guild, Diversity Support, Micro-Mills, New Colony Planning Initiatives, Mare Nubium Mine, Luna Political Institute, Technology Demonstration, Nuclear Zone.
+   - **What to do:** when a milestone is one card short and slots are running out, play the card that completes it first, then the small ones. Here that was 5 VP, plus 8 M€ to claim.
+4. **No city or greenery until gen 10.**
+   - Your first city was Immigrant City and your first greenery came from converting plants, both in gen 10. That ruled you out of Landshaper (1 city + 1 greenery + 1 special tile, which Schlit claimed in gen 8).
+   - You did get Nuclear Zone (gen 8) as a special tile. A city standard project and one greenery around gen 6–7 would have qualified you before Schlit.
+   - Your 4 late cities still scored 10 VP, so the tiles were worth having anyway. Building them earlier would have added the milestone.
+5. **Full Moon in gen 12 cost 20 M€ and gave Katya the same 5 VP.**
+   - You and Katya tied on Moon tags (4 each), and a tie for 1st pays both players 5 VP.
+   - Against the bots it was +5 for you. Against Katya, your real rival for the win, it was +0.
+   - **Rule:** before funding, count the leader's lead. If you only tie the player you're racing, the money is often better spent elsewhere. In the last generation 20 M€ is close to a greenery (23 M€ = 1 TR + 1 VP + adjacency). Or play one more Moon-tag card first, then fund.
+6. **Weak cards, smaller cost:**
+   - Micro-Mills [30], gen 8: 3 M€ for 1 heat production.
+   - Hackers [42], gen 2: −1 VP, but it took 2 M€ production from Katya, so it's fine if she's the one to beat.
+   - Venus Magnetizer [35] and Equatorial Magnetizer [45] turned energy production into 6 TR over gens 9–12. Given Neptunian Power Consultants' energy, that was a decent late conversion. The tier score undersells it here.
+7. **Delegates in gen 12.** You sent 2. By your own rule nothing comes after the last generation, so they score nothing unless one completes Lobbyist. That action is better spent on a final greenery or simply passing.
+
+### Katya
+
+You beat both bots this time (87 vs 72 and 64).
+- **Good combos:** Rust Eating Bacteria + Extreme-Cold Fungus (7 VP), Predators (7 VP, partly from Eric's Venusian Animals) and Pets (5 VP).
+- **Chairman twice** through Mars First, for +2 TR.
+- **Large Convoy as a finisher** (ocean, 2 cards, 4 animals onto Predators).
+
+The gap to Eric is almost all in gens 2–8, when your VP went 21 → 29 in seven generations.
+
+1. **Landshaper was one greenery away for five generations.**
+   - You had a city from gen 1 (two cities: Strategic Base Planning and the Tharsis first action). You had a special tile from gen 3 (Natural Preserve), and another in gen 5 (Industrial Center).
+   - Your first greenery came in gen 11, and Schlit claimed Landshaper in gen 8.
+   - A greenery standard project (23 M€) in any of gens 3–7, plus 8 M€ to claim, adds up to 31 M€ for: 5 VP milestone + 1 TR + 1 VP greenery + 1 VP per adjacent city of yours (Tharsis cities at 39 and 44). That's 7–9 VP.
+   - Greens ruled in gens 1 and 4, paying 4 M€ per greenery placed, so it was even cheaper then.
+   - **This was the single biggest swing available to you.**
+2. **Constructor: you led it for nine generations and nobody funded it.**
+   - Constructor counts cities + colonies. You had 4 (2 cities, 2 colonies) from gen 1. Eric had 1 colony at gen 3, 2 at gen 7, and no city until gen 10.
+   - No award was funded until gen 10, so the first one cost only 8 M€.
+   - Even after Eric's late cities you still won it at the end, 7 vs 6. That's 5 VP for 8 M€, and Eric would have taken 2 for 2nd instead of 5 VP from his own third award.
+   - **Manufacturer** (steel + heat production) was a second option: you had about 9 vs Eric's 5 around gen 9. Sterling Vents (gen 10) then cut your heat production by 2.
+   - Two games in a row you've led an unfunded award most of the game (Manufacturer last game, Constructor this game). **Make "can I fund an award I'm winning?" a gen-3+ habit.**
+3. **Tharsis + Poseidon wants cities and colonies early, and you stopped after gen 1.**
+   - Tharsis gives +1 M€ production for every city on Mars and 3 M€ back when you place one.
+   - A city standard project in gens 2–5 costs 25 − 3 = 22 M€ for +2 M€ production (1 from the city, 1 from Tharsis). It also adds a tile for greenery VP, a Constructor point and Landshaper progress.
+   - Your third city came in gen 10.
+   - Poseidon gives +1 M€ production for every colony anyone builds. A Build Colony standard project (17 M€) gets you that +1, the colony bonus and better trades. You built 2 colonies, both in gen 1.
+   - You played 1, 2, 2, 3 and 1 cards in gens 2–6, so cash was tight. A city or colony standard project is a production play when your corporations pay you for it.
+4. **Cards bought and never played: 7 sold in gen 12.**
+   - You bought 2–3 cards every generation, including 3 in the final one (9 M€), then sold 7 for 7 M€. At 3 M€ to buy and 1 back, that's about 14 M€ lost, roughly half a greenery.
+   - **Rule:** from about gen 9, buy only what you'll play this generation or next. In the final generation, buy only cards you'll play that turn.
+5. **The lowest TR at the table (29 vs Eric's 46).**
+   - Most of your raises came late: oceans in gens 11–12, greeneries in gens 11–12, Venus through Extractor Balloons from gen 6.
+   - Extractor Balloons (21 M€ in gen 6) gives about 1 Venus step per 2 actions. It's a slow way to buy TR mid-game.
+   - In a 4-player game where the tracks finish around gen 12, TR you gain early also counts as income: each TR step is +1 M€ every generation.
+6. **Two delegates in gen 12.** They score nothing after the last generation (Eric's own rule this time).
+
+### The bots this game
+
+They lost to both of you (72 and 64), and the logs show why. Fixed after this game:
+- **The game-length estimate.**
+  - At gens 4–5 the bots believed 18–19 generations were left in a game that ended at gen 12, so they kept building for a long game.
+  - Two causes:
+    - They used the standard track limits. Amazonis Planitia runs to +14 °C, 18% oxygen, 11 oceans and Venus 33%.
+    - They read the slow opening as the pace for the whole game.
+  - Replaying your last four games, the estimate's average error dropped from 3.5 generations to 1.4.
+- **Heat and plants counted as worthless from gen 9.** Because of the wrong limits, the bots thought temperature and oxygen were maxed at +8 °C and 14% while 7 more steps remained. Fixed.
+- **Cards sold to pay for cards they couldn't play.**
+  - Schlit sold 11 cards in gens 4, 5 and 10, including two it had bought that same generation, to "afford" Ancient Shipyards.
+  - That card also needs 3 titanium on top of its price, which Schlit didn't have. 44 cards (mostly Moon) have extra costs like that. The bot now knows about them.
+- **Gen-12 leftovers:** free delegates and a Space Mirrors action that only added production. Passing now outranks both in the final round.
+
+Not fixed yet:
+- **Fred spent 55 M€ on five Power Plant standard projects in gen 1.**
+  - Established Methods (twice, via Double Down) forced four standard projects. Fred picked Power Plant three times, then bought two more by choice.
+  - The energy did feed Physics Complex (12 VP), but Fred's M€ production stayed at 0 until gen 5.
+  - Schlit added three more Power Plants in gens 2–4.
+- **M€ production.** Both bots ended with 7–8 M€ production against your 56 and 26.
+
+---
+
 ## Both of you
-- **Count the milestone race from gen 3.** In all three games a bot took a milestone you were close to (Lobbyist in game 1; Sponsor and Landshaper in game 2; Merchant3 and Lobbyist in game 3, all slots gone by gen 7). The bots now claim milestones the moment they qualify.
-- **Check the unfunded awards around gen 5–8.** Game 3 had an award one of you was winning by a mile (Manufacturer for Katya) that nobody funded.
+- **Count the milestone race from gen 3.** In all four games a bot took a milestone you were close to:
+  - game 1: Lobbyist
+  - game 2: Sponsor and Landshaper
+  - game 3: Merchant3 and Lobbyist
+  - game 4: Landshaper (Katya one greenery short for five gens) and the last slot while Eric was one card short of Sponsor
+  
+  All slots have been gone by gen 7–8 every time. The bots claim milestones the moment they qualify.
+- **Fund the award you're winning early.** In game 3 (Manufacturer) and game 4 (Constructor), Katya led an award for most of the game and nobody funded it. The first award costs 8 M€. Before gen 10, nobody had funded anything.
+- **Count production phases left before buying production.** In a 4-player Amazonis game that ends around gen 12–13:
+  - gen 4 production pays ~8 times
+  - gen 8 production pays ~4 times
+  - gen 11 production pays once
+- **Don't buy cards you won't play.** From about gen 9, buy only for this generation and next.
+- **Nothing in Turmoil scores after the last generation.** Skip delegates in the final generation unless one completes Lobbyist.
 - **Early generations are worth the most.** In this format 1 M€ production is worth ~5–6 M€ in gen 1 and ~0 at the end. A tier-40 card in gens 1–3 costs more than it looks.
+
+### A 30-second check at the start of each generation (gen 3 onward)
+1. **Milestones:** for each open one, how many steps am I from it, and how many steps is the nearest bot? If I'm one card or tile away, do that first this generation.
+2. **Awards:** am I leading an unfunded award by 2 or more where others can't easily catch up? If so, fund it now while it's 8 M€.
+3. **Game end:** how many production phases are left? Use that count before buying any production card.
+4. **Hand:** is anything I'm buying this generation something I won't play before the end?
