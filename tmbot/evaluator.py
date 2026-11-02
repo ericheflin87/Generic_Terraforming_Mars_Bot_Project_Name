@@ -66,6 +66,7 @@ def engine_income(p):
 
 # Game-length tunables, fitted by replaying 5 of Eric's games (Nov 2: mean miss 0.89 gens, overestimates x1.5)
 PACE = dict(grow=0.12, wdiv=6.0, floor=1.0, floor_gen=6, taper=0.0, share=1.0)
+TRADE_FIRST_MIN = 2.0  # net M€ a trade must clear to be taken before ordinary plays
 
 # "Pay trade fee" choices: Pay 9 M€ / Pay 3 energy / Pay 1 floater (use Titan Floating Launch-pad action)...
 _FEE_RE = re.compile(r"^pay (\d+) (m€|megacredits|energy|titanium|floaters?|data|supply chain)(?: resources)?( \(use .*\))?$")
@@ -1151,7 +1152,14 @@ class Brain(v1.Brain):
                 if sub.get("type") == "colony" and sub.get("coloniesModel"):
                     models = sub["coloniesModel"]
             net, _name = col.best_trade(st, models)
-            return self._with_eric(o, net)
+            v = self._with_eric(o, net)
+            if self.level >= 4 and net >= TRADE_FIRST_MIN:
+                # A fleet trades once per generation, so a good trade should go before ordinary
+                # plays. Scored one action at a time, a card play won every turn until the cash
+                # was gone: Katya (Poseidon, se176fbeb9241) never traded in 11 gens with trades
+                # worth +2..+13 M€. Ranks below a milestone claim (1000).
+                return max(v, 400.0 + net)
+            return v
         if "delegate" in t or "send a delegate" in t or "lobby" in t:
             free = ("lobby" in t or "free" in t or "available" in t)
             return self._with_eric(o, _delegate_action_value(st, free))

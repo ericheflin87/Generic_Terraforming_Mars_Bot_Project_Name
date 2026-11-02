@@ -216,7 +216,8 @@ def draft_picks(gdir, color):
     [(gen, pack he was handed, his pick, public table at that moment)].
     The seat that passes to Eric shows his pack (its offer minus its pick); the seat after him is
     later offered that pack minus Eric's pick. Needs the 'offered' field (journals from Nov 2 on)."""
-    rows = [r for r in _journal(gdir) if r.get("phase") == "drafting" and isinstance(r.get("offered"), list)]
+    rows = [r for r in _journal(gdir) if r.get("phase") in ("drafting", "initial_drafting")
+            and isinstance(r.get("offered"), list)]
     out = []
     by_gen = defaultdict(list)
     for r in rows:
@@ -271,6 +272,8 @@ def draft_agreement(game_list=None, level=6):
     misses = []
     for gdir, view, color in game_list:
         for gen, pack, pick, table in draft_picks(gdir, color):
+            if any((all_cards().get(x) or {}).get("type") in ("prelude", "ceo", "corporation") for x in pack):
+                continue  # project-card drafts only; preludes and CEOs are picked by other code
             brain = Brain(level, {}, random.Random(1))
             brain.observe(table_view(view, color, gen, table))
             node = {"type": "card", "title": "Select a card to keep and pass the rest", "min": 1, "max": 1,

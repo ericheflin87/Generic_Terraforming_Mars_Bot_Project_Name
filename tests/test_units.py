@@ -1128,3 +1128,16 @@ if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
             f(); print("ok", k)
+
+
+def test_good_trade_goes_before_card_plays():
+    """se176fbeb9241: Katya never traded; each turn a card play outscored the trade until the cash ran out."""
+    view = _turmoil_view(gen=6, mc=30, mcprod=8, colonies=GOOD_TRADE)
+    b = _brain(view)
+    trade = b.option_value({"type": "option", "title": "Trade with a colony tile"}, {})
+    play = b.option_value({"type": "projectCard", "title": "Play project card", "cards": [
+        {"name": "Sponsors", "calculatedCost": 6}, {"name": "Power Plant", "calculatedCost": 4}]}, {})
+    assert trade > play, (trade, play)
+    # a weak trade (Pallas at 1) does not jump the queue
+    b2 = _brain(_turmoil_view(gen=6, mc=30, mcprod=8))
+    assert b2.option_value({"type": "option", "title": "Trade with a colony tile"}, {}) < 100

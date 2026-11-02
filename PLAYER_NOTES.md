@@ -259,6 +259,72 @@ Head-to-head, new vs old was 4–4. Bot-only games run 16–21 generations, long
 
 Still open: yellow's paid delegates (3 at 5 M€ in gen 11 alone).
 
+## Game se176fbeb9241: 4 players, 11 gens. Eric 114, Blue 70, Schlit 70, Katya 56
+
+Same settings as before, but 4 players: you against three bots (Blue, Schlit, Katya). With four players terraforming, the game ran only 11 generations. The bots' game-length estimate was within about 1 generation from gen 6 on (2.8 at gen 9, true 3; 2.1 at gen 10, true 2).
+
+VP at the end of each generation, and M€ production rebuilt from the log:
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 20 | 21 | 24 | 27 | 34 | 42 | 53 | 70 | 86 | 114 |
+| Blue | 21 | 20 | 22 | 25 | 26 | 33 | 38 | 43 | 51 | 60 | 70 |
+| Schlit | 21 | 22 | 23 | 24 | 27 | 36 | 45 | 51 | 54 | 60 | 70 |
+| Katya | 24 | 23 | 22 | 21 | 21 | 25 | 27 | 34 | 36 | 44 | 56 |
+| M€ prod Eric | 8 | 10 | 13 | 19 | 21 | 23 | 34 | 46 | 47 | 62 | 69 |
+| M€ prod Blue | 0 | 0 | 0 | 1 | 1 | 3 | 4 | 5 | 7 | 10 | 13 |
+| M€ prod Schlit | 2 | 4 | 6 | 5 | 5 | 7 | 13 | 16 | 16 | 16 | 16 |
+| M€ prod Katya | 4 | 5 | 7 | 8 | 8 | 10 | 13 | 16 | 18 | 22 | 22 |
+
+### Eric
+
+Lakefront Resorts + Tharsis Republic (Merger), Helion, Musk. 70 cards played; the three bots played 27, 35 and 28.
+- **Awards: 3 funded, 3 won, 15 VP.** Innovator 63 vs 30, Manufacturer 19 vs 4, Physicist 24 vs 13. You funded them in gens 9–10, once nobody could catch you.
+- **Cities: 25 VP,** from 11 cities, 6 of them in the last two generations, with Standard Technology refunding 3 M€ on each city SP.
+- **Engine:** M€ production 19 by gen 4 and 46 by gen 8. Helion turned 15 heat production into spendable money.
+
+Where the remaining points were:
+
+1. **Landshaper was free for the taking, and nobody claimed it.**
+   - Landshaper needs 1 city, 1 greenery and 1 special tile. You had the Tharsis city from gen 1 and Mining Area (a special tile) from gen 2.
+   - Your first greenery came in gen 9. One Greenery SP (23 M€) any time in gens 3–6 would have made it claimable for 8 M€: 5 VP, plus the greenery's own VP and TR.
+   - Instead, all three slots went in gen 7: your Terran, Schlit's Sponsor and Blue's Lobbyist. A Landshaper claim before gen 7 would have shut out one of the bots. That's 5 VP for you and 5 fewer for them.
+   - Same lesson as the last four games: the bots claim the moment they qualify, so a milestone one cheap action away is worth taking early.
+2. **Idle fleet in the last two generations.**
+   - Sky Docks gave you a second fleet in gen 8. You traded twice in gens 8 and 9, then only once in gens 10 and 11.
+   - You paid trades with 2 energy most of the time, so the fee was almost free. Luna and Io were on your own colonies, so each trade also paid your own bonus.
+3. **About 11 dead cards.**
+   - You sold 7 cards in gen 10 (mid-generation, right before Galilean Waystation) and 4 at the end, after buying 4 cards in gen 10 and 2 in gen 11.
+   - That's roughly 33 M€ spent buying cards that came back as 11 M€. In the last 2–3 generations, buy only what you'll play before the game ends.
+
+### The bots this game
+
+**All three tied or nearly tied with each other, 44 points behind you.** Their M€ production ended at 13–22, against your 74.
+
+- **Katya (Poseidon) never traded in 11 generations.** From gen 6 on its trades were worth +2 to +13 M€, but each turn a card play scored higher, and by the time trading was the best option the money was gone. Trading is use-it-or-lose-it once per generation, and the bot treated it like a card that could wait.
+- **Blue had 0–1 M€ production for the first 5 generations** (Intragen Sanctuary HQ with Power Generation and Valuable Gases: 7 energy production, no money). By gen 5 it held 17 cards with 6 M€, then sold 8 cards to play 2.
+- **Mid-game sells (Blue 8 in gen 5, Schlit 8 in gen 7, Katya 6 in gen 7) all paid for a card played straight after.** That fits your "sell only to achieve something" rule. The real cause is buying more cards than a thin economy can play.
+- Katya's 3 early Power Plants were on purpose: Teslaract turns energy production into plant production (0 to 3 by gen 8).
+
+Fixed after this game:
+- **A good trade now goes before ordinary card plays.** If the best trade clears 2 M€ net, it ranks just below a milestone claim. A test covers it.
+- **Your draft picks are now recovered from the opening draft too.**
+
+Local bench after the trade fix: 3 games, current bot vs the Nov 1 model vs Grok's engine, seats rotated (small sample):
+
+| | Avg VP | Games won | M€ prod gen 10 | M€ prod end | Cards played |
+|---|---|---|---|---|---|
+| Current | 239 | 2 | 16 | 63 | 74 |
+| Nov 1 model | 158 | 1 | 4 | 30 | 65 |
+| Grok | 153 | 0 | 9 | 35 | 60 |
+
+### Your drafting vs the bot's
+
+The bots logged every pack. With you seated between two bots, 14 of your project-card picks are recoverable. In a 4-player game only your picks from 3-card packs show, not your first pick from each fresh pack.
+- **The bot agreed with you on 2 of 14**, worse than picking at random (about 1 in 3).
+- **Your picks follow a plan.** Fueled Generators, Energy Saving, Geothermal Power, Lunar Beam and Electro Catapult all feed the energy you pay trades with. Hackers and Sabotage are take-that cards. Spin-off Department and Supermarkets fit cards you already held.
+- **The bot picked the generically strongest card** (AI Central, Self-replicating Robots, Red Spot Observatory, Topsoil Contract). Its draft score is "value if played right now, minus 45% of the cost, plus a bonus for a fixed list of cards to deny." It never looks at its own hand, its corporation's plan, whether it can meet the requirement soon, or what it passes on.
+
 ---
 
 ## Both of you
