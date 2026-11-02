@@ -8,6 +8,7 @@ from .evaluator import Brain
 from .evaluator_v1 import Brain as BrainV1
 from .evaluator_v2_premeta import Brain as BrainV2Old
 from .evaluator_v2_grok import Brain as BrainV2Grok
+from .evaluator_v2_nov1 import Brain as BrainV2Nov1
 from . import archive as game_archive
 
 
@@ -28,6 +29,43 @@ def _journal_state(policy, view):
         }
     except Exception:
         return {}
+
+
+def _offered_cards(wf):
+    """Card names offered in a card-selection prompt (draft, buy, initial cards), or None.
+    initialCards nests one card prompt per part: {title: [names]}."""
+    try:
+        if wf.get("type") == "card":
+            return [c.get("name") for c in wf.get("cards") or []]
+        if wf.get("type") == "initialCards":
+            return {str(move_text(o.get("title")))[:60]: [c.get("name") for c in o.get("cards") or []]
+                    for o in wf.get("options") or [] if o.get("type") == "card"}
+    except Exception:
+        pass
+    return None
+
+
+_PUBLIC = ("color", "name", "megaCredits", "megacredits", "steel", "titanium", "plants", "energy", "heat",
+           "megaCreditProduction", "megacreditProduction", "steelProduction", "titaniumProduction",
+           "plantProduction", "energyProduction", "heatProduction", "terraformRating", "cardsInHandNbr",
+           "tags", "coloniesCount", "fleetSize", "steelValue", "titaniumValue")
+
+
+def _public_table(view):
+    """Everyone's public state at this moment (what Eric could see too), plus the global tracks."""
+    try:
+        g = view.get("game") or {}
+        mo = g.get("moon") or {}
+        return {
+            "globals": {"temperature": g.get("temperature"), "oxygen": g.get("oxygenLevel"),
+                        "oceans": g.get("oceans"), "venus": g.get("venusScaleLevel"),
+                        "moon": [mo.get("habitatRate"), mo.get("miningRate"), mo.get("logisticRate")]},
+            "players": [dict({k: p.get(k) for k in _PUBLIC if k in p},
+                             tableau=[(c.get("name"), c.get("resources") or 0) for c in p.get("tableau") or []])
+                        for p in view.get("players") or []],
+        }
+    except Exception:
+        return None
 
 
 class GameSession:
@@ -82,7 +120,7 @@ class SeatRunner(threading.Thread):
         session = self.sup.session_for(view["game"].get("spectatorId") or self.base + "|" + view["game"].get("name", ""))
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
-        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok}.get(self.engine, Brain)(self.level, briefing, self.rng)
+        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1}.get(self.engine, Brain)(self.level, briefing, self.rng)
         name = view.get("thisPlayer", {}).get("name", "?")
         idle = 0.2 if not self.client.public else 2.0
         while not self.sup.stopping and not self.stop:
@@ -191,7 +229,7 @@ class SeatRunner(threading.Thread):
                                                  "v": round(float(policy_used.option_value(o, ctx)), 3)})
                     except Exception:
                         top_vals = []
-                    game_archive.append_decision(gid, seat_name, {
+                    rec = {
                         "move": self.moves,
                         "generation": g.get("generation"),
                         "phase": g.get("phase"),
@@ -200,7 +238,15 @@ class SeatRunner(threading.Thread):
                         "top_options": top_vals,
                         "level": self.level,
                         "state": _journal_state(policy_used, view),
-                    })
+                    }
+                    # Card choices: what was offered, and everyone's public state. With both other
+                    # seats being bots, the packs before and after Eric's pick show exactly what he
+                    # drafted from what (tmbot/eric_replay.py learns from it).
+                    offered = _offered_cards(wf)
+                    if offered:
+                        rec["offered"] = offered
+                        rec["table"] = _public_table(view)
+                    game_archive.append_decision(gid, seat_name, rec)
                 except Exception:
                     pass
                 policy.retry = 0

@@ -181,8 +181,9 @@ def test_moon_pace_keeps_gens_left():
     view = _moon_view()
     b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
     assert b.st.moon_left == 21, b.st.moon_left
-    # was ~2.9 before the moon-pace floor; 5p clears ~2.4 Moon steps/gen in practice
-    assert 6 <= b.st.gens_left <= 13, b.st.gens_left
+    # was ~2.9 before the moon-pace floor. The Moon moves at its own pace (~2.4-3.6 steps/gen in 5p)
+    # while Mars has steps left, then gets the whole table's pace (Nov 2 fit): ~5 gens here.
+    assert 4.5 <= b.st.gens_left <= 13, b.st.gens_left
 
 
 def test_buy_with_fat_hand_and_cash():
@@ -300,7 +301,12 @@ def test_moon_cards_valued_when_track_open():
     assert isinstance(v_plain, (int, float))
 
 
-def _turmoil_view(gen=4, mc=2, mcprod=0, energy_prod=3, hand=None, parties=None, ruling="Mars First", dominant="Unity"):
+# A trade worth taking: Luna's marker at 5 pays 13 M€ for a 9 M€ fee
+GOOD_TRADE = [{"name": "Luna", "trackPosition": 5, "colonies": [], "isActive": True}]
+
+
+def _turmoil_view(gen=4, mc=2, mcprod=0, energy_prod=3, hand=None, parties=None, ruling="Mars First", dominant="Unity",
+                  colonies=None):
     """3p Venus+Turmoil long game fixture (Amazonis-like pace)."""
     me = {"color": "yellow", "name": "botGrok", "megacredits": mc, "steel": 1, "titanium": 0,
           "plants": 0, "heat": 1, "energy": 0, "terraformRating": 22,
@@ -337,7 +343,7 @@ def _turmoil_view(gen=4, mc=2, mcprod=0, energy_prod=3, hand=None, parties=None,
                                         "prelude": True, "ceo": True, "corpera": True},
                          "requiresVenusTrackCompletion": True, "solarPhaseOption": True,
                          "twoCorpsVariant": True},
-         "colonies": [{"name": "Pallas", "trackPosition": 1, "colonies": [], "isActive": True}]}
+         "colonies": colonies or [{"name": "Pallas", "trackPosition": 1, "colonies": [], "isActive": True}]}
     return {"game": g, "thisPlayer": me, "players": [me, eric, grok],
             "cardsInHand": hand or []}
 
@@ -345,7 +351,7 @@ def _turmoil_view(gen=4, mc=2, mcprod=0, energy_prod=3, hand=None, parties=None,
 def test_turmoil_paid_delegate_early_weak_economy():
     """Paid 5 M€ delegates must not beat engine plays / pass early when MC prod is thin."""
     from tmbot.evaluator import Brain
-    view = _turmoil_view(gen=4, mc=12, mcprod=0, energy_prod=3)
+    view = _turmoil_view(gen=4, mc=12, mcprod=0, energy_prod=3, colonies=GOOD_TRADE)
     b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
     paid = {"type": "option", "title": "Send a delegate in an area (5 M€)"}
     trade = {"type": "option", "title": "Trade with a colony tile"}
@@ -363,7 +369,7 @@ def test_turmoil_paid_delegate_early_weak_economy():
 
 def test_turmoil_free_lobby_ok_but_below_trade():
     from tmbot.evaluator import Brain
-    view = _turmoil_view(gen=4, mc=10, mcprod=0)
+    view = _turmoil_view(gen=4, mc=10, mcprod=0, colonies=GOOD_TRADE)
     b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
     free = b.option_value({"type": "option", "title": "Send a delegate in an area (from lobby)"}, {})
     trade = b.option_value({"type": "option", "title": "Trade with a colony tile"}, {})
@@ -463,7 +469,7 @@ def test_eric_style_blends_into_option_value():
     """Eric prior should move trade/play relative to a no-model baseline directionally."""
     from tmbot.evaluator import Brain
     from tmbot import eric_style as eric
-    view = _turmoil_view(gen=3, mc=25, mcprod=2, energy_prod=2)
+    view = _turmoil_view(gen=3, mc=25, mcprod=2, energy_prod=2, colonies=GOOD_TRADE)
     b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
     trade = {"type": "option", "title": "Trade with a colony tile"}
     pas = {"type": "option", "title": "Pass for this generation"}
@@ -683,6 +689,8 @@ def test_utopia_invest_never_cuts_mc_prod_early():
         assert acts.or_option_value("Decrease M€ production", b.st) < (0 if gen <= 3 else 0.5), gen
         if gen <= 3:
             assert acts.action_value("Utopia Invest", b.st) < 0, gen
+        if gen == 1:
+            # by gen 3 its best choice is giving up 1 heat production (worth little), about even with passing
             opt = {"type": "or", "title": "Perform an action from a played card", "cards": [{"name": "Utopia Invest"}]}
             assert b.option_value(opt, {}) < b.option_value({"type": "option", "title": "Pass for this generation"}, {})
 
@@ -954,6 +962,167 @@ def test_amazonis_tracks_are_longer():
     assert (b.st.temp_left, b.st.oxy_left, b.st.ocean_left) == (3, 4, 2)
     assert not b.st.final_round and b.st.gens_left > 1.0
     assert b.st.prod_value("heat", 1) > 0
+
+
+# Every colony the server can deal (src/common/colonies/ColonyName.ts). If the server adds one, add it
+# here and to data/colonies.json; test_every_server_colony_is_priced reads the server list when present.
+SERVER_COLONIES = ["Callisto", "Ceres", "Enceladus", "Europa", "Ganymede", "Io", "Luna", "Miranda", "Pluto",
+                   "Titan", "Triton", "Iapetus", "Mercury", "Hygiea", "Titania", "Venus", "Leavitt", "Pallas",
+                   "Deimos", "Terra", "Kuiper", "Leavitt II", "Iapetus II"]
+
+
+def test_every_server_colony_is_priced():
+    """Eric: price all the colonies, not just the ones in this game."""
+    import math, os, re
+    from tmbot import colonies as col
+    names = list(SERVER_COLONIES)
+    src = "C:/tmsrc/src/common/colonies/ColonyName.ts"
+    if os.path.exists(src):
+        names = re.findall(r"=\s*'([^']+)'", open(src, encoding="utf-8").read())
+        assert sorted(names) == sorted(SERVER_COLONIES), set(names) ^ set(SERVER_COLONIES)
+    for n in names:
+        assert n in col.data(), n
+        c = col.data()[n]
+        for part in ("build", "trade", "colony"):
+            assert 0 <= c[part]["type"] < len(col.BENEFITS), (n, part)
+    models = [{"name": n, "trackPosition": 1, "colonies": [], "isActive": True} for n in names]
+    v = _turmoil_view(gen=5, mc=30, mcprod=5, colonies=models)
+    v["thisPlayer"]["tableau"] = [{"name": "Birds", "resources": 1}, {"name": "Tardigrades", "resources": 2},
+                                  {"name": "Titan Floating Launch-pad", "resources": 1}]
+    b = _brain(v)
+    for m in models:
+        for pos in range(7):
+            x = col.trade_gain(b.st, m, position=pos)
+            assert isinstance(x, float) or isinstance(x, int), (m["name"], pos, x)
+            assert math.isfinite(x), (m["name"], pos)
+        assert math.isfinite(col.build_value(b.st, m)), m["name"]
+        assert math.isfinite(col.colony_bonus_value(b.st, m["name"])), m["name"]
+    # tracks pay more further up, for every tile whose trade is a plain quantity
+    for n in names:
+        q = col.data()[n]["trade"].get("quantity")
+        r = col.data()[n]["trade"].get("resource")
+        if isinstance(q, list) and not isinstance(r, list) and q[-1] > q[0]:
+            m = {"name": n, "trackPosition": 1, "colonies": [], "isActive": True}
+            assert col.trade_gain(b.st, m, False, 6) >= col.trade_gain(b.st, m, False, 0), n
+
+
+def test_iapetus_low_track_trade_is_not_taken():
+    """Game sf9935008c881: Schlit paid 9 M€ five times to trade with Iapetus at a track position
+    that gives 0 TR, feeding Katya's colony bonus each time."""
+    low = [{"name": "Iapetus", "trackPosition": 1, "colonies": ["red"], "isActive": True}]
+    b = _brain(_turmoil_view(gen=4, mc=30, mcprod=5, colonies=low))
+    trade = b.option_value({"type": "option", "title": "Trade with a colony tile"}, {})
+    pas = b.option_value({"type": "option", "title": "Pass for this generation"}, {})
+    assert trade < 0 and trade < pas, (trade, pas)
+
+
+def test_trade_picks_the_best_tile():
+    from tmbot import colonies as col
+    tiles = [{"name": "Iapetus", "trackPosition": 1, "colonies": ["red"], "isActive": True},
+             {"name": "Io", "trackPosition": 1, "colonies": ["red"], "isActive": True},
+             {"name": "Luna", "trackPosition": 3, "colonies": ["yellow"], "isActive": True}]
+    b = _brain(_turmoil_view(gen=4, mc=30, mcprod=5, colonies=tiles))
+    names = [t["name"] for t in tiles]
+    assert col.choose_colony(b.st, names, "Select colony tile for trade") == "Luna"
+    trade = b.option_value({"type": "option", "title": "Trade with a colony tile"}, {})
+    assert trade > 0, trade  # Luna@3: 7 M€ + our 2 M€ colony bonus for a 9 M€ fee... with money_weight < 1
+    # building: a tile we don't own yet, with a bonus that pays when others trade
+    build = col.choose_colony(b.st, ["Iapetus", "Io"], "Select where to build a colony")
+    assert build in ("Iapetus", "Io")
+
+
+def test_trade_fee_pays_with_spare_energy():
+    """With 3 spare energy (no energy-eating cards), pay the fee in energy, not 9 M€."""
+    b = _brain(_turmoil_view(gen=4, mc=30, mcprod=5, energy_prod=0, colonies=GOOD_TRADE))
+    b.st.me["energy"] = 3
+    e = b.option_value({"type": "option", "title": "Pay 3 energy"}, {})
+    m = b.option_value({"type": "option", "title": "Pay 9 M€"}, {})
+    assert e > m, (e, m)
+    assert b.option_value({"type": "option", "title": "Pay 10 M€ to increase your influence"}, {}) is not None
+
+
+def test_helion_values_heat_as_money():
+    from tmbot import colonies as col
+    b = _brain(_turmoil_view(gen=4, mc=30, mcprod=5))
+    plain = col.stock_unit(b.st, "heat")
+    b.st.me["tableau"] = [{"name": "Helion"}]
+    assert col.stock_unit(b.st, "heat") == 1.0 > plain
+
+
+
+def test_gens_left_no_jump_after_one_slow_generation():
+    """sf9935008c881: at gen 8 the estimate jumped from 8 to 16 generations left after a 1-step gen 7,
+    and it overestimated the end by 2 gens at gens 10-14 (5 Moon steps went in the last generation)."""
+    import copy, glob, json, os
+    from tmbot.evaluator import Brain
+    arch = os.path.join(os.path.dirname(__file__), "..", "archives", "sf9935008c881")
+    fs = sorted(glob.glob(os.path.join(arch, "final_*.json")))
+    if not fs:
+        return
+    base = json.load(open(fs[0], encoding="utf-8"))
+    per = base["game"]["globalsPerGeneration"]
+    b = Brain(6, {}, random.Random(1))
+    est = {}
+    for gen in range(1, len(per) + 1):
+        v = copy.deepcopy(base); g = v["game"]
+        g.update(generation=gen, isTerraformed=False, phase="action")
+        src = per[gen - 2] if gen > 1 else {"temperature": -30, "oxygen": 0, "oceans": 0, "venus": 0,
+                                            "moon-habitat": 0, "moon-mining": 0, "moon-logistic": 0}
+        g["temperature"], g["oxygenLevel"], g["oceans"], g["venusScaleLevel"] = (
+            src["temperature"], src["oxygen"], src["oceans"], src["venus"])
+        g["moon"].update(habitatRate=src["moon-habitat"], miningRate=src["moon-mining"], logisticRate=src["moon-logistic"])
+        b.observe(v)
+        est[gen] = b.st.gens_left
+    assert est[8] <= est[7] + 0.5, est
+    for gen in range(10, 15):
+        assert abs(est[gen] - (15 - gen)) <= 1.0, (gen, est[gen])
+
+
+def test_eric_draft_pick_recovered_from_both_bot_seats():
+    """Eric between two bots: the seat before him shows his pack, the seat after him shows what he
+    passed on. The difference is his pick."""
+    import json, tempfile
+    from tmbot import eric_replay as er
+    d = tempfile.mkdtemp()
+    to = lambda c: str({"data": [{"type": 2, "value": c}], "message": "Select a card to keep and pass the rest to ${0}"})
+    tab = {"globals": {"temperature": -20}, "players": [{"color": "green", "name": "Eric", "tableau": [["Splice", 0]]}]}
+    rows = [
+        {"generation": 2, "phase": "drafting", "prompt": to("green"), "offered": ["A", "B", "C", "D"],
+         "response": {"type": "card", "cards": ["A"]}, "table": tab, "seat": "Katya"},
+        {"generation": 2, "phase": "drafting", "prompt": to("red"), "offered": ["W", "X", "Y", "Z"],
+         "response": {"type": "card", "cards": ["W"]}, "seat": "Schlit"},
+        {"generation": 2, "phase": "drafting", "prompt": to("red"), "offered": ["B", "D"],
+         "response": {"type": "card", "cards": ["B"]}, "seat": "Schlit"},
+    ]
+    with open(d + "/decision_journal.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    picks = er.draft_picks(d, "green")
+    assert [(g, sorted(p), k) for g, p, k, _t in picks] == [(2, ["B", "C", "D"], "C")], picks
+    view = _turmoil_view(gen=2)
+    view["players"][0]["color"] = "green"
+    v = er.table_view(view, "green", 2, tab)
+    assert v["thisPlayer"]["color"] == "green" and v["game"]["temperature"] == -20
+    assert v["thisPlayer"]["tableau"] == [{"name": "Splice", "resources": 0}]
+
+
+def test_greenery_values_city_adjacency_like_eric():
+    """Eric rings his cities with greeneries; a greenery next to our city is worth 1 VP more, next to
+    an opponent's city it gifts them a VP. Once oxygen is maxed this is most of a greenery's value."""
+    from tmbot.evaluator import greenery_city_vp
+    v = _turmoil_view(gen=10, mc=40, mcprod=10)
+    b = _brain(v)
+    assert greenery_city_vp(b.st) == 0
+    v["game"]["spaces"][5].update(tileType=2, color="yellow")   # our city at A5 -> A4/A6 open
+    v["game"]["spaces"][20].update(tileType=2, color="red")     # opponent city elsewhere
+    b = _brain(v)
+    assert greenery_city_vp(b.st) == 1.0
+    g_own = b.project_net({"name": "Greenery", "calculatedCost": 23, "standardProjectCanPayWith": {}}, {})
+    v["game"]["spaces"][5].update(color="red")
+    b = _brain(v)
+    g_none = b.project_net({"name": "Greenery", "calculatedCost": 23, "standardProjectCanPayWith": {}}, {})
+    assert g_own > g_none + 1, (g_own, g_none)
+
 
 if __name__ == "__main__":
     for k, f in list(globals().items()):

@@ -196,7 +196,10 @@ def build(node, policy, ctx):
     if t == "party":
         return {"type": "party", "partyName": policy.choose(node["parties"], ctx)}
     if t == "colony":
-        return {"type": "colony", "colonyName": policy.choose([c["name"] for c in node["coloniesModel"]], ctx)}
+        names = [c["name"] for c in node["coloniesModel"]]
+        if hasattr(policy, "choose_colony"):
+            return {"type": "colony", "colonyName": policy.choose_colony(names, node, ctx)}
+        return {"type": "colony", "colonyName": policy.choose(names, ctx)}
     if t == "amount":
         return {"type": "amount", "amount": policy.choose_amount(node, ctx)}
     if t == "productionToLose":

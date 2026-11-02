@@ -760,5 +760,39 @@
       "quantity": 1
     },
     "shouldIncreaseTrack": "yes"
+  },
+  {
+    "module": "pathfinders",
+    "name": "Leavitt II",
+    "build": {
+      "description": "Gain 2 science tags and 1 clone tag",
+      "type": 21,
+      "quantity": [
+        1,
+        1,
+        1
+      ]
+    },
+    "trade": {
+      "description": "Raise any planetary track n steps",
+      "type": 22,
+      "quantity": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4
+      ]
+    },
+    "colony": {
+      "description": "Gain 2 M€",
+      "type": 9,
+      "quantity": 2,
+      "resource": "megacredits"
+    },
+    "shouldIncreaseTrack": "yes",
+    "expansion": "pathfinders"
   }
 ]

@@ -214,70 +214,223 @@
           "tr": 35
         }
       ]
+    },
+    {
+      "id": "g175cf89da229",
+      "eric": "green",
+      "katya": "red",
+      "max_gen": 13,
+      "players": [
+        {
+          "name": "Schlit",
+          "color": "yellow",
+          "vp": 75,
+          "tr": 26
+        },
+        {
+          "name": "Katya",
+          "color": "red",
+          "vp": 111,
+          "tr": 34
+        },
+        {
+          "name": "Fred",
+          "color": "blue",
+          "vp": 63,
+          "tr": 23
+        },
+        {
+          "name": "Eric",
+          "color": "green",
+          "vp": 154,
+          "tr": 46
+        }
+      ]
+    },
+    {
+      "id": "g3b5c7b95b9f0",
+      "eric": "green",
+      "katya": null,
+      "max_gen": 14,
+      "players": [
+        {
+          "name": "Schlit",
+          "color": "yellow",
+          "vp": 67,
+          "tr": 49
+        },
+        {
+          "name": "Katya",
+          "color": "red",
+          "vp": 114,
+          "tr": 40
+        },
+        {
+          "name": "Eric",
+          "color": "green",
+          "vp": 218,
+          "tr": 41
+        }
+      ]
+    },
+    {
+      "id": "ga16539d8f440",
+      "eric": "green",
+      "katya": "red",
+      "max_gen": 12,
+      "players": [
+        {
+          "name": "Fred",
+          "color": "blue",
+          "vp": 72,
+          "tr": 37
+        },
+        {
+          "name": "Katya",
+          "color": "red",
+          "vp": 87,
+          "tr": 29
+        },
+        {
+          "name": "Eric",
+          "color": "green",
+          "vp": 129,
+          "tr": 46
+        },
+        {
+          "name": "Schlit",
+          "color": "yellow",
+          "vp": 64,
+          "tr": 30
+        }
+      ]
+    },
+    {
+      "id": "ga53f06603645",
+      "eric": "blue",
+      "katya": "red",
+      "max_gen": 13,
+      "players": [
+        {
+          "name": "Eric",
+          "color": "blue",
+          "vp": 149,
+          "tr": 47
+        },
+        {
+          "name": "Katya",
+          "color": "red",
+          "vp": 107,
+          "tr": 50
+        },
+        {
+          "name": "Schlit",
+          "color": "yellow",
+          "vp": 72,
+          "tr": 27
+        },
+        {
+          "name": "Dumas",
+          "color": "green",
+          "vp": 80,
+          "tr": 23
+        }
+      ]
+    },
+    {
+      "id": "gf8ae1e2154de",
+      "eric": "blue",
+      "katya": null,
+      "max_gen": 16,
+      "players": [
+        {
+          "name": "Eric",
+          "color": "blue",
+          "vp": 247,
+          "tr": 51
+        },
+        {
+          "name": "Gary",
+          "color": "red",
+          "vp": 118,
+          "tr": 23
+        },
+        {
+          "name": "Schlit",
+          "color": "yellow",
+          "vp": 82,
+          "tr": 31
+        }
+      ]
     }
   ],
-  "eric_actions_parsed": 1636,
-  "katya_actions_parsed": 478,
+  "eric_actions_parsed": 3155,
+  "katya_actions_parsed": 992,
   "phase_profiles": {
     "early": {
       "kind_rates": {
-        "play_card": 0.3816,
-        "card_action": 0.1484,
-        "draw_cards": 0.106,
-        "delegate": 0.106,
-        "pass": 0.0919,
-        "buy_cards": 0.0742,
-        "build_colony": 0.0389,
-        "trade": 0.0247,
-        "standard_project": 0.0212,
-        "standard_action": 0.0035,
-        "milestone": 0.0035
+        "play_card": 0.3755,
+        "card_action": 0.1321,
+        "delegate": 0.1075,
+        "pass": 0.0962,
+        "draw_cards": 0.0925,
+        "buy_cards": 0.0811,
+        "build_colony": 0.0415,
+        "trade": 0.0358,
+        "standard_project": 0.0283,
+        "milestone": 0.0057,
+        "standard_action": 0.0038
       },
       "kind_counts": {
-        "play_card": 108,
-        "card_action": 42,
-        "draw_cards": 30,
-        "build_colony": 11,
-        "delegate": 30,
-        "pass": 26,
-        "buy_cards": 21,
-        "trade": 7,
-        "standard_project": 6,
-        "standard_action": 1,
-        "milestone": 1
+        "play_card": 199,
+        "card_action": 70,
+        "draw_cards": 49,
+        "build_colony": 22,
+        "delegate": 57,
+        "pass": 51,
+        "buy_cards": 43,
+        "trade": 19,
+        "standard_project": 15,
+        "standard_action": 2,
+        "milestone": 3
       },
       "tag_rates": {
-        "space": 0.2368,
-        "building": 0.2018,
-        "earth": 0.1316,
-        "science": 0.1228,
-        "venus": 0.0702,
-        "power": 0.0702,
-        "wild": 0.0351,
-        "jovian": 0.0351,
-        "moon": 0.0351,
-        "microbe": 0.0263,
-        "city": 0.0263,
-        "plant": 0.0088
+        "space": 0.212,
+        "building": 0.1935,
+        "science": 0.1382,
+        "earth": 0.1336,
+        "power": 0.0922,
+        "venus": 0.0599,
+        "moon": 0.0507,
+        "microbe": 0.0461,
+        "jovian": 0.0323,
+        "wild": 0.0184,
+        "city": 0.0184,
+        "plant": 0.0046
       },
       "sp_rates": {
-        "Build Colony": 0.6667,
-        "Power Plant:SP": 0.3333
+        "Build Colony": 0.4667,
+        "Power Plant:SP": 0.4667,
+        "City": 0.0667
       },
-      "avg_buy_count": 2.571,
-      "buy_samples": 21,
-      "passes": 26,
-      "delegates": 30,
-      "trades": 7,
-      "colonies_built": 11,
+      "avg_buy_count": 2.651,
+      "buy_samples": 43,
+      "passes": 51,
+      "delegates": 57,
+      "trades": 19,
+      "colonies_built": 22,
       "sell_patents": 0,
       "top_cards": [
         [
           "Merger",
-          6
+          12
         ],
         [
           "Restricted Area",
+          3
+        ],
+        [
+          "Sponsored Academies",
           3
         ],
         [
@@ -285,8 +438,16 @@
           3
         ],
         [
+          "Business Empire",
+          3
+        ],
+        [
           "Faraday",
           3
+        ],
+        [
+          "Lakefront Resorts",
+          2
         ],
         [
           "Lowell",
@@ -297,7 +458,7 @@
           2
         ],
         [
-          "Sponsored Academies",
+          "Titanium Mine",
           2
         ],
         [
@@ -305,140 +466,151 @@
           2
         ],
         [
+          "Junk Ventures",
+          2
+        ],
+        [
+          "Earth Catapult",
+          2
+        ],
+        [
+          "Natural Preserve",
+          2
+        ],
+        [
           "Giant Space Mirror",
           2
         ],
         [
-          "Lakefront Resorts",
-          1
+          "Space Port Colony",
+          2
         ],
         [
-          "Space Lanes",
-          1
+          "Power Grid",
+          2
         ],
         [
-          "Morning Star Inc.",
-          1
+          "Valley Trust",
+          2
         ],
         [
-          "Stefan",
-          1
+          "Darkside Meteor Bombardment",
+          2
         ],
         [
-          "Trading Colony",
-          1
+          "Heliostat Mirror Array",
+          2
         ],
         [
-          "Mining Expedition",
-          1
+          "Copernicus Solar Arrays",
+          2
         ],
         [
-          "Titanium Mine",
-          1
+          "Rim Freighters",
+          2
         ],
         [
-          "Rotator Impacts",
-          1
+          "Space Station",
+          2
         ],
         [
-          "Power Plant",
-          1
+          "Poseidon",
+          2
         ],
         [
-          "Venus Governor",
-          1
-        ],
-        [
-          "Floating Habs",
-          1
-        ],
-        [
-          "Thermophiles",
-          1
-        ],
-        [
-          "Energy Market",
-          1
-        ],
-        [
-          "House Printing",
-          1
-        ],
-        [
-          "Junk Ventures",
-          1
-        ],
-        [
-          "Research Network",
-          1
+          "Advanced Alloys",
+          2
         ]
       ],
-      "actions_in_phase": 283
+      "actions_in_phase": 530
     },
     "mid": {
       "kind_rates": {
-        "play_card": 0.2898,
-        "card_action": 0.2522,
-        "delegate": 0.104,
-        "draw_cards": 0.0929,
-        "buy_cards": 0.0642,
-        "trade": 0.0597,
-        "pass": 0.0575,
-        "build_colony": 0.0221,
-        "standard_action": 0.0199,
-        "milestone": 0.0177,
-        "standard_project": 0.0133,
-        "sell_patents": 0.0044,
-        "award": 0.0022
+        "play_card": 0.2969,
+        "card_action": 0.2433,
+        "draw_cards": 0.0993,
+        "delegate": 0.096,
+        "trade": 0.0647,
+        "buy_cards": 0.0625,
+        "pass": 0.0536,
+        "standard_action": 0.0257,
+        "build_colony": 0.019,
+        "standard_project": 0.019,
+        "milestone": 0.0123,
+        "sell_patents": 0.0045,
+        "award": 0.0033
       },
       "kind_counts": {
-        "buy_cards": 29,
-        "card_action": 114,
-        "draw_cards": 42,
-        "play_card": 131,
-        "pass": 26,
-        "trade": 27,
-        "delegate": 47,
-        "build_colony": 10,
-        "standard_action": 9,
-        "milestone": 8,
-        "award": 1,
-        "standard_project": 6,
-        "sell_patents": 2
+        "buy_cards": 56,
+        "card_action": 218,
+        "draw_cards": 89,
+        "play_card": 266,
+        "pass": 48,
+        "trade": 58,
+        "delegate": 86,
+        "build_colony": 17,
+        "standard_action": 23,
+        "milestone": 11,
+        "award": 3,
+        "standard_project": 17,
+        "sell_patents": 4
       },
       "tag_rates": {
-        "space": 0.2768,
-        "building": 0.1638,
-        "earth": 0.1299,
-        "science": 0.1017,
-        "venus": 0.096,
-        "power": 0.0508,
-        "microbe": 0.0508,
-        "jovian": 0.0452,
-        "plant": 0.0339,
-        "city": 0.0282,
-        "animal": 0.0226
+        "space": 0.2201,
+        "building": 0.1699,
+        "earth": 0.1198,
+        "science": 0.1086,
+        "venus": 0.1003,
+        "power": 0.0501,
+        "microbe": 0.0474,
+        "moon": 0.0418,
+        "jovian": 0.039,
+        "city": 0.039,
+        "plant": 0.0334,
+        "animal": 0.0251,
+        "wild": 0.0056
       },
       "sp_rates": {
-        "Build Colony": 0.5,
-        "Sell Patents": 0.3333,
-        "City": 0.1667
+        "Build Colony": 0.4118,
+        "City": 0.2941,
+        "Sell Patents": 0.2353,
+        "Power Plant:SP": 0.0588
       },
-      "avg_buy_count": 2.828,
-      "buy_samples": 29,
-      "passes": 26,
-      "delegates": 47,
-      "trades": 27,
-      "colonies_built": 10,
-      "sell_patents": 2,
+      "avg_buy_count": 2.911,
+      "buy_samples": 56,
+      "passes": 48,
+      "delegates": 86,
+      "trades": 58,
+      "colonies_built": 17,
+      "sell_patents": 4,
       "top_cards": [
         [
           "Satellites",
+          4
+        ],
+        [
+          "Development Center",
+          4
+        ],
+        [
+          "Ishtar Mining",
           3
         ],
         [
           "GHG Import From Venus",
           3
+        ],
+        [
+          "Research Colony",
+          3
+        ],
+        [
+          "Bribed Committee",
+          3
+        ],
+        [
+          "Martian Media Center",
+          2
         ],
         [
           "Earth Elevator",
@@ -457,7 +629,27 @@
           2
         ],
         [
+          "Colonial Representation",
+          2
+        ],
+        [
+          "Corroder Suits",
+          2
+        ],
+        [
+          "Solarnet",
+          2
+        ],
+        [
+          "Mars Nomads",
+          2
+        ],
+        [
           "Venus Governor",
+          2
+        ],
+        [
+          "Orbital Cleanup",
           2
         ],
         [
@@ -469,141 +661,163 @@
           2
         ],
         [
+          "Nuclear Zone",
+          2
+        ],
+        [
+          "Cultural Metropolis",
+          2
+        ],
+        [
           "Tectonic Stress Power",
+          2
+        ],
+        [
+          "Lunar Mining",
+          2
+        ],
+        [
+          "Miranda Resort",
           2
         ],
         [
           "Space Port",
           2
-        ],
-        [
-          "Research Colony",
-          2
-        ],
-        [
-          "Sterling Vents",
-          2
-        ],
-        [
-          "Development Center",
-          2
-        ],
-        [
-          "Bribed Committee",
-          2
-        ],
-        [
-          "Tropical Resort",
-          2
-        ],
-        [
-          "Power Supply Consortium",
-          1
-        ],
-        [
-          "Sabotage",
-          1
-        ],
-        [
-          "Jupiter Floating Station",
-          1
-        ],
-        [
-          "Mining Quota",
-          1
-        ],
-        [
-          "Ishtar Mining",
-          1
-        ],
-        [
-          "Trade Envoys",
-          1
-        ],
-        [
-          "Martian Media Center",
-          1
-        ],
-        [
-          "Hackers",
-          1
-        ],
-        [
-          "Spin-off Department",
-          1
         ]
       ],
-      "actions_in_phase": 452
+      "actions_in_phase": 896
     },
     "late": {
       "kind_rates": {
-        "card_action": 0.3208,
-        "play_card": 0.2919,
-        "draw_cards": 0.1199,
-        "standard_project": 0.0655,
-        "trade": 0.0466,
-        "delegate": 0.0466,
-        "standard_action": 0.0366,
-        "buy_cards": 0.0311,
-        "pass": 0.0244,
-        "sell_patents": 0.0078,
-        "build_colony": 0.0067,
-        "award": 0.0022
+        "card_action": 0.3198,
+        "play_card": 0.2759,
+        "draw_cards": 0.1191,
+        "standard_project": 0.0706,
+        "delegate": 0.0503,
+        "trade": 0.0434,
+        "buy_cards": 0.0382,
+        "standard_action": 0.0364,
+        "pass": 0.0249,
+        "sell_patents": 0.0087,
+        "award": 0.0081,
+        "build_colony": 0.0046
       },
       "kind_counts": {
-        "buy_cards": 28,
-        "trade": 42,
-        "play_card": 263,
-        "build_colony": 6,
-        "card_action": 289,
-        "draw_cards": 108,
-        "pass": 22,
-        "standard_action": 33,
-        "delegate": 42,
-        "sell_patents": 7,
-        "standard_project": 59,
-        "award": 2
+        "buy_cards": 66,
+        "trade": 75,
+        "play_card": 477,
+        "build_colony": 8,
+        "card_action": 553,
+        "draw_cards": 206,
+        "pass": 43,
+        "standard_action": 63,
+        "delegate": 87,
+        "sell_patents": 15,
+        "standard_project": 122,
+        "award": 14
       },
       "tag_rates": {
-        "building": 0.188,
-        "space": 0.1795,
-        "science": 0.1425,
-        "venus": 0.094,
-        "earth": 0.0826,
-        "power": 0.0627,
-        "city": 0.0627,
-        "plant": 0.0484,
-        "microbe": 0.0484,
-        "animal": 0.0456,
-        "jovian": 0.0342,
-        "moon": 0.0085,
-        "wild": 0.0028
+        "building": 0.1788,
+        "space": 0.1693,
+        "science": 0.1282,
+        "venus": 0.0791,
+        "earth": 0.0744,
+        "plant": 0.068,
+        "city": 0.0633,
+        "moon": 0.0585,
+        "animal": 0.0491,
+        "power": 0.0459,
+        "microbe": 0.0443,
+        "jovian": 0.0396,
+        "wild": 0.0016
       },
       "sp_rates": {
-        "Greenery": 0.4237,
-        "City": 0.322,
-        "Air Scrapping": 0.1186,
-        "Sell Patents": 0.1017,
-        "Asteroid:SP": 0.0339
+        "City": 0.3689,
+        "Greenery": 0.3525,
+        "Sell Patents": 0.1148,
+        "Air Scrapping": 0.082,
+        "Aquifer": 0.041,
+        "Lunar Habitat": 0.0246,
+        "Asteroid:SP": 0.0164
       },
-      "avg_buy_count": 2.929,
-      "buy_samples": 28,
-      "passes": 22,
-      "delegates": 42,
-      "trades": 42,
-      "colonies_built": 6,
-      "sell_patents": 7,
+      "avg_buy_count": 2.652,
+      "buy_samples": 66,
+      "passes": 43,
+      "delegates": 87,
+      "trades": 75,
+      "colonies_built": 8,
+      "sell_patents": 15,
       "top_cards": [
+        [
+          "Quantum Extractor",
+          5
+        ],
+        [
+          "Productive Outpost",
+          5
+        ],
+        [
+          "Technology Demonstration",
+          5
+        ],
         [
           "Lava Tube Settlement",
           4
+        ],
+        [
+          "Air Raid",
+          4
+        ],
+        [
+          "Toll Station",
+          4
+        ],
+        [
+          "Venusian Animals",
+          4
+        ],
+        [
+          "Quantum Communications",
+          4
+        ],
+        [
+          "Ecological Zone",
+          4
+        ],
+        [
+          "WG Project",
+          3
         ],
         [
           "Carbon Nanosystems",
           3
         ],
         [
-          "Quantum Extractor",
+          "Astra Mechanica",
+          3
+        ],
+        [
+          "Space Port",
+          3
+        ],
+        [
+          "Strip Mine",
+          3
+        ],
+        [
+          "Venus Allies",
+          3
+        ],
+        [
+          "Event Analysts",
+          3
+        ],
+        [
+          "Immigrant City",
+          3
+        ],
+        [
+          "Advanced Ecosystems",
           3
         ],
         [
@@ -611,144 +825,84 @@
           3
         ],
         [
+          "Birds",
+          3
+        ],
+        [
           "New Holland",
           3
         ],
         [
-          "Technology Demonstration",
+          "Jovian Lanterns",
           3
         ],
         [
-          "Standard Technology",
+          "Titan Air-scrapping",
           3
         ],
         [
-          "WG Project",
-          2
+          "Research",
+          3
         ],
         [
-          "Magnetic Shield",
-          2
-        ],
-        [
-          "Astra Mechanica",
-          2
-        ],
-        [
-          "Sabotage",
-          2
-        ],
-        [
-          "Development Center",
-          2
-        ],
-        [
-          "Strip Mine",
-          2
-        ],
-        [
-          "Corona Extractor",
-          2
-        ],
-        [
-          "Maxwell Base",
-          2
-        ],
-        [
-          "Venus Allies",
-          2
-        ],
-        [
-          "Red Spot Observatory",
-          2
-        ],
-        [
-          "Event Analysts",
-          2
-        ],
-        [
-          "Immigrant City",
-          2
-        ],
-        [
-          "Productive Outpost",
-          2
-        ],
-        [
-          "Air Raid",
-          2
-        ],
-        [
-          "Ecology Research",
-          2
-        ],
-        [
-          "Unexpected Application",
-          2
-        ],
-        [
-          "Media Archives",
-          2
-        ],
-        [
-          "Birds",
-          2
+          "Community Services",
+          3
         ]
       ],
-      "actions_in_phase": 901
+      "actions_in_phase": 1729
     }
   },
   "prior_by_phase": {
     "early": {
-      "play_card": 0.4558,
-      "trade": 0.0247,
-      "build_colony": 0.0389,
-      "standard_project": 0.0212,
-      "delegate": 0.106,
+      "play_card": 0.44155,
+      "trade": 0.0358,
+      "build_colony": 0.0415,
+      "standard_project": 0.0283,
+      "delegate": 0.1075,
       "sell_patents": 0,
-      "pass": 0.0919,
-      "milestone": 0.0035,
+      "pass": 0.0962,
+      "milestone": 0.0057,
       "award": 0,
       "ceo": 0,
-      "buy_cards": 0.0742,
-      "card_action": 0.1484,
-      "standard_action": 0.0035
+      "buy_cards": 0.0811,
+      "card_action": 0.1321,
+      "standard_action": 0.0038
     },
     "mid": {
-      "play_card": 0.4159,
-      "trade": 0.0597,
-      "build_colony": 0.0221,
-      "standard_project": 0.0133,
-      "delegate": 0.104,
-      "sell_patents": 0.0044,
-      "pass": 0.0575,
-      "milestone": 0.0177,
-      "award": 0.0022,
+      "play_card": 0.41855,
+      "trade": 0.0647,
+      "build_colony": 0.019,
+      "standard_project": 0.019,
+      "delegate": 0.096,
+      "sell_patents": 0.0045,
+      "pass": 0.0536,
+      "milestone": 0.0123,
+      "award": 0.0033,
       "ceo": 0,
-      "buy_cards": 0.0642,
-      "card_action": 0.2522,
-      "standard_action": 0.0199
+      "buy_cards": 0.0625,
+      "card_action": 0.2433,
+      "standard_action": 0.0257
     },
     "late": {
-      "play_card": 0.4523,
-      "trade": 0.0466,
-      "build_colony": 0.0067,
-      "standard_project": 0.0655,
-      "delegate": 0.0466,
-      "sell_patents": 0.0078,
-      "pass": 0.0244,
+      "play_card": 0.43579999999999997,
+      "trade": 0.0434,
+      "build_colony": 0.0046,
+      "standard_project": 0.0706,
+      "delegate": 0.0503,
+      "sell_patents": 0.0087,
+      "pass": 0.0249,
       "milestone": 0,
-      "award": 0.0022,
+      "award": 0.0081,
       "ceo": 0,
-      "buy_cards": 0.0311,
-      "card_action": 0.3208,
-      "standard_action": 0.0366
+      "buy_cards": 0.0382,
+      "card_action": 0.3198,
+      "standard_action": 0.0364
     }
   },
   "engine_to_vp_switch_frac_mean": 0.756,
   "engine_to_vp_switch_fracs": [
-    0.7272727272727273,
-    0.7857142857142857
+    0.7857142857142857,
+    0.7272727272727273
   ],
   "milestones": [
     {
@@ -804,6 +958,36 @@
       "phase": "early",
       "name": "Hoverlord",
       "frac": 0.23076923076923078
+    },
+    {
+      "gen": 4,
+      "phase": "early",
+      "name": "Sponsor",
+      "frac": 0.23076923076923078
+    },
+    {
+      "gen": 7,
+      "phase": "mid",
+      "name": "Terran",
+      "frac": 0.5454545454545454
+    },
+    {
+      "gen": 9,
+      "phase": "mid",
+      "name": "Merchant3",
+      "frac": 0.6666666666666666
+    },
+    {
+      "gen": 6,
+      "phase": "early",
+      "name": "Merchant3",
+      "frac": 0.3333333333333333
+    },
+    {
+      "gen": 9,
+      "phase": "mid",
+      "name": "Sponsor",
+      "frac": 0.5333333333333333
     }
   ],
   "awards": [
@@ -824,6 +1008,90 @@
       "phase": "late",
       "name": "Venuphile",
       "frac": 0.9090909090909091
+    },
+    {
+      "gen": 7,
+      "phase": "mid",
+      "name": "Innovator",
+      "frac": 0.5
+    },
+    {
+      "gen": 10,
+      "phase": "late",
+      "name": "Constructor",
+      "frac": 0.75
+    },
+    {
+      "gen": 10,
+      "phase": "late",
+      "name": "Physicist",
+      "frac": 0.75
+    },
+    {
+      "gen": 9,
+      "phase": "mid",
+      "name": "Innovator",
+      "frac": 0.6153846153846154
+    },
+    {
+      "gen": 11,
+      "phase": "late",
+      "name": "Constructor",
+      "frac": 0.7692307692307693
+    },
+    {
+      "gen": 11,
+      "phase": "late",
+      "name": "Physicist",
+      "frac": 0.7692307692307693
+    },
+    {
+      "gen": 10,
+      "phase": "late",
+      "name": "Innovator",
+      "frac": 0.8181818181818182
+    },
+    {
+      "gen": 10,
+      "phase": "late",
+      "name": "Physicist",
+      "frac": 0.8181818181818182
+    },
+    {
+      "gen": 12,
+      "phase": "late",
+      "name": "Full Moon",
+      "frac": 1.0
+    },
+    {
+      "gen": 11,
+      "phase": "late",
+      "name": "Innovator",
+      "frac": 0.8333333333333334
+    },
+    {
+      "gen": 12,
+      "phase": "late",
+      "name": "Physicist",
+      "frac": 0.9166666666666666
+    },
+    {
+      "gen": 14,
+      "phase": "late",
+      "name": "Innovator",
+      "frac": 0.8666666666666667
+    },
+    {
+      "gen": 15,
+      "phase": "late",
+      "name": "Physicist",
+      "frac": 0.9333333333333333
+    },
+    {
+      "gen": 15,
+      "phase": "late",
+      "name": "Full Moon",
+      "frac": 0.9333333333333333
     }
   ],
   "prod_trajectory": [
@@ -1222,45 +1490,46 @@
   ],
   "katya_kind_rates": {
     "early": {
-      "play_card": 0.3193,
-      "card_action": 0.1933,
-      "delegate": 0.1008,
-      "pass": 0.1008,
-      "draw_cards": 0.0924,
-      "buy_cards": 0.0756,
-      "trade": 0.042,
-      "standard_project": 0.0336,
-      "build_colony": 0.0252,
-      "sell_patents": 0.0084,
-      "standard_action": 0.0084
+      "play_card": 0.3098,
+      "card_action": 0.1725,
+      "delegate": 0.1137,
+      "pass": 0.102,
+      "draw_cards": 0.102,
+      "buy_cards": 0.0784,
+      "trade": 0.0471,
+      "build_colony": 0.0392,
+      "standard_project": 0.0275,
+      "sell_patents": 0.0039,
+      "standard_action": 0.0039
     },
     "mid": {
-      "play_card": 0.2692,
-      "card_action": 0.2628,
-      "standard_action": 0.1154,
-      "draw_cards": 0.0833,
-      "buy_cards": 0.0769,
-      "pass": 0.0769,
-      "delegate": 0.0705,
-      "trade": 0.0449
+      "card_action": 0.2778,
+      "play_card": 0.2647,
+      "delegate": 0.085,
+      "buy_cards": 0.0817,
+      "standard_action": 0.0817,
+      "pass": 0.0784,
+      "draw_cards": 0.0719,
+      "trade": 0.0556,
+      "milestone": 0.0033
     },
     "late": {
-      "play_card": 0.3251,
-      "card_action": 0.266,
-      "draw_cards": 0.1084,
-      "standard_action": 0.064,
-      "delegate": 0.0542,
-      "buy_cards": 0.0493,
-      "pass": 0.0443,
-      "standard_project": 0.0394,
-      "trade": 0.0296,
-      "sell_patents": 0.0099,
-      "award": 0.0049,
-      "build_colony": 0.0049
+      "play_card": 0.2877,
+      "card_action": 0.2715,
+      "draw_cards": 0.0998,
+      "standard_action": 0.0673,
+      "delegate": 0.0603,
+      "buy_cards": 0.0557,
+      "pass": 0.0487,
+      "trade": 0.0441,
+      "standard_project": 0.0441,
+      "sell_patents": 0.0139,
+      "build_colony": 0.0046,
+      "award": 0.0023
     }
   },
   "blend": 0.65,
-  "avg_plays_per_gen": 6.693,
-  "avg_buys_per_buy_event": 3.159,
-  "play_to_buy_ratio": 2.303
+  "avg_plays_per_gen": 6.587,
+  "avg_buys_per_buy_event": 3.424,
+  "play_to_buy_ratio": 2.084
 }

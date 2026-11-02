@@ -11,33 +11,38 @@ Not a hard-coded script — frequencies by generation phase, blended into the ev
 - `sd3dd9112597f`: max gen 15, Eric=blue, Katya=None, players=[{'name': 'Eric', 'color': 'blue', 'vp': 263, 'tr': 63}, {'name': 'botgrok', 'color': 'yellow', 'vp': 62, 'tr': 24}, {'name': 'grokbot', 'color': 'red', 'vp': 62, 'tr': 19}]
 - `sd89c7e4f9b50`: max gen 11, Eric=blue, Katya=red, players=[{'name': 'Katya', 'color': 'red', 'vp': 148, 'tr': 45}, {'name': 'botGrok', 'color': 'yellow', 'vp': 43, 'tr': 21}, {'name': 'Grok', 'color': 'black', 'vp': 56, 'tr': 20}, {'name': 'Grokbot', 'color': 'green', 'vp': 38, 'tr': 22}, {'name': 'Eric', 'color': 'blue', 'vp': 95, 'tr': 40}]
 - `sf06ce2e3ba93`: max gen 14, Eric=blue, Katya=None, players=[{'name': 'Eric', 'color': 'blue', 'vp': 154, 'tr': 37}, {'name': 'botGrok', 'color': 'yellow', 'vp': 80, 'tr': 35}]
+- `g175cf89da229`: max gen 13, Eric=green, Katya=red, players=[{'name': 'Schlit', 'color': 'yellow', 'vp': 75, 'tr': 26}, {'name': 'Katya', 'color': 'red', 'vp': 111, 'tr': 34}, {'name': 'Fred', 'color': 'blue', 'vp': 63, 'tr': 23}, {'name': 'Eric', 'color': 'green', 'vp': 154, 'tr': 46}]
+- `g3b5c7b95b9f0`: max gen 14, Eric=green, Katya=None, players=[{'name': 'Schlit', 'color': 'yellow', 'vp': 67, 'tr': 49}, {'name': 'Katya', 'color': 'red', 'vp': 114, 'tr': 40}, {'name': 'Eric', 'color': 'green', 'vp': 218, 'tr': 41}]
+- `ga16539d8f440`: max gen 12, Eric=green, Katya=red, players=[{'name': 'Fred', 'color': 'blue', 'vp': 72, 'tr': 37}, {'name': 'Katya', 'color': 'red', 'vp': 87, 'tr': 29}, {'name': 'Eric', 'color': 'green', 'vp': 129, 'tr': 46}, {'name': 'Schlit', 'color': 'yellow', 'vp': 64, 'tr': 30}]
+- `ga53f06603645`: max gen 13, Eric=blue, Katya=red, players=[{'name': 'Eric', 'color': 'blue', 'vp': 149, 'tr': 47}, {'name': 'Katya', 'color': 'red', 'vp': 107, 'tr': 50}, {'name': 'Schlit', 'color': 'yellow', 'vp': 72, 'tr': 27}, {'name': 'Dumas', 'color': 'green', 'vp': 80, 'tr': 23}]
+- `gf8ae1e2154de`: max gen 16, Eric=blue, Katya=None, players=[{'name': 'Eric', 'color': 'blue', 'vp': 247, 'tr': 51}, {'name': 'Gary', 'color': 'red', 'vp': 118, 'tr': 23}, {'name': 'Schlit', 'color': 'yellow', 'vp': 82, 'tr': 31}]
 
-Parsed **1636** Eric actions, **478** Katya actions.
+Parsed **3155** Eric actions, **992** Katya actions.
 Engine→VP switch around **75%** of game length (from production/TR snapshots).
-Avg plays/gen **6.693**, play:buy ratio **2.303**.
+Avg plays/gen **6.587**, play:buy ratio **2.084**.
 
 ## What he does by phase
 
-### early (283 actions)
-Top action kinds: play_card 38%, card_action 14%, draw_cards 10%, delegate 10%, pass 9%, buy_cards 7%, build_colony 3%, trade 2%
-- Avg cards bought in research: **2.571** (n=21)
-- Trades: 7, colonies built: 11, delegates: 30, sell-patents actions: 0, passes: 26
-- Standard projects: Build Colony 66%, Power Plant:SP 33%
-- Tags on cards he played: space 23%, building 20%, earth 13%, science 12%, venus 7%, power 7%, wild 3%, jovian 3%, moon 3%, microbe 2%
+### early (530 actions)
+Top action kinds: play_card 37%, card_action 13%, delegate 10%, pass 9%, draw_cards 9%, buy_cards 8%, build_colony 4%, trade 3%
+- Avg cards bought in research: **2.651** (n=43)
+- Trades: 19, colonies built: 22, delegates: 57, sell-patents actions: 0, passes: 51
+- Standard projects: Build Colony 46%, Power Plant:SP 46%, City 6%
+- Tags on cards he played: space 21%, building 19%, science 13%, earth 13%, power 9%, venus 5%, moon 5%, microbe 4%, jovian 3%, wild 1%
 
-### mid (452 actions)
-Top action kinds: play_card 28%, card_action 25%, delegate 10%, draw_cards 9%, buy_cards 6%, trade 5%, pass 5%, build_colony 2%
-- Avg cards bought in research: **2.828** (n=29)
-- Trades: 27, colonies built: 10, delegates: 47, sell-patents actions: 2, passes: 26
-- Standard projects: Build Colony 50%, Sell Patents 33%, City 16%
-- Tags on cards he played: space 27%, building 16%, earth 12%, science 10%, venus 9%, power 5%, microbe 5%, jovian 4%, plant 3%, city 2%
+### mid (896 actions)
+Top action kinds: play_card 29%, card_action 24%, draw_cards 9%, delegate 9%, trade 6%, buy_cards 6%, pass 5%, standard_action 2%
+- Avg cards bought in research: **2.911** (n=56)
+- Trades: 58, colonies built: 17, delegates: 86, sell-patents actions: 4, passes: 48
+- Standard projects: Build Colony 41%, City 29%, Sell Patents 23%, Power Plant:SP 5%
+- Tags on cards he played: space 22%, building 16%, earth 11%, science 10%, venus 10%, power 5%, microbe 4%, moon 4%, jovian 3%, city 3%
 
-### late (901 actions)
-Top action kinds: card_action 32%, play_card 29%, draw_cards 11%, standard_project 6%, trade 4%, delegate 4%, standard_action 3%, buy_cards 3%
-- Avg cards bought in research: **2.929** (n=28)
-- Trades: 42, colonies built: 6, delegates: 42, sell-patents actions: 7, passes: 22
-- Standard projects: Greenery 42%, City 32%, Air Scrapping 11%, Sell Patents 10%, Asteroid:SP 3%
-- Tags on cards he played: building 18%, space 17%, science 14%, venus 9%, earth 8%, power 6%, city 6%, plant 4%, microbe 4%, animal 4%
+### late (1729 actions)
+Top action kinds: card_action 31%, play_card 27%, draw_cards 11%, standard_project 7%, delegate 5%, trade 4%, buy_cards 3%, standard_action 3%
+- Avg cards bought in research: **2.652** (n=66)
+- Trades: 75, colonies built: 8, delegates: 87, sell-patents actions: 15, passes: 43
+- Standard projects: City 36%, Greenery 35%, Sell Patents 11%, Air Scrapping 8%, Aquifer 4%, Lunar Habitat 2%
+- Tags on cards he played: building 17%, space 16%, science 12%, venus 7%, earth 7%, plant 6%, city 6%, moon 5%, animal 4%, power 4%
 
 ## Plain-language summary
 

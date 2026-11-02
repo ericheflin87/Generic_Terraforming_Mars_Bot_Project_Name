@@ -174,6 +174,93 @@ Not fixed yet:
 
 ---
 
+## Game sf9935008c881: 3 players, 14 gens. Eric 218, Katya (bot, red) 114, Schlit (bot, yellow) 67
+
+Amazonis Planitia, draft, two corps, Moon + Venus required, Turmoil, Colonies, CEOs, solar phase. Both other seats were bots this time (the red seat was named Katya). The Moon was the last track to finish: 5 Moon steps went in gen 14.
+
+VP at the end of each generation (bot M€ production is at the start of the generation, from their journals):
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 21 | 22 | 22 | 29 | 29 | 34 | 38 | 52 | 71 | 86 | 122 | 143 | 160 | 218 |
+| Katya (red) | 22 | 23 | 24 | 26 | 26 | 27 | 33 | 41 | 50 | 65 | 76 | 91 | 98 | 114 |
+| Schlit (yellow) | 24 | 24 | 23 | 23 | 24 | 27 | 29 | 30 | 34 | 41 | 45 | 56 | 61 | 67 |
+| M€ prod red | 0 | 4 | 4 | 5 | 8 | 13 | 13 | 13 | 14 | 13 | 17 | 22 | 21 | 22 |
+| M€ prod yellow | 0 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 7 | 9 | 12 | 17 | 19 |
+
+### Eric
+
+Your best game against the bots so far: 104 ahead of second, with 104 cards played (red played 57, yellow 41) and 58 VP in the final generation alone.
+- **Colonies done right:** 4 colonies (Pluto twice, Ceres, Io). Every bot trade on those tiles paid you a bonus, and yellow traded there 10 times.
+- **Three awards funded and won by wide margins:** Innovator 93 vs 45, Physicist 26 vs 19, Constructor 16 vs 6. That's 15 VP.
+- **Cities:** 37 VP from cities, plus 20 from greeneries.
+- **Sponsor in gen 4**, before either bot was close.
+
+Where the remaining points were:
+
+1. **Idle trade fleets at the end.**
+   - You had 2 fleets from gen 11 (Space Port Colony) and 3 in gen 14 (Space Port), but traded once in each of gens 12, 13 and 14. That's 3–4 unused trades.
+   - With M€ production in the 60s–90s, the 9 M€ fee was nothing. Each trade on one of your own tiles also paid your own colony bonus on top. Pluto at track 2+ draws 2+ cards.
+   - **What to do:** from the gen you get a second fleet, "trade with every fleet" belongs on the start-of-generation checklist, the same as blue-card actions.
+2. **Milestones: you got 1 of 3.**
+   - Red claimed Terran in gen 7 and Hoverlord in gen 8. By my count of the cards you played, you reached 6 Earth tags around gen 9, and your floater cards (Dirigibles, Venusian Animals) came in gens 9–11.
+   - Neither was easy to reach in time. It's the same pattern as the last four games, though: all slots were gone by gen 8, and the bots claim the moment they qualify.
+3. **Production bought after it could pay back.**
+   - Aerobraked Ammonia Asteroid in gen 14 (6 titanium): +3 heat and +1 plant production that never paid out. Only the 2 microbes could score.
+   - Snow Algae (12 M€, gen 12) and Steel Market Monopolists (11 M€, gen 13) each paid out once or twice.
+   - Small leaks next to a 218-point game, but it's the same "count the production phases left" rule as last game.
+
+### The bots this game
+
+**Red (Katya, 114) improved a lot.**
+- It claimed 2 milestones, finished second on all 3 of your awards, and reached 45 card VP.
+- It sold cards three times mid-game (gens 6, 8 and 9). Each time the money paid for a card it played straight away (Symbiotic Fungus, Rust Eating Bacteria, Fish), which follows your "sell only to achieve something" rule.
+- It ended with an empty hand.
+
+**Yellow (Schlit, Helion, 67) barely improved, and the logs show why:**
+- **25 colony trades and no colonies of its own.**
+  - It paid 108 M€, 10 energy, 4 titanium and 5 floaters.
+  - 5 trades were with Iapetus at a track position that pays nothing.
+  - Every trade paid colony bonuses to you or red.
+  - Cause: the bot scored *any* trade as a flat ~14 M€ and picked the colony **at random**.
+- **M€ production stuck at 9 from gen 2 to gen 11.** Roughly 150 M€ went into trades and paid delegates (18 delegates, 4 chairmanships) instead of production cards.
+- **The game-length estimate jumped from 8 to 16 generations left at gen 8,** after a 1-step generation 7. Late in the game it ran about 2 generations long, because it assumed the Moon would stay slow. You all rushed it in gen 14.
+
+Fixed after this game:
+- **Colonies are priced properly.** All 23 colonies the server can deal are covered, not just the five in this game, and a test fails if one is missing.
+  - A trade is now valued at what the tile pays at its current track position, including Trade Envoys / L1 Trade Terminal offsets and the bot's own colony bonuses, minus bonuses handed to opponents and the cheapest fee.
+  - The bot picks the best tile and pays with spare energy or titanium before M€. Helion counts heat as money.
+  - Build Colony is priced from the tile: build bonus, plus colony bonuses every time anyone trades there.
+  - On this game's board in gen 3, yellow's best trade was worth about −3 M€ net, so it wouldn't trade. Iapetus came out at −9.5. A Build Colony on Ceres was worth about 36 M€ against its 17 M€ cost.
+- **Game length:** a slow generation no longer resets the pace, and the Moon/Venus get the whole table's pace once Mars is done. Replaying five of your games, the average miss went from 1.04 to 0.89 generations. This game now reads 1.9 generations left at gen 13 and 1.5 at gen 14 (true: 2 and 1), where it used to read 3.4 and 2.6.
+
+Learning from your play (new, `python -m tmbot.eric_replay`):
+- **Your style model now covers 11 of your games.** It had been stuck at Grok's 6 since October 31.
+- **Your shape vs the bots,** averaged per generation over the 5 archived games:
+
+  | | Cards played (early / mid / late) | M€ production | Cards bought | Late greenery SPs |
+  |---|---|---|---|---|
+  | You | 2.2 / 5.5 / 9.7 | 7 / 20 / 66 | 2.2 / 3.6 / 4.2 | 18 |
+  | Bots | 1.3 / 2.5 / 3.8 | 3 / 6 / 14 | 1.4 / 2.2 / 2.3 | 1 |
+
+- **Greeneries are now valued the way you use them.** The bots priced every greenery at 1 VP plus an oxygen step, so they stopped buying them once oxygen was maxed. They now count the VP a greenery earns next to their own cities at its best open spot, minus VP it would gift to opponents' cities.
+- **Card timing can't be learned from old games.** I tested whether the bot prefers the cards you played now over the ones you played a little later: it agrees 51.5% of the time. But so does every simple rule (cheapest first, production first, tier score). Without knowing when you drew a card, play order mostly reflects draw order.
+- **Your draft picks will be learnable from the next game.** The bots now log every pack they're offered. With you seated between two bots, that shows exactly what you were handed and what you took, and the bot's card values can be tuned to agree with you.
+
+Local bench, 8 games, new bot vs the old model (the engine that played this game) vs Grok's engine, seats rotated:
+
+| | Avg VP | Games won | M€ production end |
+|---|---|---|---|
+| New | 178 | 4 | 55 |
+| Old model | 160 | 4 | 49 |
+| Grok | 131 | 0 | 43 |
+
+Head-to-head, new vs old was 4–4. Bot-only games run 16–21 generations, longer than yours, and the colony fix matters most against a player who builds colonies, as you do. Your next game is the real test.
+
+Still open: yellow's paid delegates (3 at 5 M€ in gen 11 alone).
+
+---
+
 ## Both of you
 - **Count the milestone race from gen 3.** In all four games a bot took a milestone you were close to:
   - game 1: Lobbyist

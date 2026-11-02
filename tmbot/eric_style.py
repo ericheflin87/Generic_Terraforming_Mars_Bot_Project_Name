@@ -19,7 +19,7 @@ BASE = "https://terraforming-mars.herokuapp.com"
 def _cards():
     if not _CARDS_PATH.exists():
         return {}
-    raw = json.loads(_CARDS_PATH.read_text())
+    raw = json.loads(_CARDS_PATH.read_text(encoding="utf-8"))
     if isinstance(raw, list):
         return {c.get("name"): c for c in raw if isinstance(c, dict) and c.get("name")}
     return raw if isinstance(raw, dict) else {}
@@ -34,7 +34,7 @@ def load(force=False):
         return {}
     mtime = _DATA.stat().st_mtime
     if force or _MODEL is None or _MODEL_MTIME != mtime:
-        _MODEL = json.loads(_DATA.read_text())
+        _MODEL = json.loads(_DATA.read_text(encoding="utf-8"))
         _MODEL_MTIME = mtime
     return _MODEL
 
@@ -168,7 +168,7 @@ def prior_for_card(st, name: str) -> float:
         import json as _json
         beh_path = _ROOT / "data" / "behavior.json"
         if not hasattr(prior_for_card, "_beh"):
-            raw = _json.loads(beh_path.read_text()) if beh_path.exists() else {}
+            raw = _json.loads(beh_path.read_text(encoding="utf-8")) if beh_path.exists() else {}
             prior_for_card._beh = {b["name"]: b for b in raw} if isinstance(raw, list) else (raw or {})
         bd = prior_for_card._beh.get(name) or {}
         prod = (bd.get("behavior") or {}).get("production") or {}
@@ -316,6 +316,51 @@ def _avg(xs):
     return round(sum(xs) / len(xs), 3) if xs else 0.0
 
 
+_ARCHIVES = Path(os.environ.get("TMBOT_ARCHIVES") or (_ROOT / "archives"))
+
+
+def _sources():
+    """(dir, meta, logs_by_gen) for every game with Eric: Grok's replay folders plus the bot service's
+    archives (one per game; Katya counts as a human only when no bot seat was named Katya)."""
+    seen = set()
+    if _REPLAYS.exists():
+        for gdir in sorted(_REPLAYS.iterdir()):
+            meta_p, logs_p = gdir / "meta.json", gdir / "logs_by_gen.json"
+            if gdir.is_dir() and meta_p.exists() and logs_p.exists():
+                seen.add(gdir.name)
+                yield gdir, json.loads(meta_p.read_text(encoding="utf-8")), json.loads(logs_p.read_text(encoding="utf-8"))
+    if not _ARCHIVES.exists():
+        return
+    keys = set()
+    for gdir in sorted(_ARCHIVES.iterdir()):
+        logs_p = gdir / "logs_by_gen.json"
+        finals = sorted(gdir.glob("final_*.json"))
+        if not gdir.is_dir() or not logs_p.exists() or not finals or gdir.name in seen:
+            continue
+        view = json.loads(finals[0].read_text(encoding="utf-8"))
+        per = (view.get("game") or {}).get("globalsPerGeneration") or []
+        key = json.dumps(per)
+        eric = next((p["color"] for p in view["players"] if p.get("name") == "Eric"), None)
+        if not per or not eric or key in keys:
+            continue
+        keys.add(key)
+        bot_seats = set()
+        jp = gdir / "decision_journal.jsonl"
+        if jp.exists():
+            for line in jp.read_text(encoding="utf-8").splitlines():
+                try:
+                    bot_seats.add(json.loads(line).get("seat"))
+                except ValueError:
+                    pass
+        katya = next((p["color"] for p in view["players"]
+                      if p.get("name") == "Katya" and "Katya" not in bot_seats), None)
+        meta = {"eric_color": eric, "katya_color": katya, "max_gen": len(per),
+                "players": [{"name": p["name"], "color": p["color"],
+                             "vp": (p.get("victoryPointsBreakdown") or {}).get("total"),
+                             "tr": p.get("terraformRating")} for p in view["players"]]}
+        yield gdir, meta, json.loads(logs_p.read_text(encoding="utf-8"))
+
+
 def rebuild_model(out_path=None):
     """Parse data/eric_replays → data/eric_style.json."""
     out_path = Path(out_path or _DATA)
@@ -335,17 +380,10 @@ def rebuild_model(out_path=None):
     katya_kinds = defaultdict(Counter)
     games_meta = []
 
-    if not _REPLAYS.exists():
+    if not _REPLAYS.exists() and not _ARCHIVES.exists():
         raise FileNotFoundError(_REPLAYS)
 
-    for gdir in sorted(_REPLAYS.iterdir()):
-        if not gdir.is_dir():
-            continue
-        meta_p, logs_p = gdir / "meta.json", gdir / "logs_by_gen.json"
-        if not meta_p.exists() or not logs_p.exists():
-            continue
-        meta = json.loads(meta_p.read_text())
-        logs_by_gen = json.loads(logs_p.read_text())
+    for gdir, meta, logs_by_gen in _sources():
         eric, katya = meta.get("eric_color"), meta.get("katya_color")
         max_gen = meta.get("max_gen") or max(int(k) for k in logs_by_gen)
         games_meta.append({"id": gdir.name, "eric": eric, "katya": katya, "max_gen": max_gen,
@@ -395,7 +433,7 @@ def rebuild_model(out_path=None):
                 if not m:
                     continue
                 gen = int(m.group(1))
-                for p in json.loads(sp.read_text()):
+                for p in json.loads(sp.read_text(encoding="utf-8")):
                     if p.get("color") == eric or (p.get("name") or "").strip().lower() == "eric":
                         prod_snapshots.append({
                             "game": gdir.name, "gen": gen, "phase": _phase_of(gen, max_gen),
@@ -479,17 +517,10 @@ def rebuild_model(out_path=None):
     # Extra cloning stats: plays/buys per gen averages
     plays_per_gen = []
     buys_per_gen = []
-    for gdir in sorted(_REPLAYS.iterdir()):
-        if not gdir.is_dir():
-            continue
-        meta_p, logs_p = gdir / "meta.json", gdir / "logs_by_gen.json"
-        if not meta_p.exists() or not logs_p.exists():
-            continue
-        meta = json.loads(meta_p.read_text())
+    for gdir, meta, logs_by_gen in _sources():
         eric = meta.get("eric_color")
         if not eric:
             continue
-        logs_by_gen = json.loads(logs_p.read_text())
         for gen_s, logs in logs_by_gen.items():
             n_play = n_buy = 0
             for e in logs:
@@ -508,7 +539,7 @@ def rebuild_model(out_path=None):
     model["play_to_buy_ratio"] = round(
         (sum(plays_per_gen) / max(1, sum(buys_per_gen))) if buys_per_gen else 0.0, 3)
 
-    out_path.write_text(json.dumps(model, indent=2))
+    out_path.write_text(json.dumps(model, indent=2), encoding="utf-8", newline="\n")
     try:
         write_markdown(model)
     except Exception as e:
@@ -587,7 +618,7 @@ def write_markdown(model=None):
         "- Refresh after games: `python3 -m tmbot.eric_style` or `bin/refresh-eric-style.sh` (re-pulls logs gently, rebuilds JSON).",
         "",
     ]
-    (_ROOT / "ERIC_STYLE.md").write_text(chr(10).join(lines))
+    (_ROOT / "ERIC_STYLE.md").write_text(chr(10).join(lines), encoding="utf-8", newline="\n")
     return _ROOT / "ERIC_STYLE.md"
 
 
@@ -598,7 +629,7 @@ def _http_get(url):
 
 
 def collect_from_seats(seats_path=None, sleep_s=1.05, progress=print):
-    seats = json.loads(Path(seats_path or _SEATS).read_text())
+    seats = json.loads(Path(seats_path or _SEATS).read_text(encoding="utf-8"))
     _REPLAYS.mkdir(parents=True, exist_ok=True)
     seen = {}
     for s in seats:

@@ -27,6 +27,7 @@ from . import meta_priors as meta
 from . import eric_style as eric
 from . import actions as acts
 from . import tierlist as tier
+from . import colonies as col
 
 GROWTH = float(__import__("os").environ.get("TMBOT_GROWTH", 0.20))  # return per generation of a reinvested M€.
 # 0.20 reproduces the community value table for 3p/WGT (1 M€-prod ~5-6 M€ in gen 1, 1 TR ~7.5 M€,
@@ -63,8 +64,11 @@ def engine_income(p):
             + 0.8 * (p.get("energyProduction") or 0) + 0.5 * (p.get("heatProduction") or 0))
 
 
-# Game-length tunables (fitted by replaying Eric's archives; see tests)
-PACE = dict(grow=0.10, wdiv=6.0, floor=1.0, floor_gen=7)
+# Game-length tunables, fitted by replaying 5 of Eric's games (Nov 2: mean miss 0.89 gens, overestimates x1.5)
+PACE = dict(grow=0.12, wdiv=6.0, floor=1.0, floor_gen=6, taper=0.0, share=1.0)
+
+# "Pay trade fee" choices: Pay 9 M€ / Pay 3 energy / Pay 1 floater (use Titan Floating Launch-pad action)...
+_FEE_RE = re.compile(r"^pay (\d+) (m€|megacredits|energy|titanium|floaters?|data|supply chain)(?: resources)?( \(use .*\))?$")
 
 
 def _track_total(g, mx):
@@ -76,6 +80,18 @@ def _track_total(g, mx):
     if opts.get("requiresMoonTrackCompletion"):
         n += 24
     return n
+
+
+def _track_finish(n, own, pace, steps):
+    """Generations to finish a track with n steps left: it moves at its own pace while the rest of the
+    board still has steps, then gets the whole table's pace (tables rush the Moon/Venus once Mars is
+    done: sf9935008c881 cleared 5 Moon steps in the last generation)."""
+    own = max(own, 0.1)
+    others = max(0.0, steps - n)
+    tO = others / max(1.0, pace - own)
+    if n <= own * tO:
+        return n / own
+    return tO + (n - own * tO) / max(pace, own)
 
 
 def _track_pace(hist, prior):
@@ -119,16 +135,20 @@ class State(v1.State):
             span = gens[-1] - gens[0]
             if span > 0:
                 obs = (pace_hist[gens[0]] - pace_hist[gens[-1]]) / span
-                # recent generations matter more: blend last-gen rate too
+                # recent generations matter more when the table speeds up; one slow generation
+                # doesn't mean it slowed down (sf9935008c881 gen 7: 1 step, and the estimate went
+                # from 8 to 16 generations left)
                 if len(gens) >= 3:
-                    obs = 0.5 * obs + 0.5 * (pace_hist[gens[-2]] - pace_hist[gens[-1]])
+                    obs = max(obs, 0.5 * obs + 0.5 * (pace_hist[gens[-2]] - pace_hist[gens[-1]]))
                 obs *= 1.0 + 0.06 * max(0, gen - 6)
                 w = min(1.0, span / PACE["wdiv"])
                 pace = max(1.5, w * obs + (1 - w) * prior)
-                if gen <= PACE["floor_gen"]:
-                    # Tables open slowly (engines first, Reds, no heat yet) and then speed up a lot:
-                    # an early lull isn't the game's pace (Nov 1: 19 gens predicted at gen 5 of 12).
-                    pace = max(pace, PACE["floor"] * prior)
+                # Tables open slowly (engines first, Reds, no heat yet) and then speed up a lot:
+                # an early lull isn't the game's pace (Nov 1: 19 gens predicted at gen 5 of 12).
+                # The floor fades out after floor_gen instead of switching off.
+                fl = PACE["floor"] - PACE["taper"] * max(0, gen - PACE["floor_gen"])
+                if fl > 0:
+                    pace = max(pace, fl * prior)
         if "pace" in ABL:
             pace = prior
         self.pace = pace
@@ -154,14 +174,17 @@ class State(v1.State):
         th = track_hist or {}
         accel = 1.0 + 0.05 * max(0, gen - 4)
         npl = min(self.np, 5)
+        def finish(n, own):
+            alone = n / own
+            return min(alone, _track_finish(n, own, pace, steps)) if PACE["share"] else alone
         if getattr(self, "moon_left", 0) > 0:
             prior_m = (0.6 + 0.3 * npl) * accel
             mp = max(_track_pace(th.get("moon"), prior_m), 0.6 + 0.6 * npl)
-            self.gens_left = max(self.gens_left, self.moon_left / mp + 0.5)
+            self.gens_left = max(self.gens_left, finish(self.moon_left, mp) + 0.5)
         if (self.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion") and self.venus_left > 0:
             prior_v = (0.6 + 0.2 * npl) * accel
             vp_ = max(_track_pace(th.get("venus"), prior_v), 0.4 + 0.5 * npl)
-            self.gens_left = max(self.gens_left, self.venus_left / vp_ + 0.5)
+            self.gens_left = max(self.gens_left, finish(self.venus_left, vp_) + 0.5)
         self.gens_left = min(self.gens_left, 20.0)
         # Final round: every required track is done, so this generation is the last one
         self.final_round = self.np > 1 and (bool(g.get("isTerraformed")) or steps <= 0)
@@ -306,7 +329,7 @@ def behavior_value(b, st, know=1.0):
     if "ocean" in b:
         v += st.global_value("oceans") + 2
     if "greenery" in b:
-        v += st.global_value("oxygen") + st.vp_value() + st.mc(0.3)
+        v += st.global_value("oxygen") + st.vp_value() + st.mc(0.3) + st.mc(greenery_city_vp(st))
     if "city" in b:
         # Cities score adjacent greenery. In 2–3p this is often the biggest endgame swing
         # (game 3: 0 cities vs 29 city VP). Value scales with player count and time left.
@@ -325,7 +348,13 @@ def behavior_value(b, st, know=1.0):
     if cnt:
         v += cnt * card_draw_value(st)
     if "colonies" in b or "colony" in b:
-        v += 4 + st.mc(st.stream_vp(lambda k: 2.5 * vp_per_mc(k)))
+        if col.active_models(st):
+            if isinstance(b.get("colonies"), dict):
+                v += col.colonies_behavior_value(b["colonies"], st)
+            else:  # Build Colony standard project
+                v += max(0.0, col.best_build(st)[0])
+        else:
+            v += 4 + st.mc(st.stream_vp(lambda k: 2.5 * vp_per_mc(k)))
     if "decreaseAnyProduction" in b or "removeAnyPlants" in b:
         v += 1.5 if st.np > 1 else 0
     if b.get("addResources") or b.get("addResourcesToAnyCard"):
@@ -336,6 +365,39 @@ def behavior_value(b, st, know=1.0):
         opts = b["or"].get("behaviors") or []
         v += max([behavior_value(o, st, know) for o in opts] or [0])
     return v * know
+
+
+CITY_TILES = (2, 3, 20, 37, 43)  # city, Capital, ocean city, Red City, New Holland (server TileType)
+
+
+def greenery_city_vp(st):
+    """VP a greenery adds through city adjacency at its best open spot: +1 per own city next to it,
+    minus VP gifted to opponents' cities. Eric scores cities by ringing them with greeneries (37 city
+    VP in sf9935008c881, 18 greenery standard projects in late games); the bots valued every greenery
+    at 1 VP + oxygen and stopped buying them once oxygen was maxed."""
+    cached = getattr(st, "_green_adj", None)
+    if cached is not None:
+        return cached
+    gift = 1.0 if st.np <= 2 else (0.5 if st.np == 3 else 0.35)
+    best = 0.0
+    try:
+        adj, sp = st.adjacency(), st.spaces
+        for sid, s in sp.items():
+            if s.get("tileType") is not None or s.get("spaceType") != "land":
+                continue
+            own = opp = 0
+            for n in adj.get(sid, []):
+                ns = sp.get(n) or {}
+                if ns.get("tileType") in CITY_TILES:
+                    if ns.get("color") == st.my_color:
+                        own += 1
+                    elif ns.get("color"):
+                        opp += 1
+            best = max(best, own - gift * opp)
+    except Exception:
+        best = 0.0
+    st._green_adj = best
+    return best
 
 
 _MOON_TILE_RATE = {"habitatTile": "habitatRate", "mineTile": "miningRate", "roadTile": "logisticRate"}
@@ -1075,15 +1137,21 @@ class Brain(v1.Brain):
                 # because card plays scored 95-347 against the milestone's 45.)
                 return 1000.0
             return self._with_eric(o, self.milestone_value(o))
-        if "trade" in t:
-            # Colonies meta: trade most generations; stronger early in long games (energy economy)
-            v = 5.0 + 1.8 * min(3.5, st.gens_left)
-            gen = st.g.get("generation", 1)
-            if gen <= 5 and st.gens_left >= 6:
-                v += 2.0
-            if (st.me.get("energyProduction") or 0) >= 1:
-                v += 1.0  # free/cheap trades
-            return self._with_eric(o, v)
+        m = _FEE_RE.match(t.strip())
+        if m:
+            # "Pay trade fee" sub-choice: the cheapest way to pay (a card's action used up costs a bit)
+            return -col.fee_unit_cost(st, m.group(2).replace("m€", "megacredits"), int(m.group(1))) - (1.0 if m.group(3) else 0.0)
+        if t.startswith("trade for free"):
+            return -1.0
+        if "trade" in t and "colony" in t:
+            # What the best open tile gives us now (track position, our colony bonuses, gifts to
+            # opponents' colonies) minus the cheapest fee. Was a flat ~14 with a random colony.
+            models = None
+            for sub in o.get("options") or []:
+                if sub.get("type") == "colony" and sub.get("coloniesModel"):
+                    models = sub["coloniesModel"]
+            net, _name = col.best_trade(st, models)
+            return self._with_eric(o, net)
         if "delegate" in t or "send a delegate" in t or "lobby" in t:
             free = ("lobby" in t or "free" in t or "available" in t)
             return self._with_eric(o, _delegate_action_value(st, free))
@@ -1334,6 +1402,12 @@ class Brain(v1.Brain):
                 pass
             best = max(best, v)
         return best
+
+    def choose_colony(self, names, node, ctx):
+        """Pick the colony by what the prompt is for (trade / build / track / remove), not at random."""
+        if self.level <= 2 and self.rng.random() < 0.3:
+            return self.rng.choice(names)
+        return col.choose_colony(self.st, names, text(node.get("title")))
 
     def choose(self, seq, ctx):
         seq = list(seq)
