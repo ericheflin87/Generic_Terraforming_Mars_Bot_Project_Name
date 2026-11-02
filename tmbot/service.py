@@ -63,7 +63,9 @@ def add_seat(link, level):
 
 
 def remove_seat(link):
-    _locked(lambda: _save([s for s in _load() if s["link"] != link]))
+    """Stop a seat. It stays in seats.json marked 'removed': the service only stops seats it can still
+    see (deleting the entry left the bots playing a game Eric had abandoned, Nov 2)."""
+    mark(link, "removed", "removed by user")
 
 
 def mark(link, status, note=None):
@@ -125,4 +127,8 @@ def serve(poll=2.0):
                 running[link] = sup.add_seat(link, s["level"])
             if s["status"] != "active" and r is not None and not r.done:
                 r.stop = True
+        listed = {s["link"] for s in _load()}
+        for link, r in list(running.items()):
+            if link not in listed and not r.done:
+                r.stop = True  # deleted from seats.json by hand
         time.sleep(poll)
