@@ -54,9 +54,12 @@ class RulesBriefing:
             cols = {c["name"]: c for c in json.load(f)}
         self.colonies = {c.get("name"): cols.get(c.get("name"), {}) for c in g.get("colonies", [])}
         self.awards = [a.get("name") for a in g.get("awards", [])]
-        self.end_conditions = ["oxygen 14", "temperature 8", "oceans 9"]
+        from .evaluator_v1 import board_max
+        mx = board_max(g)
+        self.end_conditions = ["oxygen %d" % mx["oxygen"], "temperature %d" % mx["temperature"],
+                               "oceans %d" % mx["oceans"]]
         if self.opts.get("requiresVenusTrackCompletion"):
-            self.end_conditions.append("venus 30")
+            self.end_conditions.append("venus %d" % mx["venus"])
         if self.opts.get("requiresMoonTrackCompletion"):
             self.end_conditions.append("moon rates maxed")
         self.status = "READY"

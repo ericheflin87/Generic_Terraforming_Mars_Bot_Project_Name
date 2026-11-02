@@ -184,7 +184,7 @@ def current_opg_value(name, st):
         return jansson_bonus_value(st)
     if name == "Ulrich":
         oceans = st.g.get("oceans", 0)
-        return 15.0 if oceans >= 9 else 4.0 * oceans
+        return 15.0 if oceans >= getattr(st, "max", {}).get("oceans", 9) else 4.0 * oceans
     if name == "Clarke":
         pp = (me.get("plantProduction") or 0) + 1
         hp = (me.get("heatProduction") or 0) + 1
@@ -311,10 +311,11 @@ def future_opg_value(name, st):
         return now + more
     if name == "Ulrich":
         oceans = st.g.get("oceans", 0)
-        if oceans >= 9:
+        omax = getattr(st, "max", {}).get("oceans", 9)
+        if oceans >= omax:
             return 15.0
         # oceans will fill; peak just before the last ocean or at 9→15
-        return max(4.0 * oceans, min(36.0, 4.0 * (oceans + min(G, 9 - oceans))), 15.0)
+        return max(4.0 * oceans, min(36.0, 4.0 * (oceans + min(G, omax - oceans))), 15.0)
     if name == "Duncan":
         # compare early VP-heavy vs late cash-heavy; take best over remaining gens
         best = current_opg_value(name, st)

@@ -63,6 +63,21 @@ def engine_income(p):
             + 0.8 * (p.get("energyProduction") or 0) + 0.5 * (p.get("heatProduction") or 0))
 
 
+# Game-length tunables (fitted by replaying Eric's archives; see tests)
+PACE = dict(grow=0.10, wdiv=6.0, floor=1.0, floor_gen=7)
+
+
+def _track_total(g, mx):
+    """Steps from a fresh board to the end on every required track."""
+    opts = g.get("gameOptions") or {}
+    n = (mx["temperature"] + 30 + 1) // 2 + mx["oxygen"] + mx["oceans"]
+    if opts.get("requiresVenusTrackCompletion"):
+        n += (mx["venus"] + 1) // 2
+    if opts.get("requiresMoonTrackCompletion"):
+        n += 24
+    return n
+
+
 def _track_pace(hist, prior):
     """Steps per generation on one track: prior blended with observed history {gen: steps_left}."""
     if hist and len(hist) >= 2:
@@ -94,7 +109,9 @@ class State(v1.State):
         # engines grow. (The old 2.2 + 1.6/player was ~50% fast; a slow Venus floor hid it.)
         wgt = 1 if g.get("gameOptions", {}).get("solarPhaseOption") else 0
         base = max(1.5, 1.2 * min(self.np, 5) - 1.1 + wgt)
-        grow = lambda gg: 1.0 + 0.08 * max(0, gg - 3)
+        # Fitted on Amazonis games counted with standard maxima; scale to this board's track length
+        base *= _track_total(g, self.max) / _track_total(g, v1.STANDARD_MAX)
+        grow = lambda gg: 1.0 + PACE["grow"] * max(0, gg - 3)
         prior = base * grow(gen)
         pace = prior
         if pace_hist and len(pace_hist) >= 2:
@@ -106,8 +123,12 @@ class State(v1.State):
                 if len(gens) >= 3:
                     obs = 0.5 * obs + 0.5 * (pace_hist[gens[-2]] - pace_hist[gens[-1]])
                 obs *= 1.0 + 0.06 * max(0, gen - 6)
-                w = min(1.0, span / 3)
+                w = min(1.0, span / PACE["wdiv"])
                 pace = max(1.5, w * obs + (1 - w) * prior)
+                if gen <= PACE["floor_gen"]:
+                    # Tables open slowly (engines first, Reds, no heat yet) and then speed up a lot:
+                    # an early lull isn't the game's pace (Nov 1: 19 gens predicted at gen 5 of 12).
+                    pace = max(pace, PACE["floor"] * prior)
         if "pace" in ABL:
             pace = prior
         self.pace = pace
@@ -470,6 +491,23 @@ def _party_counts(party, color):
     leader_s = str(leader).lower() if leader else None
     lead_n = counts.get(leader_s, 0) if leader_s else (max(counts.values()) if counts else 0)
     return ours, leader_s, lead_n, sum(counts.values())
+
+
+_RESERVE = None
+
+
+def reserve_units(name):
+    """Resources a card makes you spend on top of its price, e.g. Ancient Shipyards {'titanium': 3}
+    (data/reserve_units.json, exported from the server by tools/export_reserve_units.py)."""
+    global _RESERVE
+    if _RESERVE is None:
+        try:
+            path = _os.path.join(_os.path.dirname(__file__), "..", "data", "reserve_units.json")
+            with open(path, encoding="utf-8") as fh:
+                _RESERVE = json.load(fh)
+        except (OSError, ValueError):
+            _RESERVE = {}
+    return _RESERVE.get(name) or {}
 
 
 def _req_gap(name, st):
@@ -992,6 +1030,10 @@ class Brain(v1.Brain):
             return -1e9
         # Eric-style soft prior (data); applied to menu kinds below via _with_eric
         if t.startswith("pass for this generation"):
+            if getattr(st, "final_round", False):
+                # Last generation: anything still worth points scores above 0 and gets taken first.
+                # Passing beats the leftovers (a free delegate, an action that only adds production).
+                return 0.0
             # holding money is fine when there's time to use it; in the last generation it's wasted.
             spare = max(0, st.me.get("megacredits", 0) - 8)
             lost = spare * (1 - st.money_weight()) * 0.15
@@ -1046,6 +1088,8 @@ class Brain(v1.Brain):
             free = ("lobby" in t or "free" in t or "available" in t)
             return self._with_eric(o, _delegate_action_value(st, free))
         if "sell patents" in t:
+            if getattr(st, "final_round", False):
+                return self._sell_patents_value(o)  # Eric dumps dead cards at the end; no style prior
             return self._with_eric(o, self._sell_patents_value(o))
         if "standard project" in t:
             return self._with_eric(o, self._standard_projects_menu_value(o, ctx))
@@ -1176,11 +1220,15 @@ class Brain(v1.Brain):
                 continue
             cost = c.get("calculatedCost", 0) or 0
             tags = (all_cards().get(name) or {}).get("tags") or []
+            # Units the card makes you spend on top of its price (Moon cards): must be held, and can't pay
+            reserve = reserve_units(name)
+            if any((me.get(res) or 0) < n for res, n in reserve.items()):
+                continue
             alloy = 0
             if "building" in tags:
-                alloy += (me.get("steel") or 0) * (me.get("steelValue") or 2)
+                alloy += ((me.get("steel") or 0) - reserve.get("steel", 0)) * (me.get("steelValue") or 2)
             if "space" in tags:
-                alloy += (me.get("titanium") or 0) * (me.get("titaniumValue") or 3)
+                alloy += ((me.get("titanium") or 0) - reserve.get("titanium", 0)) * (me.get("titaniumValue") or 3)
             try:
                 net = self.cv(name) - cost * mw
             except Exception:

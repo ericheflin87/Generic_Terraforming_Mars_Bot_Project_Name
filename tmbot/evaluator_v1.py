@@ -41,15 +41,28 @@ SP_TABLE = [  # substring of standard-project card name -> effect
 ]
 
 
+# Global parameter maximums. Amazonis Planitia (every game Eric plays) has longer tracks:
+# +14 C, 18% oxygen, 11 oceans, Venus 33% (server: MAX_*_AMAZONIS in common/constants.ts).
+STANDARD_MAX = dict(temperature=8, oxygen=14, oceans=9, venus=30)
+AMAZONIS_MAX = dict(temperature=14, oxygen=18, oceans=11, venus=33)
+
+
+def board_max(g):
+    board = str((g.get("gameOptions") or {}).get("boardName") or "").lower()
+    return AMAZONIS_MAX if "amazonis" in board else STANDARD_MAX
+
+
 class State:
     def __init__(self, view):
         self.view, g = view, view["game"]
         self.g, self.me = g, view["thisPlayer"]
         self.np = max(1, len(view["players"]))
-        self.temp_left = max(0, (8 - g.get("temperature", -30)) // 2)
-        self.oxy_left = max(0, 14 - g.get("oxygenLevel", 0))
-        self.ocean_left = max(0, 9 - g.get("oceans", 0))
-        self.venus_left = max(0, (30 - g.get("venusScaleLevel", 0)) // 2) if "venusScaleLevel" in g else 0
+        self.max = mx = board_max(g)
+        self.temp_left = max(0, (mx["temperature"] - g.get("temperature", -30) + 1) // 2)
+        self.oxy_left = max(0, mx["oxygen"] - g.get("oxygenLevel", 0))
+        self.ocean_left = max(0, mx["oceans"] - g.get("oceans", 0))
+        self.venus_left = (max(0, (mx["venus"] - g.get("venusScaleLevel", 0) + 1) // 2)
+                           if "venusScaleLevel" in g else 0)
         steps = self.temp_left + self.oxy_left + self.ocean_left
         mo = g.get("moon") or {}
         self.moon_left = 0

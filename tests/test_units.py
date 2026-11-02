@@ -678,7 +678,9 @@ def test_utopia_invest_never_cuts_mc_prod_early():
         v = _turmoil_view(gen=gen, mc=10, mcprod=5)
         v["thisPlayer"]["tableau"] = [{"name": "Utopia Invest"}]
         b = _brain(v)
-        assert acts.or_option_value("Decrease M€ production", b.st) < 0, gen
+        # gens 1-3 (where Gary hurt himself) must be clearly negative; by gen 6 with ~9 gens left the
+        # model's 20%/gen reinvestment rate puts 1 M€ prod at ~4 M€-now, so it's near-neutral
+        assert acts.or_option_value("Decrease M€ production", b.st) < (0 if gen <= 3 else 0.5), gen
         if gen <= 3:
             assert acts.action_value("Utopia Invest", b.st) < 0, gen
             opt = {"type": "or", "title": "Perform an action from a played card", "cards": [{"name": "Utopia Invest"}]}
@@ -915,6 +917,43 @@ def test_tile_and_production_requirements_count():
     assert _req_gap("Lunar Trade Fleet", b.st) >= 2.0
     b.st.g["spaces"] = [{"id": str(i), "tileType": 0, "color": b.st.my_color} for i in range(3)]
     assert _req_gap("Harvest", b.st) == 0
+
+
+def test_moon_card_reserve_units_block_phantom_purchase():
+    """Nov 1 game: Schlit sold cards 3 times to 'afford' Ancient Shipyards (6 M€ + spend 3 titanium)
+    with no titanium; the server never offered it, so the cards were sold for nothing."""
+    from tmbot.evaluator import reserve_units
+    assert reserve_units("Ancient Shipyards") == {"titanium": 3}
+    hand = [{"name": "Ancient Shipyards", "calculatedCost": 6}, {"name": "Comet", "calculatedCost": 21},
+            {"name": "Io Mining Industries", "calculatedCost": 39}]
+    b = _brain(_turmoil_view(gen=5, mc=1, mcprod=0, energy_prod=5, hand=hand))
+    assert "Ancient Shipyards" not in [n for _c, _v, n in b._spend_options(hand)]
+    assert b._sell_plan(hand)[0] == []
+    b.st.me["titanium"] = 3
+    assert "Ancient Shipyards" in [n for _c, _v, n in b._spend_options(hand)]
+
+
+def test_final_round_pass_beats_free_delegate():
+    """Eric: no delegate chasing on the last turn. Passing must outrank a free lobby delegate."""
+    from tmbot.evaluator import _delegate_action_value
+    v = _turmoil_view(gen=13, mc=30, mcprod=10)
+    v["game"]["isTerraformed"] = True
+    b = _brain(v)
+    p = b.option_value({"type": "option", "title": "Pass for this generation"}, {})
+    assert p > _delegate_action_value(b.st, free=True), p
+
+
+def test_amazonis_tracks_are_longer():
+    """Every game Eric plays is on Amazonis Planitia: +14 C, 18% O2, 11 oceans, Venus 33%.
+    With the standard maxima the bots treated heat and plants as worthless from ~gen 9."""
+    v = _late_view(gen=10, temp=8, oxy=14, oceans=9)
+    b = _brain(v)
+    assert b.st.temp_left == 0 and b.st.oxy_left == 0 and b.st.ocean_left == 0
+    v["game"]["gameOptions"]["boardName"] = "amazonis planitia"
+    b = _brain(v)
+    assert (b.st.temp_left, b.st.oxy_left, b.st.ocean_left) == (3, 4, 2)
+    assert not b.st.final_round and b.st.gens_left > 1.0
+    assert b.st.prod_value("heat", 1) > 0
 
 if __name__ == "__main__":
     for k, f in list(globals().items()):

@@ -1,0 +1,136 @@
+{
+ "Ancient Shipyards": {
+  "titanium": 3
+ },
+ "Aristarchus Road Network": {
+  "steel": 2
+ },
+ "Asteroid Resources": {
+  "energy": 3
+ },
+ "Colonist Shuttles": {
+  "titanium": 1
+ },
+ "Copernicus Solar Arrays": {
+  "titanium": 1
+ },
+ "Darkside Incubation Plant": {
+  "titanium": 1
+ },
+ "Deep Lunar Mining": {
+  "titanium": 1
+ },
+ "Geodesic Tents": {
+  "titanium": 1
+ },
+ "Habitat 14": {
+  "titanium": 1
+ },
+ "Heliostat Mirror Array": {
+  "titanium": 1
+ },
+ "Hypersensitive Silicon Chip Factory": {
+  "titanium": 2
+ },
+ "Improved Moon Concrete": {
+  "steel": 2
+ },
+ "Iron Extraction Center": {
+  "titanium": 1
+ },
+ "Local Heat Trapping": {
+  "heat": 5
+ },
+ "Luna Ecumenopolis": {
+  "titanium": 2
+ },
+ "Luna Mining Hub": {
+  "steel": 1,
+  "titanium": 1
+ },
+ "Luna Resort": {
+  "titanium": 2
+ },
+ "Luna Staging Station": {
+  "titanium": 1
+ },
+ "Luna Trade Station": {
+  "titanium": 2
+ },
+ "Luna Train Station": {
+  "steel": 2
+ },
+ "Lunar Dust Processing Plant": {
+  "titanium": 1
+ },
+ "Lunar Habitat": {
+  "titanium": 1
+ },
+ "Lunar Habitat (var. 1)": {
+  "titanium": 1
+ },
+ "Lunar Industry Complex": {
+  "titanium": 2
+ },
+ "Lunar Mine": {
+  "titanium": 1
+ },
+ "Lunar Observation Post": {
+  "titanium": 1
+ },
+ "Mare Imbrium Mine": {
+  "titanium": 1
+ },
+ "Mare Nectaris Mine": {
+  "titanium": 1
+ },
+ "Mare Nubium Mine": {
+  "titanium": 1
+ },
+ "Mare Serenitatis Mine": {
+  "steel": 1,
+  "titanium": 2
+ },
+ "Mining Robots Manuf. Center": {
+  "titanium": 1
+ },
+ "Momentum Virium Habitat": {
+  "titanium": 1
+ },
+ "New Venice": {
+  "plants": 2
+ },
+ "Pride of the Earth Arkship": {
+  "titanium": 2
+ },
+ "Road Infrastructure": {
+  "steel": 1
+ },
+ "Sinus Iridum Road Network": {
+  "steel": 1
+ },
+ "Small Duty Rovers": {
+  "titanium": 1
+ },
+ "Sphere Habitats": {
+  "titanium": 1
+ },
+ "Subterranean Habitats": {
+  "steel": 2
+ },
+ "The Womb": {
+  "titanium": 2
+ },
+ "Titanium Extraction Center": {
+  "titanium": 2
+ },
+ "Tycho Road Network": {
+  "steel": 1
+ },
+ "Water Treatment Complex": {
+  "titanium": 1
+ },
+ "Wetlands": {
+  "plants": 4
+ }
+}
