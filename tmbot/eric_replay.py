@@ -213,7 +213,7 @@ def _pass_to(prompt):
 
 def draft_picks(gdir, color):
     """Eric's draft picks, recovered from the two bot seats around him:
-    [(gen, pack he was handed, his pick, public table at that moment)].
+    [(gen, pack he was handed, his pick, public table at that moment, color he passed to)].
     The seat that passes to Eric shows his pack (its offer minus its pick); the seat after him is
     later offered that pack minus Eric's pick. Needs the 'offered' field (journals from Nov 2 on)."""
     rows = [r for r in _journal(gdir) if r.get("phase") in ("drafting", "initial_drafting")
@@ -234,7 +234,8 @@ def draft_picks(gdir, color):
                 left = o["offered"]
                 if len(left) == len(pack) - 1 and set(left) <= set(pack):
                     pick = (set(pack) - set(left)).pop()
-                    out.append((gen, pack, pick, r.get("table")))
+                    names = {p.get("name"): p.get("color") for p in ((r.get("table") or {}).get("players") or [])}
+                    out.append((gen, pack, pick, r.get("table"), names.get(o.get("seat"))))
                     break
     return out
 
@@ -271,12 +272,14 @@ def draft_agreement(game_list=None, level=6):
     hits = n = rank_sum = 0
     misses = []
     for gdir, view, color in game_list:
-        for gen, pack, pick, table in draft_picks(gdir, color):
+        for gen, pack, pick, table, nxt in draft_picks(gdir, color):
             if any((all_cards().get(x) or {}).get("type") in ("prelude", "ceo", "corporation") for x in pack):
                 continue  # project-card drafts only; preludes and CEOs are picked by other code
             brain = Brain(level, {}, random.Random(1))
             brain.observe(table_view(view, color, gen, table))
-            node = {"type": "card", "title": "Select a card to keep and pass the rest", "min": 1, "max": 1,
+            node = {"type": "card", "min": 1, "max": 1,
+                    "title": {"message": "Select a card to keep and pass the rest to ${0}",
+                              "data": [{"type": 2, "value": nxt}]},
                     "cards": [{"name": x, "calculatedCost": (all_cards().get(x) or {}).get("cost", 0)} for x in pack]}
             got = (brain.choose_cards(node, {}) or [None])[0]
             hits += got == pick

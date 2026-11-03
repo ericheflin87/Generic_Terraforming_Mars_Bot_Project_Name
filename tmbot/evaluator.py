@@ -28,6 +28,7 @@ from . import eric_style as eric
 from . import actions as acts
 from . import tierlist as tier
 from . import colonies as col
+from . import triggers as trg
 
 GROWTH = float(__import__("os").environ.get("TMBOT_GROWTH", 0.20))  # return per generation of a reinvested M€.
 # 0.20 reproduces the community value table for 3p/WGT (1 M€-prod ~5-6 M€ in gen 1, 1 TR ~7.5 M€,
@@ -67,6 +68,9 @@ def engine_income(p):
 # Game-length tunables, fitted by replaying 5 of Eric's games (Nov 2: mean miss 0.89 gens, overestimates x1.5)
 PACE = dict(grow=0.12, wdiv=6.0, floor=1.0, floor_gen=6, taper=0.0, share=1.0)
 TRADE_FIRST_MIN = 2.0  # net M€ a trade must clear to be taken before ordinary plays
+# Draft: requirement-gap units closed per generation, how much a wait costs, option smoothing,
+# share of a held card's value credited to a tag it needs, and how much denial counts
+DRAFT = dict(req_per_gen=1.5, wait_decay=0.6, wait_cost=1.0, soft=2.5, need_share=0.3, need_cap=12.0, deny=0.8)
 
 # "Pay trade fee" choices: Pay 9 M€ / Pay 3 energy / Pay 1 floater (use Titan Floating Launch-pad action)...
 _FEE_RE = re.compile(r"^pay (\d+) (m€|megacredits|energy|titanium|floaters?|data|supply chain)(?: resources)?( \(use .*\))?$")
@@ -496,8 +500,15 @@ def card_value(name, st, know=1.0, played=False):
     v += 0.6 * len([t for t in tags if t != "event"]) * min(1.0, G / 4)
     if "science" in tags:
         v += 0.8 * min(1.0, G / 3)
-    if c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp:
+    is_corp = c.get("type") == "corporation"
+    if not is_corp and trg.triggers(name) and not (isinstance(vp, dict) and "resourcesHere" in vp):
+        # "When you play a space event, gain 3 M€ and 3 heat": priced from how often we play the tag
+        v += trg.own_trigger_value(name, st)
+    elif c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp:
         v += 2.0 * max(0.0, G - 0.5)  # ongoing effect we do not model precisely
+    if not is_corp:
+        # what this card's tags earn from triggers we already own (Saturn Systems + a Jovian tag)
+        v += trg.tableau_bonus(name, st)
     sm = bd.get("startingMegaCredits") or c.get("startingMegaCredits")
     if sm:
         v += sm
@@ -1677,6 +1688,13 @@ class Brain(v1.Brain):
                 (behaviors().get(c["name"]) or {}).get("startingMegaCredits")
                 or all_cards().get(c["name"], {}).get("startingMegaCredits") or 0)))
             return [c["name"] for c in ranked[:max(lo, 1)]]
+        # Draft of project cards: what the card adds to this round's picks, plus what taking it
+        # keeps from the next player (see _draft_pick)
+        if (self.k.get("full") and ("keep" in t or "draft" in t) and lo == hi == 1 and self.st.np > 1
+                and self.level >= 4 and "draft" not in ABL and not getattr(self, "old_draft", False) and cards
+                and all((all_cards().get(c["name"]) or {}).get("type") in ("automated", "active", "event")
+                        for c in cards)):
+            return [self._draft_pick(cards, node)]
         # Draft / keep-one: own EV + hate-draft cornerstones (meta scales by player count)
         if self.k.get("full") and ("keep" in t or "draft" in t) and lo == hi == 1 and self.st.np > 1:
             def draft_score(c):
@@ -1695,6 +1713,121 @@ class Brain(v1.Brain):
             ranked = sorted(cards, key=lambda c: -self._prelude_value(c["name"]))
             return [c["name"] for c in ranked[:n_pick]]
         return super().choose_cards(node, ctx)
+
+    # ---- draft ----
+    # Eric drafts toward a plan; the old score was "value if played now - 45% of cost + a fixed
+    # deny list", which agreed with 2 of his 14 recorded picks (se176fbeb9241).
+    def _draft_net(self, name, cost, st, value):
+        """What a card is worth if we buy it this round: its value once we can play it, minus the
+        cost and the 3 M€ to buy it. None when it can never be played in time."""
+        gap = _req_gap(name, st)
+        if gap >= 99:
+            return None  # a max requirement already passed
+        G = st.gens_left
+        wait = gap / DRAFT["req_per_gen"] if gap > 0 else 0.0
+        if wait >= G - 0.3:
+            return None
+        v = value * max(0.0, 1.0 - DRAFT["wait_decay"] * wait / max(1.0, G)) - DRAFT["wait_cost"] * wait
+        return v - cost * st.money_weight() - 3.0
+
+    @staticmethod
+    def _soft(x):
+        """Smooth max(0, x): a card we'd probably not buy keeps a little option value."""
+        if x is None:
+            return 0.0
+        T = DRAFT["soft"]
+        return T * math.log1p(math.exp(min(40.0, x / T)))
+
+    def _tag_need_bonus(self, name, held, cv_of):
+        """Tags that bring a card we hold closer to its tag requirement (a 5th science tag for Warp Drive)."""
+        st = self.st
+        tags = trg.card_tags(name)
+        mine = st.me_p.get("tags") or st.me.get("tags") or {}
+        bonus = 0.0
+        for h, h_cost in held:
+            for r in (all_cards().get(h) or {}).get("requirements") or []:
+                if not isinstance(r, dict) or "tag" not in r or r.get("max"):
+                    continue
+                missing = int(r.get("count") or 1) - int(mine.get(r["tag"]) or 0)
+                if missing > 0 and r["tag"] in tags:
+                    bonus += DRAFT["need_share"] * max(0.0, cv_of(h) - h_cost * st.money_weight()) / missing
+        return min(bonus, DRAFT["need_cap"])
+
+    def _seat_state(self, color):
+        """The table from another player's seat, public information only."""
+        view = self.st.view
+        p = next((p for p in view.get("players") or [] if p.get("color") == color), None)
+        if p is None:
+            return None
+        v = dict(view)
+        v["thisPlayer"], v["cardsInHand"], v["draftedCards"] = p, [], []
+        try:
+            return State(v, getattr(self, "pace_hist", None) if self.k["plan"] else None,
+                         getattr(self, "track_hist", None) if self.k["plan"] else None)
+        except Exception:
+            return None
+
+    @staticmethod
+    def _pass_color(node):
+        t = node.get("title")
+        if isinstance(t, dict):
+            for d in t.get("data") or []:
+                if isinstance(d, dict) and d.get("type") == 2:
+                    return d.get("value")
+        return None
+
+    def _draft_pick(self, cards, node):
+        st = self.st
+        cache = {}
+
+        def cv_of(n):
+            if n not in cache:
+                cache[n] = self.cv(n)
+            return cache[n]
+
+        drafted = [(c["name"], c.get("calculatedCost", 0) or 0) for c in st.view.get("draftedCards") or []]
+        hand = [(c["name"], c.get("calculatedCost", 0) or 0) for c in st.view.get("cardsInHand") or []]
+        held = drafted + hand
+
+        def own(name, cost):
+            fit = self._tag_need_bonus(name, held, cv_of)
+            return self._soft(self._draft_net(name, cost, st, cv_of(name) + fit))
+
+        # How many of this round's cards we'll buy: the rest only matter if they beat one of those
+        try:
+            k = max(1, int(round(eric.buy_count_target(st))))
+        except Exception:
+            k = 2
+        cash = (st.me.get("megacredits") or 0) + _mcprod(st.me) + (st.me.get("terraformRating") or 20)
+        k = max(1, min(k, int(cash // 8)))
+        kept = sorted((own(n, c) for n, c in drafted), reverse=True)
+
+        def top(vals):
+            return sum(sorted(vals, reverse=True)[:k])
+
+        base = top(kept)
+        # What the next player would take from what we pass
+        opp_st = self._seat_state(self._pass_color(node))
+        opp = {}
+        if opp_st is not None:
+            for c in cards:
+                n = c["name"]
+                cost = (all_cards().get(n) or {}).get("cost", 0) or 0
+                ov = card_value(n, opp_st, self.k["know"]) + tier.bonus(n, opp_st)
+                opp[n] = self._soft(self._draft_net(n, cost, opp_st, ov))
+        w_deny = DRAFT["deny"] / max(1, st.np - 1)
+
+        def score(c):
+            n = c["name"]
+            mine = own(n, c.get("calculatedCost", 0) or 0)
+            gain = top(kept + [mine]) - base
+            deny = 0.0
+            if opp:
+                rest = [v for x, v in opp.items() if x != n]
+                deny = max(0.0, max(opp.values()) - (max(rest) if rest else 0.0))
+            return gain + w_deny * deny + 0.05 * mine
+
+        return max(cards, key=score)["name"]
 
     def _buy(self, node):
         """Buy cards Eric-style: ~2–3/gen when we can *play* them soon; never warehouse unaffordables.

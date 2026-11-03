@@ -9,6 +9,11 @@ from .evaluator_v1 import Brain as BrainV1
 from .evaluator_v2_premeta import Brain as BrainV2Old
 from .evaluator_v2_grok import Brain as BrainV2Grok
 from .evaluator_v2_nov1 import Brain as BrainV2Nov1
+
+
+class BrainOldDraft(Brain):
+    """Current engine with the pre-Nov-2 draft score (bench comparison only)."""
+    old_draft = True
 from . import archive as game_archive
 
 
@@ -120,7 +125,7 @@ class SeatRunner(threading.Thread):
         session = self.sup.session_for(view["game"].get("spectatorId") or self.base + "|" + view["game"].get("name", ""))
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
-        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1}.get(self.engine, Brain)(self.level, briefing, self.rng)
+        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1, "v2olddraft": BrainOldDraft}.get(self.engine, Brain)(self.level, briefing, self.rng)
         name = view.get("thisPlayer", {}).get("name", "?")
         idle = 0.2 if not self.client.public else 2.0
         while not self.sup.stopping and not self.stop:

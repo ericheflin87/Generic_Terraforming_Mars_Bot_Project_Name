@@ -325,6 +325,24 @@ The bots logged every pack. With you seated between two bots, 14 of your project
 - **Your picks follow a plan.** Fueled Generators, Energy Saving, Geothermal Power, Lunar Beam and Electro Catapult all feed the energy you pay trades with. Hackers and Sabotage are take-that cards. Spin-off Department and Supermarkets fit cards you already held.
 - **The bot picked the generically strongest card** (AI Central, Self-replicating Robots, Red Spot Observatory, Topsoil Contract). Its draft score is "value if played right now, minus 45% of the cost, plus a bonus for a fixed list of cards to deny." It never looks at its own hand, its corporation's plan, whether it can meet the requirement soon, or what it passes on.
 
+**Rebuilt draft (after this game).** The bots now ask your questions about each card in a pack:
+1. **Can I play it, and when?** A max requirement already passed means the card only counts for denial. Every generation of waiting for a requirement discounts it.
+2. **Does it fit what I have?** Card trigger effects are now read from the card art (39 cards: Saturn Systems, Point Luna, Arklight, Media Group, Optimal Aerobraking...). A Jovian card is worth more next to Saturn Systems, an Earth card next to Point Luna. A tag that brings a held card closer to its requirement counts too. This also feeds buying and playing.
+3. **Can I afford it this round?** A card only adds value if it would make the cut among the cards the bot can actually buy this round.
+4. **What am I passing on?** The pack is valued from the next player's seat. Taking their favorite is worth the gap to their second choice.
+
+Against your 14 recorded picks it now matches 3 instead of 2. The misses that remain are card values: Energy Saving and Hackers are custom server code the bot can't read, so they score near zero or negative.
+
+Local bench, 6 games, seats rotated: same engine with the new draft vs the old draft vs the Nov 1 model:
+
+| | Avg VP | Games won | M€ prod gen 10 | Cards played | Cards sold |
+|---|---|---|---|---|---|
+| New draft | 186 | 4 | 18 | 60 | 4 |
+| Old draft | 169 | 2 | 13 | 51 | 12 |
+| Nov 1 model | 154 | 0 | 6 | 71 | 10 |
+
+The new draft sold a third as many cards: it drafts what it can play.
+
 ---
 
 ## Both of you

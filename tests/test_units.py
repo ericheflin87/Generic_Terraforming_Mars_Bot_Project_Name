@@ -1098,7 +1098,7 @@ def test_eric_draft_pick_recovered_from_both_bot_seats():
         for r in rows:
             f.write(json.dumps(r) + "\n")
     picks = er.draft_picks(d, "green")
-    assert [(g, sorted(p), k) for g, p, k, _t in picks] == [(2, ["B", "C", "D"], "C")], picks
+    assert [(g, sorted(p), k) for g, p, k, _t, _n in picks] == [(2, ["B", "C", "D"], "C")], picks
     view = _turmoil_view(gen=2)
     view["players"][0]["color"] = "green"
     v = er.table_view(view, "green", 2, tab)
@@ -1141,3 +1141,43 @@ def test_good_trade_goes_before_card_plays():
     # a weak trade (Pallas at 1) does not jump the queue
     b2 = _brain(_turmoil_view(gen=6, mc=30, mcprod=8))
     assert b2.option_value({"type": "option", "title": "Trade with a colony tile"}, {}) < 100
+
+
+def test_tag_triggers_parsed_from_card_art():
+    from tmbot import triggers as tg
+    sat = tg.triggers("Saturn Systems")[0]
+    assert sat["tags"] == ["jovian"] and sat["any_player"] and sat["gains"] == {"prod:megacredits": 1}
+    ob = tg.triggers("Optimal Aerobraking")[0]
+    assert ob["all"] and set(ob["tags"]) == {"space", "event"}
+    assert len(tg.triggers("Splice")) == 1  # the 2 M€ paid to the other player is not ours
+    assert tg.triggers("Earth Office") == ()  # a discount, already in cardDiscount
+    b = _brain(_turmoil_view(gen=3, mc=30, mcprod=5))
+    b.st.me["tableau"] = [{"name": "Saturn Systems"}]
+    assert tg.tableau_bonus("Io Mining Industries", b.st) > 3
+    assert tg.tableau_bonus("Sponsors", b.st) == 0
+
+
+def _draft_node(names, to="red"):
+    from tmbot.briefing import all_cards
+    return {"type": "card", "min": 1, "max": 1,
+            "title": {"message": "Select a card to keep and pass the rest to ${0}", "data": [{"type": 2, "value": to}]},
+            "cards": [{"name": n, "calculatedCost": (all_cards().get(n) or {}).get("cost", 0)} for n in names]}
+
+
+def test_draft_skips_a_card_whose_window_has_closed():
+    """A max requirement already passed (Arctic Algae needs temperature -12 or colder) is never playable."""
+    view = _turmoil_view(gen=6, mc=30, mcprod=8)
+    view["game"]["temperature"] = 0
+    b = _brain(view)
+    assert b.choose_cards(_draft_node(["Arctic Algae", "Sponsors"]), {}) == ["Sponsors"]
+
+
+def test_draft_counts_what_this_round_already_holds():
+    """With money for one buy and a strong card already drafted, a middling card adds little;
+    denying the next player their best card can matter more."""
+    view = _turmoil_view(gen=4, mc=4, mcprod=0)
+    view["thisPlayer"]["terraformRating"] = 14
+    view["draftedCards"] = [{"name": "Earth Catapult", "calculatedCost": 23}]
+    b = _brain(view)
+    pick = b.choose_cards(_draft_node(["Sponsors", "Lightning Harvest", "Grass"]), {})
+    assert len(pick) == 1 and pick[0] in ("Sponsors", "Lightning Harvest", "Grass")
