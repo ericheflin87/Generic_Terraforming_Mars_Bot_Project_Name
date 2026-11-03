@@ -444,18 +444,20 @@ Still open: the bots value +1 M€ production in gen 1 at only 6.8 M€ (one tit
 
 17 of your picks are recoverable this game. **The rebuilt draft agrees with 8 of them (47%)**, against 3 of 14 last game. The misses were Corroder Suits, Mining Rights, GMO Contract, Improved Moon Concrete, L.T.F. Privileges, Herbivores, Molecular Printing, Diaspora Movement and Lunar Exports. Most are cards that fit your Tharsis/Mining Guild plan (Mining Rights, Corroder Suits, Improved Moon Concrete) where the bot took a generically stronger card.
 
-**Status of the fixes: written and tested, not live yet.** Local bench, 3 bots per game, seats rotated, against the same engine without the fixes:
+**Bench verdict: the three fixes stay off.** Local server, 3 bots per game, seats rotated, each run against two copies of the engine without the fixes:
 
-| Run | Games | Avg VP with fix / without | Wins with fix (seats) / without (seats) | M€ prod gen 5 | M€ prod gen 10 |
+| Run | Games | Avg VP with fix / without | Seats won with fix / without | M€ prod gen 5 | M€ prod gen 10 |
 |---|---|---|---|---|---|
-| All three fixes | 12 | 167 / 168 | 4 (12) / 8 (24) | 4.6 / 4.9 | 10.9 / 13.6 |
-| Opening buy only | 9 | 162 / 175 | 3 (9) / 6 (18) | 7.8 / 3.1 | 14.3 / 10.7 |
-| Card draw only | 9 | 193 / 168 | 2 (9) / 7 (18) | 4.9 / 4.7 | 13.4 / 12.4 |
-| Paid delegates only | 7 | 179 / 177 | 3 (7) / 4 (14) | 6.1 / 5.1 | 16.4 / 11.7 |
+| All three fixes | 12 | 167 / 168 | 4 of 12 / 8 of 24 | 4.6 / 4.9 | 10.9 / 13.6 |
+| All three fixes | 18 | 164 / 174 | 4 of 18 / 14 of 36 | 5.9 / 5.3 | 13.6 / 12.3 |
+| Opening buy only | 9 | 162 / 175 | 3 of 9 / 6 of 18 | 7.8 / 3.1 | 14.3 / 10.7 |
+| Card draw only | 9 | 193 / 168 | 2 of 9 / 7 of 18 | 4.9 / 4.7 | 13.4 / 12.4 |
+| Paid delegates only | 7 | 179 / 177 | 3 of 7 / 4 of 14 | 6.1 / 5.1 | 16.4 / 11.7 |
 
-- **No clear gain or loss in bot-vs-bot games.** A 9-game run swings about ±15 VP, and every row is inside that.
-- **The opening-buy fix more than doubles gen-5 production** (7.8 vs 3.1), which is what the bots most lacked in your game.
-- **One game hangs on the local server** with seed 3300+ in the prelude phase: the server waits on a seat whose view has nothing to answer. It hangs even with one bench running. The delegate run's figures come from the 7 games that finished.
+- Over 30 games the three together won 27% of their seats against 37% for the old engine, about 8 VP worse on average. The live bots keep the old behavior; the fixes stay in the code behind switches (bench tags 6u, 6w, 6x, 6z) for later work.
+- The single-fix runs are too small to tell apart from noise (a 9-game run swings about ±15 VP). The opening buy does more than double gen-5 production (7.8 vs 3.1) but didn't turn that into points.
+
+**A bug the bench found: a bot could freeze a game.** The two hung bench games were not a server problem. Luna Trade Federation may pay with titanium where titanium isn't normally allowed, at 1 M€ less than its value (2 instead of 3). The bot counted it at 3: with 2 M€ and 7 titanium it offered 2 M€ + 1 Ti for a 5 M€ delegate, the server refused, and the bot repeated the same answer every 5 seconds. Fixed: titanium now counts at the server's value, and the corrected payment was accepted in the stuck game. It never happened live, but any bot playing Luna Trade Federation could have hit it.
 
 ---
 
