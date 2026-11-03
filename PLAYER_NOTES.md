@@ -345,6 +345,145 @@ The new draft sold a third as many cards: it drafts what it can play.
 
 ---
 
+## Game s6e6f70dc063a: 3 players, 14 gens. Eric 296, Schlit 93, Guy 82
+
+Same settings as before, 3 players: you against two bots (Guy and Schlit). Colonies Ceres, Enceladus, Ganymede, Leavitt, Titan; One Giant Step and Lunar Magnate in place of the moon milestone and award from last time. The bots' game-length estimate ran about 1 generation long early (15 at gen 1, true 14) and was exact from gen 9.
+
+VP at the end of each generation, and M€ production:
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 19 | 19 | 20 | 21 | 24 | 36 | 40 | 55 | 79 | 103 | 136 | 199 | 296 |
+| Schlit | 19 | 20 | 16 | 16 | 27 | 29 | 38 | 44 | 50 | 55 | 64 | 75 | 85 | 93 |
+| Guy | 19 | 21 | 18 | 27 | 28 | 29 | 32 | 34 | 39 | 48 | 53 | 62 | 72 | 82 |
+| M€ prod Eric | 2 | 2 | 11 | 20 | 33 | 36 | 38 | 39 | 41 | 43 | 50 | 78 | 112 | 146 |
+| M€ prod Schlit | 0 | 0 | 4 | 4 | 4 | 4 | 7 | 7 | 10 | 9 | 13 | 15 | 15 | 16 |
+| M€ prod Guy | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 7 | 9 | 15 | 16 | 18 | 18 | 20 |
+
+### Eric
+
+Tharsis Republic + Mining Guild (Merger, Old Mining Colony), Faraday. You played 110 cards; the bots played 43 and 38. This is your best game in the archive. The review below covers every card you played, the cash you carried, your trades, your delegates and the end game.
+
+**What went right**
+- **Engine: 2 to 33 M€ production in four generations.** Tharsis cities with Immigrant City (each city you placed gave +2 M€ production and 3 M€), Toll Station, Interplanetary Trade, Sponsors, Immigration Shuttles. Then 50 to 146 in the last four generations (Gyropolis, Cyberia Systems, the city spree).
+- **Hand discipline, a big step up from last game.** You bought about 55 cards, sold 1 (gen 3) and finished with 1 in hand. Last game it was about 11 dead cards.
+- **Awards: funded earlier this time** (gens 7, 9 and 10; last game 9–10), 42 M€ for 15 VP. You won them 105–39 (Innovator), 26–7 (Manufacturer) and 49–13 (Physicist).
+- **Turmoil: chairman 6 times** (gens 1, 3, 7, 10, 11, 13), +6 TR.
+- **Steel and titanium went into cards.** Most of your gen 12–14 building cards were paid in steel you had in surplus, so they cost almost nothing.
+
+**Generation by generation** (start-of-generation cash and production; spent = M€ plus steel at 2 and titanium at 3)
+
+| Gen | Start M€ | M€ prod | Bought | Played | Spent | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 7 | 6 | 9 | Merger into Mining Guild, Old Mining Colony, Faraday, Mining Rights. 2 delegates, chairman |
+| 2 | 30 | 2 | 3 | 2 | 26 | Corroder Suits, Darkside Mining Syndicate |
+| 3 | 29 | 4 | 3 | 3 | 35 | Immigrant City, Olympus Conference, Toll Station. 3 delegates (2 paid, 10 M€), chairman. Sold 1 |
+| 4 | 36 | 11 | 2 | 2 | 38 | Darkside Incubation Plant, Interplanetary Trade. **Guy claims Landshaper** |
+| 5 | 46 | 20 | 4 | 6 | 53 | Space Port, Sponsors, Conscription, Immigration Shuttles, GMO Contract, Rotator Impacts. **Schlit claims Sponsor** |
+| 6 | 50 | 33 | 3 | 2 | 48 | Strip Mine, Momentum Virium Habitat |
+| 7 | 62 | 36 | 3 | 4 | 34 | Manufacturer funded, Enceladus colony, Herbivores, Orbital Cleanup, first trade. **Schlit claims Hoverlord (last slot)** |
+| 8 | 69 | 36 | 4 | 10 | 102 | AI Central, Luna Archives, Lunar Beam, Medical Lab... |
+| 9 | 75 | 39 | 4 | 8 | 101 | Innovator funded, Io Mining Industries, Physics Complex |
+| 10 | 79 | 41 | 3 | 12 | 116 | Physicist funded, Beam From A Thorium Asteroid, Titan colony |
+| 11 | 70 | 42 | 3 | 12 | 105 | 3 City SPs, Venus Allies, Inventors' Guild, Business Network |
+| 12 | 101 | 57 | 5 | 15 | 191 | Gyropolis, Cyberia Systems, Terraforming Ganymede (+5 TR), Venusian Animals (18 VP) |
+| 13 | 194 | 109 | 4 | 20 | 248 | 5 City SPs, Copernicus Tower, Off-World City Living, 6 oceans' worth of events |
+| 14 | 231 | 133 | 5 | 8 | 75 + SPs | 15 Greenery SPs and 5 plant conversions, 1 City SP |
+
+You never carried much cash: 0–13 M€ into each of gens 2–12. You spent your money every generation.
+
+**Where the remaining points were, biggest first**
+
+1. **Milestones: none for you. All three went to the bots by gen 7, and you were one step from two of them.** Swing: up to 20 VP.
+   - *Sponsor, gen 5, lost on play order.* It needs 3 active or automated cards costing 20 or more. Interplanetary Trade (gen 4) and Space Port (your first gen-5 play) made two. On your next turn you played Sponsors and Conscription, and Schlit claimed Sponsor right after. Immigration Shuttles (cost 31) plus the claim that turn (3 Ti, 3 + 8 M€) would have won it.
+   - *Landshaper, gen 4, lost by 1 M€.* You had the Tharsis city and the Mining Rights tile from gen 1. Your first turn in gen 4 came before Guy's claim. You started gen 4 with 36 M€; after buying 2 cards (6 M€) you needed 31 for a Greenery SP plus the claim, and had 30. The 10 M€ for two paid delegates in gen 3 would have covered it.
+     - Those delegates did make you chairman (+1 TR), and probably cut your War on Earth loss (you lost 2 TR).
+     - Landshaper was worth 5 VP to you plus the greenery's VP and TR, and took 5 from Guy.
+   - Your first greenery came in gen 11. This is the fourth game in a row a bot has taken a milestone you were one cheap action from.
+2. **11 paid delegates, 55 M€.** As chairman you turned that into +6 TR, which is fair value mid-game. Two cases weren't:
+   - gen 3, covered above: those 10 M€ were the Landshaper money;
+   - gen 14: one paid delegate (5 M€). Nothing in Turmoil scores after the last generation.
+3. **Steel overflow.** You held 6–20 steel at the start of every generation and finished with 54 (about 38 before the last production phase). You kept adding steel production late, in House Printing (gen 10) and Industrial Microbes (gen 13). Steel can't pay for city or greenery SPs, so after about gen 11 extra steel production is only worth it with building cards still to play. M€ production is better.
+4. **Late cards paid in M€ that returned little:**
+
+   | Card | Gen | M€ | VP |
+   |---|---|---|---|
+   | Artificial Photosynthesis | 13 | 12 | 0 (two production phases left) |
+   | Ecological Zone | 14 | 12 | 1 |
+   | Refugee Camps | 14 | 8 | 1 |
+   | Venus Magnetizer | 12 | 7 | 0 |
+   | Sub-zero Salt Fish | 14 | 5 | 0 |
+   | Extremophiles | 12 | 3 | 0 |
+   | Floater Leasing | 13 | 3 | 0 |
+
+   That's about 50 M€ for 2 VP. Your Greenery SPs in the same generations scored about 2–3 VP for 23 M€, so call it 3 VP. The rule: in the last generation a card has to beat a greenery next to your cities.
+5. **Trading.**
+   - No trades in gens 1–6. That was probably right: your only colony tile was Ceres (steel), and you were already steel-flooded.
+   - The second fleet arrived for gen 6, but you traded once in gens 6–8 (1 of 6 possible), then twice every generation from gen 9.
+   - With no energy production until gen 9, each trade cost 9 M€, so those idle slots cost little. I can't value them exactly from the logs.
+6. **Game length (only if margin matters).** You closed the game: 6 of the last oceans in gens 12–13 (Ice Asteroid, Large Convoy, Imported Hydrogen, Convoy From Europa, Water Import From Europa). With 146 M€ production you scored 97 VP in the last generation and the bots about 10. Holding the oceans back one more generation would have added roughly another 100. For winning, ending it was correct.
+
+### The bots this game
+
+**Both bots sat at 3–4 M€ production from gen 3 to gen 7, while you were at 20–38.** Everything below follows from that.
+
+- **Guy (Nirgal Enterprises, Power Generation, Space Lanes) kept 1 of his 10 opening cards: Earth Elevator (43 M€).** It scored highest on its own and used 46 of the 50 M€ budget, so nothing else fit. He played it in gen 13. With no cards to play, the gen-1 money went to a 17 M€ colony.
+  - The opening hand was also scored on an empty board. Domed Crater and Noctis City (each −1 energy, +3 M€ production) looked like they cut energy Guy didn't have. Nirgal plus Power Generation was about to give him 4.
+- **Paying for cards it couldn't play.** Guy used Restricted Area (2 M€ a card) 13 times with 8–15 cards in hand and 3 M€ production, then sold 16 cards (7 in gen 10, 7 in gen 13). Schlit drew 21 times from Sub-Crust Measurements and Venus Orbital Survey and sold 18, including 13 in gen 11. The bot valued every drawn card at ~3.5 M€, whatever the hand.
+- **9 paid delegates, 45 M€.** Each scored −0.2 to +2.2 after the 5 M€ fee, which was enough to beat passing. Six of them were Guy's, in gens 6–11, at 3–16 M€ production.
+- Guy's milestones and awards were free (Nirgal) and he never funded an award. He wasn't second in any of them either, so there was nothing to gain.
+
+**Fixes after this game** (switchable, so the bench compares old and new head to head):
+1. **Opening buy picks the best set that fits the budget**, not the single best card first. It scores cards on the board after the corporation and preludes are in play (their production, stock, tags and tableau). On Guy's hand it now keeps Deuterium Export + Domed Crater, and Domed Crater's value goes from −0.2 to +11 once Power Generation's energy is counted.
+2. **A drawn card is worth what you can afford to play.** The bot compares cards coming in (hand plus ~1.5 draft buys a generation) with the cards its income can pay for (~16 M€ each). Past 1.5× that, a draw is worth 1 M€ (its sell price), so Restricted Area at 2 M€ stops. Rich bots still value draws at full price.
+3. **A paid delegate has to clear +2 M€ after the fee.**
+
+Still open: the bots value +1 M€ production in gen 1 at only 6.8 M€ (one titanium production step at 17.7). Your engine says it's worth more in these 14-generation games. That's the next thing to test.
+
+### Your drafting vs the bot's
+
+17 of your picks are recoverable this game. **The rebuilt draft agrees with 8 of them (47%)**, against 3 of 14 last game. The misses were Corroder Suits, Mining Rights, GMO Contract, Improved Moon Concrete, L.T.F. Privileges, Herbivores, Molecular Printing, Diaspora Movement and Lunar Exports. Most are cards that fit your Tharsis/Mining Guild plan (Mining Rights, Corroder Suits, Improved Moon Concrete) where the bot took a generically stronger card.
+
+**Status of the fixes: written and tested, not live yet.** Bench so far, on the local server:
+- all three fixes together, 12 games against two copies of the old code: even (167 vs 168 average VP, a third of the wins each);
+- the card-draw fix alone, 9 games: 193 vs 168 average VP, but 2 wins from 9 seats against 7 from 18;
+- the opening-buy and delegate runs stalled on a local-server hang (two games stuck waiting on a seat), so they have no result yet.
+
+They go live only after those benches finish and show a gain.
+
+---
+
+## How Eric plays: 7 recorded games
+
+You won all 7, by 42 to 203 points. The same strengths and the same leak show up in every game.
+
+| Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
+|---|---|---|---|---|---|---|---|---|---|
+| s8b15e9776bbb | 3p, 16 | 247 | 118 | 10 (Merchant3, Sponsor) | 15 | 169 | 121 / 57 / 5 | 28 (gen 3) | gen 7 |
+| ga53f06603645 | 4p, 13 | 149 | 107 | 5 (Merchant3) | 15 | 84 | 83 / 50 / 1 | 12 (gen 2) | gen 13 |
+| s7d3e348c5454 | 4p, 13 | 154 | 111 | 0 | 15 | 91 | 68 / 39 / 5 | 18 (gen 2) | gen 7 |
+| s8afb08a16ee3 | 4p, 12 | 129 | 87 | 5 (Terran) | 15 | 56 | 64 / 56 / 1 | 8 (gen 4) | gen 10 |
+| sf9935008c881 | 3p, 14 | 218 | 114 | 5 (Sponsor) | 15 | 93 | 104 / 52 / 11 | 10 (gen 6) | gen 8 |
+| se176fbeb9241 | 4p, 11 | 114 | 70 | 5 (Terran) | 15 | 74 | 70 / 42 / 11 | 10 (gen 3) | gen 9 |
+| s6e6f70dc063a | 3p, 14 | 296 | 93 | 0 | 15 | 145 | 110 / 53 / 1 | 13 (gen 7) | gen 11 |
+
+("Played" includes corporations, preludes and CEOs.)
+
+**Strengths, every game**
+- **Awards are perfect: 3 funded, 3 won, 15 VP in all 7 games.** You fund them once nobody can catch you, and nobody has.
+- **Engine first.** This game your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight.
+- **You play what you buy.** Five of the seven games ended with 5 or fewer cards sold. This game: 53 bought, 1 sold, 1 left in hand.
+
+**The leak: milestones.**
+- There were 21 milestone slots across these games. You claimed 6 (30 VP); the bots and Katya claimed the other 15.
+- **Landshaper went to someone else in 4 of 7 games.** It needs a greenery, and your first greenery comes late: gen 7 at the earliest, gen 9 typically, gen 13 at the latest. In this game and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
+- **Sponsor went to someone else in 3 games.** This game it was play order: you had the third qualifying card in hand and played two other cards first.
+- The slots are usually gone by gen 7–8, and the bots claim the moment they qualify.
+
+**One habit that covers most of it:** at the start of each generation from gen 2, check each open milestone. If one cheap action finishes it (a Greenery SP, or playing the qualifying card first), do that action and claim in the same turn, ahead of engine plays. A milestone is 5 VP for 8 M€ and takes 5 from someone else. Your engine plays still win the game; this just stops giving away 10–20 points a game.
+
+---
+
 ## Both of you
 - **Count the milestone race from gen 3.** In all four games a bot took a milestone you were close to:
   - game 1: Lobbyist

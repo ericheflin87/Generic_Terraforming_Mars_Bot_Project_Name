@@ -177,17 +177,10 @@ def archive_game_end(client, view: dict, say=print, sleep_s: float = 1.1) -> Pat
             )
         lines += [
             "",
-            "## Auto checklist (fill after reading end_game_log + decision_journal)",
+            "## Review",
             "",
-            "- [ ] Engine: final M€ prod vs Eric target (fat engine midgame)",
-            "- [ ] Patent sells: count early/mid sells (should be ~0 if solvent)",
-            "- [ ] Play:buy ratio (Eric ~2.3)",
-            "- [ ] Milestones claimed / awards funded wisely",
-            "- [ ] Late City/Greenery/Air Scrapping cash-out",
-            "- [ ] CEO once-per-game used well",
-            "",
-            "Refresh Eric style offline from archives:",
-            "`python -m tmbot.archive --rebuild-notes` then `python -m tmbot.eric_style --rebuild-only`",
+            f"The post-game review (each human's play and the bots') goes into PLAYER_NOTES.md under game {game_id}",
+            "and is copied here once written. Until then this file holds only the scoreboard.",
             "",
         ]
         notes.write_text("\n".join(lines), encoding="utf-8")
