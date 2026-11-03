@@ -31,6 +31,10 @@ class BrainNov3DrawOnly(BrainPreNov3):
 
 class BrainNov3DelOnly(BrainPreNov3):
     nov3_del = True
+
+
+class BrainNov3All(Brain):
+    nov3_buy = nov3_draw = nov3_del = True
 from . import archive as game_archive
 
 
@@ -143,7 +147,7 @@ class SeatRunner(threading.Thread):
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
         policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1, "v2olddraft": BrainOldDraft, "v2prenov3": BrainPreNov3,
-              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly}.get(self.engine, Brain)(self.level, briefing, self.rng)
+              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly, "v2nov3": BrainNov3All}.get(self.engine, Brain)(self.level, briefing, self.rng)
         name = view.get("thisPlayer", {}).get("name", "?")
         idle = 0.2 if not self.client.public else 2.0
         while not self.sup.stopping and not self.stop:

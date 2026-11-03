@@ -55,6 +55,14 @@ class RandomPolicy:
         return self.rng.choice(list(seq))
 
 
+def _ti_value(opts, me):
+    """Titanium's worth for this payment. Luna Trade Federation may spend titanium where it isn't
+    normally allowed, at 1 M€ less (server Player.payingAmount). Counting it at full value
+    underpaid a 5 M€ delegate with 2 M€ + 1 Ti; the server rejected it every retry and the seat hung."""
+    v = me.get("titaniumValue", 3)
+    return v - 1 if not opts.get("titanium") and opts.get("lunaTradeFederationTitanium") else v
+
+
 def pay(cost, opts, me, card=None, alt_first=False):
     """Build a Payment covering `cost`. Default MC first; alt_first spends steel/titanium etc. first
     (what strong players do), keeping MC for other plays."""
@@ -65,7 +73,7 @@ def pay(cost, opts, me, card=None, alt_first=False):
     rest = cost
     p["megacredits"] = min(mc, rest)
     rest -= p["megacredits"]
-    values = {"steel": me.get("steelValue", 2), "titanium": me.get("titaniumValue", 3), "heat": 1,
+    values = {"steel": me.get("steelValue", 2), "titanium": _ti_value(opts, me), "heat": 1,
               "plants": 3, "microbes": 2, "floaters": 3, "seeds": 5, "graphene": 4}
     avail = {"heat": me.get("heat", 0), "steel": me.get("steel", 0), "titanium": me.get("titanium", 0),
              "plants": me.get("plants", 0)}
@@ -96,7 +104,7 @@ def pay(cost, opts, me, card=None, alt_first=False):
 def _pay_alt_first(cost, opts, me, card):
     p = empty_payment()
     rest = cost
-    vals = {"titanium": me.get("titaniumValue", 3), "steel": me.get("steelValue", 2), "seeds": 5, "graphene": 4,
+    vals = {"titanium": _ti_value(opts, me), "steel": me.get("steelValue", 2), "seeds": 5, "graphene": 4,
             "floaters": 3, "microbes": 2, "plants": 3}
     for k in ("titanium", "steel", "seeds", "graphene", "floaters", "microbes"):
         allowed = opts.get(k) or (k == "titanium" and opts.get("lunaTradeFederationTitanium"))

@@ -1190,6 +1190,7 @@ def test_opening_buy_takes_the_best_set_not_one_big_card():
     v["game"].update(temperature=-30, oxygenLevel=0, oceans=0, venusScaleLevel=0)
     v["thisPlayer"]["tags"] = {}
     b = _brain(v)
+    b.nov3_buy = True
     dealt = ["Earth Elevator", "Giant Solar Shade", "Deuterium Export", "Noctis City", "Ants",
              "Hypersensitive Silicon Chip Factory", "Domed Crater"]
     node = {"title": "Select initial cards to buy", "min": 0, "max": 10,
@@ -1210,12 +1211,14 @@ def test_card_draw_worth_little_with_an_unaffordable_hand():
     from tmbot.evaluator import card_draw_value
     rich = _brain(_turmoil_view(gen=7, mc=40, mcprod=30, hand=[]))
     poor = _brain(_turmoil_view(gen=7, mc=6, mcprod=3, hand=["Ants"] * 14))
+    rich.st.nov3_draw = poor.st.nov3_draw = True
     assert card_draw_value(poor.st) <= 1.5 < card_draw_value(rich.st)
 
 
 def test_paid_delegate_needs_a_margin():
     from tmbot import evaluator as ev
     b = _brain(_turmoil_view(gen=7, mc=20, mcprod=8))
+    b.st.nov3_del = True
     orig = ev._party_place_value
     try:
         ev._party_place_value = lambda st, name: 5.5  # net +0.5 after the 5 M€ fee
@@ -1224,3 +1227,16 @@ def test_paid_delegate_needs_a_margin():
         assert ev._delegate_action_value(b.st, free=False) > 2
     finally:
         ev._party_place_value = orig
+
+
+def test_luna_trade_federation_titanium_counts_one_less():
+    """LTF spends titanium as M€ at value-1: 2 M€ + 1 Ti (=4) for a 5 M€ delegate hung a bench seat."""
+    from tmbot.moves import pay
+    opts = {"titanium": False, "lunaTradeFederationTitanium": True, "steel": False, "heat": False}
+    me = {"megacredits": 2, "titanium": 7, "titaniumValue": 3, "steel": 0, "heat": 0}
+    for alt in (False, True):
+        p = pay(5, opts, me, alt_first=alt)
+        assert p["megacredits"] + 2 * p["titanium"] >= 5, p
+    # space cards keep the full value
+    p = pay(9, dict(opts, titanium=True), dict(me, megacredits=0), alt_first=True)
+    assert p["titanium"] == 3, p

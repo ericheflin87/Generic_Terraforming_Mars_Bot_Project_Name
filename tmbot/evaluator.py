@@ -460,7 +460,7 @@ def card_draw_value(st):
     # Community value: a card ~3.5 M€ while there's time to play it, ~2 M€ in the last generation.
     p2 = 0.5 if st.np <= 2 else 0.0
     v = 2.0 + KD + 1.5 * min(1.0, max(0.0, (st.gens_left - 0.5) / 3)) + p2
-    if getattr(st, "nov3_draw", True):
+    if getattr(st, "nov3_draw", False):
         # ...but only while we can afford to play it. Guy (s6e6f70dc063a, 3 M€ production) paid
         # 2 M€ a card on Restricted Area 13 times with 8-15 cards in hand, then sold 16 for 1 M€.
         f = min(1.0, max(0.0, (1.5 - hand_backlog(st)) / 0.5))
@@ -886,7 +886,7 @@ def _delegate_action_value(st, free):
             return -2.5
     if best < 3.0:
         return min(-1.0, net)
-    if getattr(st, "nov3_del", True) and net < 2.0:
+    if getattr(st, "nov3_del", False) and net < 2.0:
         # 9 paid delegates in s6e6f70dc063a (45 M€) at net -0.2..+2.2 while holding unaffordable cards
         return min(-1.0, net)
     return net
@@ -894,8 +894,9 @@ def _delegate_action_value(st, free):
 
 class Brain(v1.Brain):
     """Same interface and level knobs as v1; valuation is the rollout model above."""
-    # Nov 3 fixes, switchable for the bench: opening buy, card-draw backlog, paid-delegate margin
-    nov3_buy = nov3_draw = nov3_del = True
+    # Nov 3 fixes, switchable for the bench: opening buy, card-draw backlog, paid-delegate margin.
+    # Off: together they lost on the bench (30 games: 27% wins vs 37% for the old code, ~-8 VP).
+    nov3_buy = nov3_draw = nov3_del = False
 
     def _flag(self, st):
         st.nov3_draw, st.nov3_del = self.nov3_draw, self.nov3_del
