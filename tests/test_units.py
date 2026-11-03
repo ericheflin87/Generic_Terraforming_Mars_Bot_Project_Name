@@ -1181,3 +1181,46 @@ def test_draft_counts_what_this_round_already_holds():
     b = _brain(view)
     pick = b.choose_cards(_draft_node(["Sponsors", "Lightning Harvest", "Grass"]), {})
     assert len(pick) == 1 and pick[0] in ("Sponsors", "Lightning Harvest", "Grass")
+
+
+def test_opening_buy_takes_the_best_set_not_one_big_card():
+    """Guy (Nirgal, s6e6f70dc063a) kept only Earth Elevator: best single score, then nothing fit."""
+    from tmbot.briefing import all_cards
+    v = _turmoil_view(gen=1, mc=0, mcprod=0, energy_prod=0)
+    v["game"].update(temperature=-30, oxygenLevel=0, oceans=0, venusScaleLevel=0)
+    v["thisPlayer"]["tags"] = {}
+    b = _brain(v)
+    dealt = ["Earth Elevator", "Giant Solar Shade", "Deuterium Export", "Noctis City", "Ants",
+             "Hypersensitive Silicon Chip Factory", "Domed Crater"]
+    node = {"title": "Select initial cards to buy", "min": 0, "max": 10,
+            "cards": [{"name": n, "calculatedCost": all_cards()[n]["cost"]} for n in dealt]}
+    ctx = {"opening_corp": "Nirgal Enterprises", "opening_preludes": ["Space Lanes", "Power Generation"]}
+    out = b.choose_cards(node, ctx)
+    assert out != ["Earth Elevator"] and len(out) >= 2, out
+    # Power Generation's energy pays for Domed Crater's energy cut
+    ost = b._opening_state(ctx)
+    assert ost.me["energyProduction"] == 4
+    saved, b.st = b.st, ost
+    with_energy = b.cv("Domed Crater")
+    b.st = saved
+    assert with_energy > b.cv("Domed Crater") + 5
+
+
+def test_card_draw_worth_little_with_an_unaffordable_hand():
+    from tmbot.evaluator import card_draw_value
+    rich = _brain(_turmoil_view(gen=7, mc=40, mcprod=30, hand=[]))
+    poor = _brain(_turmoil_view(gen=7, mc=6, mcprod=3, hand=["Ants"] * 14))
+    assert card_draw_value(poor.st) <= 1.5 < card_draw_value(rich.st)
+
+
+def test_paid_delegate_needs_a_margin():
+    from tmbot import evaluator as ev
+    b = _brain(_turmoil_view(gen=7, mc=20, mcprod=8))
+    orig = ev._party_place_value
+    try:
+        ev._party_place_value = lambda st, name: 5.5  # net +0.5 after the 5 M€ fee
+        assert ev._delegate_action_value(b.st, free=False) < 0
+        ev._party_place_value = lambda st, name: 9.0
+        assert ev._delegate_action_value(b.st, free=False) > 2
+    finally:
+        ev._party_place_value = orig

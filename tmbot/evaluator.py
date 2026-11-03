@@ -443,12 +443,29 @@ MOON_SP = [
 SP_ALL = list(SP_TABLE) + [(k, e) for k, e, _, _ in MOON_SP]
 
 
+def hand_backlog(st):
+    """Cards already coming to us (hand + ~1.5 draft buys a generation) over the cards the rest of
+    our income can pay for (~16 M€ each, buy included). Above 1 the extra cards end up sold."""
+    me = st.me
+    hand = len((getattr(st, "view", None) or {}).get("cardsInHand") or []) or (me.get("cardsInHandNbr") or 0)
+    G = max(0.5, st.gens_left)
+    cash = me.get("megacredits") or 0
+    capacity = (cash + engine_income(me) * G) / 16.0
+    return (hand + 1.5 * G) / max(1.0, capacity)
+
+
 def card_draw_value(st):
     """A drawn card is an option: worth more with time to play it (Eric's 'hold cards' style)."""
     # Meta: card draw is the #1 engine pillar; worth more in long/2p games.
     # Community value: a card ~3.5 M€ while there's time to play it, ~2 M€ in the last generation.
     p2 = 0.5 if st.np <= 2 else 0.0
-    return 2.0 + KD + 1.5 * min(1.0, max(0.0, (st.gens_left - 0.5) / 3)) + p2
+    v = 2.0 + KD + 1.5 * min(1.0, max(0.0, (st.gens_left - 0.5) / 3)) + p2
+    if getattr(st, "nov3_draw", True):
+        # ...but only while we can afford to play it. Guy (s6e6f70dc063a, 3 M€ production) paid
+        # 2 M€ a card on Restricted Area 13 times with 8-15 cards in hand, then sold 16 for 1 M€.
+        f = min(1.0, max(0.0, (1.5 - hand_backlog(st)) / 0.5))
+        v = 1.0 + f * (v - 1.0)
+    return v
 
 
 def cards_per_gen(st):
@@ -869,11 +886,20 @@ def _delegate_action_value(st, free):
             return -2.5
     if best < 3.0:
         return min(-1.0, net)
+    if getattr(st, "nov3_del", True) and net < 2.0:
+        # 9 paid delegates in s6e6f70dc063a (45 M€) at net -0.2..+2.2 while holding unaffordable cards
+        return min(-1.0, net)
     return net
 
 
 class Brain(v1.Brain):
     """Same interface and level knobs as v1; valuation is the rollout model above."""
+    # Nov 3 fixes, switchable for the bench: opening buy, card-draw backlog, paid-delegate margin
+    nov3_buy = nov3_draw = nov3_del = True
+
+    def _flag(self, st):
+        st.nov3_draw, st.nov3_del = self.nov3_draw, self.nov3_del
+        return st
 
     def observe(self, view):
         hist = self.__dict__.setdefault("pace_hist", {})
@@ -885,6 +911,7 @@ class Brain(v1.Brain):
         th["moon"].setdefault(gnum, getattr(tmp, "moon_left", 0))
         th["venus"].setdefault(gnum, getattr(tmp, "venus_left", 0))
         self.st = State(view, hist if self.k["plan"] else None, th if self.k["plan"] else None)
+        self._flag(self.st)
         st = self.st
         if gnum != self.gen:
             self.gen = gnum
@@ -1625,30 +1652,93 @@ class Brain(v1.Brain):
         pool = start + pre_mc + (tr + mcprod) * 1.0
         mw = st.money_weight()
         scored = []
-        for c in cards:
-            cost = c.get("calculatedCost", all_cards().get(c["name"], {}).get("cost", 10)) or 0
-            gap = _req_gap(c["name"], st)
-            if gap >= 3:
-                continue  # can't play it for many generations: this is what got sold in gen 1
-            net = self.cv(c["name"]) - cost * mw - 3 - (6 if gap >= 1.5 else 0)
-            scored.append((net, cost, c["name"]))
+        ost = self._opening_state(ctx) if self.nov3_buy else None
+        saved = self.st
+        if ost is not None:
+            self.st = ost
+        try:
+            for c in cards:
+                cost = c.get("calculatedCost", all_cards().get(c["name"], {}).get("cost", 10)) or 0
+                gap = _req_gap(c["name"], self.st)
+                if gap >= 3:
+                    continue  # can't play it for many generations: this is what got sold in gen 1
+                net = self.cv(c["name"]) - cost * mw - 3 - (6 if gap >= 1.5 else 0)
+                scored.append((net, cost, c["name"]))
+        finally:
+            self.st = saved
         scored.sort(reverse=True)
-        out, spent = [], 0.0
-        for net, cost, name in scored:
-            if len(out) >= hi or net <= 0:
-                break
-            # every card costs 3 now; the first few must also be playable from the pool
-            need = 3 + (cost if len(out) < 4 else cost * 0.4)
-            if spent + need > pool:
-                continue
-            out.append(name)
-            spent += need
+        out = []
+        if self.nov3_buy:
+            # Best set that fits, not best-first: Guy (s6e6f70dc063a) kept only Earth Elevator
+            # (43 M€) because it scored highest and then nothing else fit the 50 M€ budget.
+            # Every card costs 3 now; the best 4 must also be playable from the pool.
+            pos = [x for x in scored if x[0] > 0][:12]
+            best, best_v = [], 0.0
+            for mask in range(1, 1 << len(pos)):
+                chosen = [pos[i] for i in range(len(pos)) if mask >> i & 1]
+                if len(chosen) > hi:
+                    continue
+                v = sum(x[0] for x in chosen)
+                if v <= best_v:
+                    continue
+                need = sum(3 + (cost if i < 4 else cost * 0.4) for i, (_n, cost, _nm) in enumerate(chosen))
+                if need <= pool:
+                    best, best_v = chosen, v
+            out = [x[2] for x in best]
+        else:
+            spent = 0.0
+            for net, cost, name in scored:
+                if len(out) >= hi or net <= 0:
+                    break
+                # every card costs 3 now; the first few must also be playable from the pool
+                need = 3 + (cost if len(out) < 4 else cost * 0.4)
+                if spent + need > pool:
+                    continue
+                out.append(name)
+                spent += need
         for net, cost, name in scored:
             if len(out) >= lo:
                 break
             if name not in out:
                 out.append(name)
         return out
+
+    _PROD_KEYS = {"megacredits": ("megaCreditProduction", "megacreditProduction"), "steel": ("steelProduction",),
+                  "titanium": ("titaniumProduction",), "plants": ("plantProduction",),
+                  "energy": ("energyProduction",), "heat": ("heatProduction",)}
+
+    def _opening_state(self, ctx):
+        """The board once the chosen corporations and preludes are in play: their production, stock,
+        tags and tableau. The opening hand was scored on an empty board, so Domed Crater and Noctis
+        City looked like they cut energy we didn't have (Guy had 4 from Nirgal + Power Generation)."""
+        import copy
+        names = [n for n in [ctx.get("opening_corp")] + list(ctx.get("opening_preludes") or []) if n]
+        if not names:
+            return None
+        try:
+            v = copy.deepcopy(self.st.view)
+            me = v["thisPlayer"]
+            tags = dict(me.get("tags") or {})
+            tab = list(me.get("tableau") or [])
+            for n in names:
+                b = (behaviors().get(n) or {}).get("behavior") or {}
+                for k, q in (b.get("production") or {}).items():
+                    if isinstance(q, (int, float)) and k in self._PROD_KEYS:
+                        for key in self._PROD_KEYS[k]:
+                            me[key] = (me.get(key) or 0) + q
+                for k, q in (b.get("stock") or {}).items():
+                    if isinstance(q, (int, float)) and k in self._PROD_KEYS:
+                        me[k] = (me.get(k) or 0) + q
+                for t in (all_cards().get(n) or {}).get("tags") or []:
+                    if t:
+                        tags[t] = tags.get(t, 0) + 1
+                tab.append({"name": n})
+            me["tags"], me["tableau"] = tags, tab
+            s = State(v, getattr(self, "pace_hist", None) if self.k["plan"] else None,
+                      getattr(self, "track_hist", None) if self.k["plan"] else None)
+            return self._flag(s)
+        except Exception:
+            return None
 
     def _choose_cards_core(self, node, ctx):
         t = text(node.get("title")).lower()
@@ -1762,8 +1852,9 @@ class Brain(v1.Brain):
         v = dict(view)
         v["thisPlayer"], v["cardsInHand"], v["draftedCards"] = p, [], []
         try:
-            return State(v, getattr(self, "pace_hist", None) if self.k["plan"] else None,
-                         getattr(self, "track_hist", None) if self.k["plan"] else None)
+            s = State(v, getattr(self, "pace_hist", None) if self.k["plan"] else None,
+                      getattr(self, "track_hist", None) if self.k["plan"] else None)
+            return self._flag(s)
         except Exception:
             return None
 

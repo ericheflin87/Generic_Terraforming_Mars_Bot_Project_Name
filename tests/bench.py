@@ -8,7 +8,7 @@ not just who won bot-vs-bot:
 Usage (local server must be running on 127.0.0.1:8765, see bin/tmsrc-start.ps1):
     python tests/bench.py 10 "6,6g,6g"        # new engine vs two copies of Grok's last engine
     python tests/bench.py 10 "6,6,6"          # self-play, new engine only
-Tags: 6 = current engine, 6d = current engine with the old draft score, 6n = Nov 1-2 engine (evaluator_v2_nov1), 6g = frozen Grok engine
+Tags: 6 = current engine, 6d = current engine with the old draft score, 6q = current engine without the Nov 3 fixes (6u / 6w / 6x: only the opening-buy / card-draw / delegate fix), 6n = Nov 1-2 engine (evaluator_v2_nov1), 6g = frozen Grok engine
 (evaluator_v2_grok), 6p = pre-meta, 6o = v1.
 Bench archives go to %TEMP%/tmbot-bench (never into C:/tm-bot/archives).
 """
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tests.localgame import create, eric_preset  # noqa: E402
 from tmbot.runner import Supervisor  # noqa: E402
 
-ENGINE = {"o": "v1", "p": "v2old", "g": "v2grok", "n": "v2nov1", "d": "v2olddraft"}
+ENGINE = {"o": "v1", "p": "v2old", "g": "v2grok", "n": "v2nov1", "d": "v2olddraft", "q": "v2prenov3", "u": "v2buy", "w": "v2draw", "x": "v2del"}
 
 
 def render(m, colors):
@@ -90,7 +90,7 @@ def main(n_games, tags):
         games.append({link.split("id=")[-1]: tag for link, tag in zip(links, rot)})
         for link, tag in zip(links, rot):
             eng = ENGINE.get(tag[-1], "v2")
-            seats.append(sup.add_seat(link, int(tag.rstrip("opgbnd")), seed=gi * 100 + len(seats), engine=eng))
+            seats.append(sup.add_seat(link, int(tag.rstrip("opgbndquwx")), seed=gi * 100 + len(seats), engine=eng))
     sup.wait(int(os.environ.get("TM_TIMEOUT", 7200)))
     sup.stopping = True
     by_tag, wins = collections.defaultdict(list), collections.Counter()

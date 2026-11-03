@@ -444,12 +444,18 @@ Still open: the bots value +1 M€ production in gen 1 at only 6.8 M€ (one tit
 
 17 of your picks are recoverable this game. **The rebuilt draft agrees with 8 of them (47%)**, against 3 of 14 last game. The misses were Corroder Suits, Mining Rights, GMO Contract, Improved Moon Concrete, L.T.F. Privileges, Herbivores, Molecular Printing, Diaspora Movement and Lunar Exports. Most are cards that fit your Tharsis/Mining Guild plan (Mining Rights, Corroder Suits, Improved Moon Concrete) where the bot took a generically stronger card.
 
-**Status of the fixes: written and tested, not live yet.** Bench so far, on the local server:
-- all three fixes together, 12 games against two copies of the old code: even (167 vs 168 average VP, a third of the wins each);
-- the card-draw fix alone, 9 games: 193 vs 168 average VP, but 2 wins from 9 seats against 7 from 18;
-- the opening-buy and delegate runs stalled on a local-server hang (two games stuck waiting on a seat), so they have no result yet.
+**Status of the fixes: written and tested, not live yet.** Local bench, 3 bots per game, seats rotated, against the same engine without the fixes:
 
-They go live only after those benches finish and show a gain.
+| Run | Games | Avg VP with fix / without | Wins with fix (seats) / without (seats) | M€ prod gen 5 | M€ prod gen 10 |
+|---|---|---|---|---|---|
+| All three fixes | 12 | 167 / 168 | 4 (12) / 8 (24) | 4.6 / 4.9 | 10.9 / 13.6 |
+| Opening buy only | 9 | 162 / 175 | 3 (9) / 6 (18) | 7.8 / 3.1 | 14.3 / 10.7 |
+| Card draw only | 9 | 193 / 168 | 2 (9) / 7 (18) | 4.9 / 4.7 | 13.4 / 12.4 |
+| Paid delegates only | 7 | 179 / 177 | 3 (7) / 4 (14) | 6.1 / 5.1 | 16.4 / 11.7 |
+
+- **No clear gain or loss in bot-vs-bot games.** A 9-game run swings about ±15 VP, and every row is inside that.
+- **The opening-buy fix more than doubles gen-5 production** (7.8 vs 3.1), which is what the bots most lacked in your game.
+- **One game hangs on the local server** with seed 3300+ in the prelude phase: the server waits on a seat whose view has nothing to answer. It hangs even with one bench running. The delegate run's figures come from the 7 games that finished.
 
 ---
 

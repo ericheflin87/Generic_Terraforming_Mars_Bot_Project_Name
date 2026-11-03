@@ -14,6 +14,23 @@ from .evaluator_v2_nov1 import Brain as BrainV2Nov1
 class BrainOldDraft(Brain):
     """Current engine with the pre-Nov-2 draft score (bench comparison only)."""
     old_draft = True
+
+
+class BrainPreNov3(Brain):
+    """Current engine without the Nov 3 fixes (bench comparison only)."""
+    nov3_buy = nov3_draw = nov3_del = False
+
+
+class BrainNov3BuyOnly(BrainPreNov3):
+    nov3_buy = True
+
+
+class BrainNov3DrawOnly(BrainPreNov3):
+    nov3_draw = True
+
+
+class BrainNov3DelOnly(BrainPreNov3):
+    nov3_del = True
 from . import archive as game_archive
 
 
@@ -125,7 +142,8 @@ class SeatRunner(threading.Thread):
         session = self.sup.session_for(view["game"].get("spectatorId") or self.base + "|" + view["game"].get("name", ""))
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
-        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1, "v2olddraft": BrainOldDraft}.get(self.engine, Brain)(self.level, briefing, self.rng)
+        policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1, "v2olddraft": BrainOldDraft, "v2prenov3": BrainPreNov3,
+              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly}.get(self.engine, Brain)(self.level, briefing, self.rng)
         name = view.get("thisPlayer", {}).get("name", "?")
         idle = 0.2 if not self.client.public else 2.0
         while not self.sup.stopping and not self.stop:
