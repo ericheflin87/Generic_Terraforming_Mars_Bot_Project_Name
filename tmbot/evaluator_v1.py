@@ -308,6 +308,8 @@ class Brain(RandomPolicy):
         d = desc.lower()
         tags = [t for t in self.TAGS if re.search(rf"\b{t}\b", d)]
         feats = [f for f in ("city", "greenery", "colon", "floater", "delegate", "steel", "heat", "20 m") if f in d]
+        if "cities" in d and "city" not in feats:
+            feats.append("city")  # "Colonies and Cities" (Constructor) counted colonies only
         m = re.search(r"(\d+)", d)
         return tags, feats, (int(m.group(1)) if m else None)
 

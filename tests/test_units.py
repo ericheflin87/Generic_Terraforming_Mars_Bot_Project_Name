@@ -1240,3 +1240,37 @@ def test_luna_trade_federation_titanium_counts_one_less():
     # space cards keep the full value
     p = pay(9, dict(opts, titanium=True), dict(me, megacredits=0), alt_first=True)
     assert p["titanium"] == 3, p
+
+
+def test_award_pick_inside_fund_menu_uses_standings():
+    """sa8f9ea929164 gen 10: the menu was worth funding for one award, but the pick inside used the
+    generic text score and Guy paid 20 M€ for Physicist while trailing Eric 12 to 15."""
+    me = {"color": "red", "name": "Guy", "megacredits": 40, "terraformRating": 37, "megaCreditProduction": 13,
+          "tableau": [], "tags": {"science": 5, "space": 7, "venus": 9}}
+    eric = {"color": "blue", "name": "Eric", "megacredits": 70, "terraformRating": 36, "megaCreditProduction": 18,
+            "tableau": [], "tags": {"science": 6, "space": 9, "venus": 1}}
+    schlit = {"color": "yellow", "name": "Schlit", "megacredits": 40, "terraformRating": 34,
+              "megaCreditProduction": 3, "tableau": [], "tags": {"science": 4, "space": 7, "venus": 2}}
+    sc = lambda a, b, c: [{"color": "red", "score": a}, {"color": "blue", "score": b}, {"color": "yellow", "score": c}]
+    awards = [{"name": "Manufacturer", "playerName": "Eric", "color": "blue", "scores": sc(14, 19, 7)},
+              {"name": "Physicist", "scores": sc(12, 15, 11)},
+              {"name": "Venuphile", "scores": sc(9, 1, 2)}]
+    g = {"generation": 10, "temperature": 10, "oxygenLevel": 11, "oceans": 9, "venusScaleLevel": 20,
+         "spaces": [], "milestones": [], "awards": awards,
+         "gameOptions": {"expansions": {"venus": True}, "requiresVenusTrackCompletion": True}}
+    view = {"game": g, "thisPlayer": me, "players": [schlit, me, eric], "cardsInHand": []}
+    b = _brain(view)
+    node = {"type": "or", "title": "Fund an award (14 M€)", "options": [
+        {"type": "option", "title": "Physicist"}, {"type": "option", "title": "Venuphile"}]}
+    ctx = {"me": me, "view": view, "root": node, "ban_top": set()}
+    phys, venu = (b.option_value(o, ctx) for o in node["options"])
+    assert phys <= -10 < venu, (phys, venu)
+    assert b.choose_or(node, ctx) == 1
+
+
+def test_constructor_counts_cities_and_colonies():
+    from tmbot import evaluator_v1 as v1
+    b = v1.Brain.__new__(v1.Brain)
+    tags, feats, _ = v1.Brain._needs(b, "Have the most Colonies and Cities combined")
+    assert "city" in feats and "colon" in feats
+    assert v1.Brain._my_count(b, {"citiesCount": 13, "coloniesCount": 4, "tags": {}}, tags, feats) == 17

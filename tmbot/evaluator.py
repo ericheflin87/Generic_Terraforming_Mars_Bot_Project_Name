@@ -1077,29 +1077,48 @@ class Brain(v1.Brain):
                 continue
             if "award" in ABL:
                 return super().award_value(o, ctx)
-            p1, p2, proj, sc_now = self.project_award(aw)
-            mine_now = sc_now.get(self.st.my_color, 0)
-            top_now = max(sc_now.values()) if sc_now else 0
-            mine_proj = proj.get(self.st.my_color, 0)
-            top_proj = max((v for c, v in proj.items() if c != self.st.my_color), default=0)
-            # Games 2/3/5: never fund an award we are not projected to win.
-            # Game 5: bots funded Banker/Landlord/Miner while trailing hard → gifted Katya 12 VP.
-            need = 0.68 if self.st.np <= 2 else (0.62 if self.st.np <= 3 else 0.60)
-            # Long games: production awards swing more — demand higher confidence
-            if self.st.gens_left >= 5 and name.lower() in ("banker", "landlord", "miner", "thermalist"):
-                need = max(need, 0.70)
-            if self.level >= 4 and p1 < need:
-                continue
-            if self.level >= 4 and mine_now + 0.01 < top_now:
-                continue  # currently trailing
-            # Require a comfortable projected margin (not a coin-flip lead)
-            margin_need = 2.0 + (1.5 if self.st.gens_left >= 5 else 0.0) + (1.0 if self.st.np >= 4 else 0.0)
-            if self.level >= 4 and mine_proj < top_proj + margin_need:
-                continue
-            exp = 5 * p1 + (2 * p2 if self.st.np > 2 else 0.0)
-            opp_gain = (1 - p1) * 5 / max(1, self.st.np - 1)
-            best = max(best, self.st.mc(exp - 0.75 * opp_gain) - cost * self.st.money_weight())
+            best = max(best, self._one_award_value(aw, cost))
         return best
+
+    def _one_award_value(self, aw, cost):
+        """Net value of funding this one award at `cost` (-10 when we shouldn't fund it)."""
+        name = aw.get("name") or ""
+        p1, p2, proj, sc_now = self.project_award(aw)
+        mine_now = sc_now.get(self.st.my_color, 0)
+        top_now = max(sc_now.values()) if sc_now else 0
+        mine_proj = proj.get(self.st.my_color, 0)
+        top_proj = max((v for c, v in proj.items() if c != self.st.my_color), default=0)
+        # Games 2/3/5: never fund an award we are not projected to win.
+        # Game 5: bots funded Banker/Landlord/Miner while trailing hard → gifted Katya 12 VP.
+        need = 0.68 if self.st.np <= 2 else (0.62 if self.st.np <= 3 else 0.60)
+        # Long games: production awards swing more — demand higher confidence
+        if self.st.gens_left >= 5 and name.lower() in ("banker", "landlord", "miner", "thermalist"):
+            need = max(need, 0.70)
+        if self.level >= 4 and p1 < need:
+            return -10
+        if self.level >= 4 and mine_now + 0.01 < top_now:
+            return -10  # currently trailing
+        # Require a comfortable projected margin (not a coin-flip lead)
+        margin_need = 2.0 + (1.5 if self.st.gens_left >= 5 else 0.0) + (1.0 if self.st.np >= 4 else 0.0)
+        if self.level >= 4 and mine_proj < top_proj + margin_need:
+            return -10
+        exp = 5 * p1 + (2 * p2 if self.st.np > 2 else 0.0)
+        opp_gain = (1 - p1) * 5 / max(1, self.st.np - 1)
+        return self.st.mc(exp - 0.75 * opp_gain) - cost * self.st.money_weight()
+
+    def _award_choice_value(self, o):
+        """Value of one award inside the 'Fund an award' menu, or None if `o` isn't one.
+        The menu's value came from its best award, but the pick inside used the generic text score:
+        sa8f9ea929164 gen 10, Guy paid 20 M€ to fund Physicist while trailing Eric 12 to 15."""
+        if o.get("type") != "option" or "award" in ABL:
+            return None
+        name = text(o.get("title")).strip()
+        awards = self.st.g.get("awards") or []
+        aw = next((a for a in awards if a.get("name") == name), None)
+        if not aw or aw.get("playerName") or aw.get("color"):
+            return None
+        funded = sum(1 for a in awards if a.get("playerName") or a.get("color"))
+        return self._one_award_value(aw, (8, 14, 20)[min(funded, 2)])
 
     def milestone_value(self, o):
         st = self.st
@@ -1130,6 +1149,9 @@ class Brain(v1.Brain):
         st = self.st
         if t.strip() == "undo last action":
             return -1e9
+        aw_v = self._award_choice_value(o)
+        if aw_v is not None:
+            return aw_v
         # Eric-style soft prior (data); applied to menu kinds below via _with_eric
         if t.startswith("pass for this generation"):
             if getattr(st, "final_round", False):

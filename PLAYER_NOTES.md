@@ -461,9 +461,84 @@ Still open: the bots value +1 M€ production in gen 1 at only 6.8 M€ (one tit
 
 ---
 
-## How Eric plays: 7 recorded games
+## Game sa8f9ea929164: 3 players, 13 gens. Eric 174, Guy 123, Schlit 98
 
-You won all 7, by 42 to 203 points. The same strengths and the same leak show up in every game.
+Same settings, you against two bots. Colonies Europa, Ganymede, Leavitt, Mercury, Pallas. Milestones Terran, Landshaper, Merchant3, Sponsor, Lobbyist, Hoverlord, Lunarchitect; awards Collector, Innovator, Constructor, Manufacturer, Physicist, Venuphile, Full Moon.
+
+Your closest 3-player game: 51 points, against 104–203 in the other three (the 4-player games were 42–44). Guy's 123 is the best bot score in the archive (the previous best was 118). The bots ran the same code as last game; only the Luna Trade Federation payment fix was new. So the difference is mostly this game's cards, plus your slower start.
+
+VP at the end of each generation, and M€ production at the start of each:
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 19 | 23 | 27 | 34 | 36 | 40 | 53 | 71 | 90 | 104 | 132 | 174 |
+| Guy | 19 | 21 | 23 | 28 | 29 | 40 | 41 | 49 | 61 | 75 | 90 | 109 | 123 |
+| Schlit | 20 | 21 | 24 | 25 | 28 | 31 | 38 | 44 | 49 | 54 | 69 | 78 | 98 |
+| M€ prod Eric | 0 | 0 | 0 | 1 | 4 | 7 | 7 | 9 | 11 | 18 | 26 | 37 | 59 |
+| M€ prod Guy | 0 | 0 | 0 | 2 | 4 | 4 | 8 | 9 | 8 | 12 | 13 | 14 | 17 |
+| M€ prod Schlit | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 2 | 3 | 5 | 9 | 13 |
+
+You were level with the bots through gen 7 (40 against 41 and 38) and won it in the last six generations, 40 → 174.
+
+### Eric
+
+Valley Trust + Point Luna (Merger), Ulrich, Mining Operations and Aquifer Turbines. 70 cards in your tableau at the end; Guy 37, Schlit 45.
+
+**What went right**
+- **Sponsor, claimed the turn you qualified (gen 5).** Earth Catapult was your third card costing 20 or more, and you claimed right after playing it. Last game Sponsor was lost on play order; this time you played the qualifying card first. The other two slots went to Guy by gen 6 and weren't within your reach. Merchant3 needs 3 of every resource and you had no plant production until gen 11; Terran needs 6 Earth tags and you had 3.
+- **Awards: 15 VP again, for 8 M€.** You funded Manufacturer in gen 8 and won it 21–14. Guy funded Constructor (gen 9) and Physicist (gen 10) while trailing you in both. You won them 17–9 and 25–15. That was a bot bug, fixed below.
+- **Turmoil.** Your delegates kept Kelvinists in power (they pay 1 M€ per heat production). Its rulings paid you 8, 12 and 12 M€ in gens 5, 7 and 9, against 4–7 for Guy and 1–2 for Schlit. Mars First in gen 10 paid you 13 against 7 and 4. You were chairman three times (+3 TR).
+- **Trading.** You traded every generation from gen 2 except gen 5 (15 trades), twice a generation from gen 10.
+- **Late game.** You placed 13 cities (32 VP from cities) and put the gen 12–13 greeneries next to them. Immigration Shuttles paid 7 VP for 29 M€. 84 VP in the last three generations.
+
+**Generation by generation** (start-of-generation cash and production; spent = M€ plus steel at 3 and titanium at 4)
+
+| Gen | Start M€ | M€ prod | Bought | Played | Spent | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 5 | 7 | 13 | Merger into Point Luna, Ulrich, Mining Operations, Aquifer Turbines (ocean), Mars Nomads |
+| 2 | 24 | 0 | 1 | 1 | 26 | Mohole Area (+4 heat production). First trade |
+| 3 | 24 | 0 | 2 | 2 | 33 + colony 17 | Comet (7 Ti), Vote Of No Confidence, colony on Europa. Sold 1 |
+| 4 | 24 | 1 | 2 | 2 | 51 | Electro Catapult, Callisto Penal Mines (+3 M€ production, your first). **Guy claims Merchant3** |
+| 5 | 50 | 4 | 3 | 2 | 31 | Earth Catapult, **Sponsor claimed**, Satellites. 1 paid delegate |
+| 6 | 44 | 7 | 3 | 5 | 53 | Lunar Industry Complex, Robotic Workforce, Convoy From Europa, Decomposers. **Guy claims Lobbyist (last slot)** |
+| 7 | 42 | 7 | 2 | 6 | 76 | Strip Mine, Research Colony, Homeostasis Bureau, Extreme-Cold Fungus, Lunar Trade Fleet. 1 paid delegate |
+| 8 | 52 | 9 | 2 | 4 | 63 + colony 17 | Earth Elevator, Cryo-Sleep, Rover Construction, Hackers. Manufacturer funded |
+| 9 | 57 | 11 | 4 | 10 | 119 | Field-Capped City (first city), Magnetic Shield, L1 Trade Terminal, Venus Orbital Survey, Orbital Cleanup. 2 paid delegates. Guy funds Constructor |
+| 10 | 70 | 18 | 3 | 9 | 114 + SPs 67 | 2 City SPs, colony, Space Port, Comet, Giant Solar Shade, Frontier Town. Temperature and oceans finished. Guy funds Physicist |
+| 11 | 96 | 26 | 3 | 9 | 111 + City SP | Pride of the Earth Arkship, Jovian Lanterns, Luna Metropolis, New Holland, Birds. Sold 2 |
+| 12 | 115 | 37 | 3 | 12 | 158 + 2 City SPs | Immigration Shuttles, Nitrogen-Rich Asteroid, Commercial District, Cartel, Titan Shuttles. First greenery (plant conversion) |
+| 13 | 150 | 59 | 2 | 3 | 40 + SPs 188 | 2 City SPs, 6 Greenery SPs, Luna Train Station, Cultural Metropolis. Sold 2 |
+
+Most of your hand came from draws (Point Luna, Venus Orbital Survey, Research Colony), not purchases. You held 8–14 cards at the start of gens 2–10 but bought only 35 all game, so the big hand cost little. Cash was the limit.
+
+**Where the points went, biggest first**
+
+1. **No M€ production for four generations.** Valley Trust and Point Luna give none, and your gens 1–3 money went into Mars Nomads, Mohole Area, Comet, Vote Of No Confidence and a colony: about 90 M€ of plays that raise TR or heat, not income. Your first M€ production was Callisto Penal Mines in gen 4. You reached 9 by gen 8; last game you were at 36 by gen 6. That's why the bots kept pace until gen 7.
+   - In a 13-generation game, 1 M€ of production bought in gen 2 pays about 12 times. TR in gen 2 is worth about 1 VP plus 1 M€ a generation, so a +2 M€ production card usually beats a TR card that early.
+   - I can't see your hand or your draft picks (the server hides them), so I can't say which production cards you passed over. The pattern to check next time: if your corporations give no M€ production, look for it first in gens 1–3.
+2. **Titanium left over: about 9 at the end (36 M€).** Your titanium production reached 8 in gen 10. You spent 8, 5 and 8 titanium in gens 10–12 and none in gen 13, and finished with 17 after the last production. Like the steel last game: past about gen 10, more titanium production only pays if space cards are still coming.
+3. **Heat after the temperature maxed (gen 10).** You started gen 11 with 19 heat and finished with 54, from 14 heat production. Kelvinists made heat production pay until gen 9, so most of it earned its keep. The production you added after gen 8 (12 → 14) didn't.
+4. **Paid delegates in gen 12 (Unity).** Unity's ruling paid you 15 M€ and Schlit 16, so it didn't gain you anything on him. Small.
+
+**Who closed the game.** Mars and Venus were finished during gen 11, so the Moon set the length: 9 Moon steps were left at the start of gen 12. Schlit took the last 4 in gen 13 while about 55 points behind you. At 59 M€ production you would have scored about 40 more in a 14th generation. That's not your decision, but it's why this margin is smaller than the 97-point final generation last game.
+
+### The bots this game
+
+- **Best bot scores so far, mostly from milestones and the board.** Guy took Merchant3 (gen 4) and Lobbyist (gen 6, 5 delegates that generation) for 10 VP, plus 12 greenery and 18 city VP.
+- **Income is still the weak spot.** Guy had 0 M€ production until gen 4 and 17 by gen 13; Schlit had 0 until gen 6 and 13 at gen 13. They sold 10 and 12 cards.
+- **Guy funded two awards he was losing: 34 M€ for 4 VP, which handed you 10.** A bug, fixed after this game:
+  - The bot valued "Fund an award" by its best award, then picked the award inside the menu with a generic text score that ignored standings. Both times it took one it was trailing: Constructor 3–4 in gen 9, Physicist 12–15 in gen 10.
+  - It also read Constructor ("Colonies and Cities") as colonies only.
+  - Now each award inside the menu gets its own value (standings, projection, cost), and "cities" counts. Two new unit tests fail on the old code and pass on the new.
+  - Check run on the local server, 6 bot-only games on the fixed code: no errors, and the bots funded 18 awards and won or tied all 18.
+- **Gen 7: Guy put 6 delegates into Unity just before passing** (5 paid, 25 M€), after Lobbyist was already claimed. He was chairman in gen 8 (+1 TR), and Unity's ruling paid Guy and Schlit 8 M€ each and you 5. This is what the paid-delegate margin fix targeted; the bench couldn't separate it from noise, so it stays off.
+- **Guy sat on titanium:** 15–17 in gens 11–13, and 16 at the end (64 M€ at his titanium value of 4).
+
+---
+
+## How Eric plays: 8 recorded games
+
+You won all 8, by 42 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -474,18 +549,19 @@ You won all 7, by 42 to 203 points. The same strengths and the same leak show up
 | sf9935008c881 | 3p, 14 | 218 | 114 | 5 (Sponsor) | 15 | 93 | 104 / 52 / 11 | 10 (gen 6) | gen 8 |
 | se176fbeb9241 | 4p, 11 | 114 | 70 | 5 (Terran) | 15 | 74 | 70 / 42 / 11 | 10 (gen 3) | gen 9 |
 | s6e6f70dc063a | 3p, 14 | 296 | 93 | 0 | 15 | 145 | 110 / 53 / 1 | 13 (gen 7) | gen 11 |
+| sa8f9ea929164 | 3p, 13 | 174 | 123 | 5 (Sponsor) | 15 | 68 | 70 / 35 / 5 | 15 (gen 2) | gen 12 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
 **Strengths, every game**
-- **Awards are perfect: 3 funded, 3 won, 15 VP in all 7 games.** You fund them once nobody can catch you, and nobody has.
-- **Engine first.** This game your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight.
-- **You play what you buy.** Five of the seven games ended with 5 or fewer cards sold. This game: 53 bought, 1 sold, 1 left in hand.
+- **Awards are perfect: all 3 won, 15 VP in all 8 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed).
+- **Engine first.** In s6e6f70dc063a your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight. When the engine starts late, the margin shrinks: in sa8f9ea929164 you had no M€ production until gen 4, 9 by gen 8, and won by 51.
+- **You play what you buy.** Six of the eight games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
 
 **The leak: milestones.**
-- There were 21 milestone slots across these games. You claimed 6 (30 VP); the bots and Katya claimed the other 15.
-- **Landshaper went to someone else in 4 of 7 games.** It needs a greenery, and your first greenery comes late: gen 7 at the earliest, gen 9 typically, gen 13 at the latest. In this game and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
-- **Sponsor went to someone else in 3 games.** This game it was play order: you had the third qualifying card in hand and played two other cards first.
+- There were 24 milestone slots across these games. You claimed 7 (35 VP); the bots and Katya claimed the other 17.
+- **Landshaper went to someone else in 4 of 8 games.** It needs a greenery, and your first greenery comes late: gen 7 at the earliest, gen 9 typically, gen 13 at the latest. In s6e6f70dc063a and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
+- **Sponsor went to someone else in 3 games.** In s6e6f70dc063a it was play order: you had the third qualifying card in hand and played two other cards first. In sa8f9ea929164 you played the qualifying card first and claimed it in gen 5, which is the habit below working.
 - The slots are usually gone by gen 7–8, and the bots claim the moment they qualify.
 
 **One habit that covers most of it:** at the start of each generation from gen 2, check each open milestone. If one cheap action finishes it (a Greenery SP, or playing the qualifying card first), do that action and claim in the same turn, ahead of engine plays. A milestone is 5 VP for 8 M€ and takes 5 from someone else. Your engine plays still win the game; this just stops giving away 10–20 points a game.
