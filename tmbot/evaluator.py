@@ -65,8 +65,12 @@ def engine_income(p):
             + 0.8 * (p.get("energyProduction") or 0) + 0.5 * (p.get("heatProduction") or 0))
 
 
-# Game-length tunables, fitted by replaying 5 of Eric's games (Nov 2: mean miss 0.89 gens, overestimates x1.5)
-PACE = dict(grow=0.12, wdiv=6.0, floor=1.0, floor_gen=6, taper=0.0, share=1.0)
+# Game-length tunables, fitted by replaying 5 of Eric's games (Nov 2: mean miss 0.89 gens, overestimates x1.5).
+# rush (Nov 6): Moon/Venus catch-up speed once Mars is done, steps per player per generation, fitted on
+# 10 archived games weighting underestimates double (late-game error 0.61 -> 0.52, underestimate 0.45 -> 0.15)
+PACE = dict(grow=0.12, wdiv=6.0, floor=1.0, floor_gen=6, taper=0.0, share=1.0, rush=1.5, recent=0.5)
+if "rush" in ABL:
+    PACE["rush"] = 0.0  # bench switch: the old whole-table catch-up
 TRADE_FIRST_MIN = 2.0  # net M€ a trade must clear to be taken before ordinary plays
 # Draft: requirement-gap units closed per generation, how much a wait costs, option smoothing,
 # share of a held card's value credited to a tag it needs, and how much denial counts
@@ -87,16 +91,19 @@ def _track_total(g, mx):
     return n
 
 
-def _track_finish(n, own, pace, steps):
+def _track_finish(n, own, pace, steps, rush=0.0):
     """Generations to finish a track with n steps left: it moves at its own pace while the rest of the
-    board still has steps, then gets the whole table's pace (tables rush the Moon/Venus once Mars is
-    done: sf9935008c881 cleared 5 Moon steps in the last generation)."""
+    board still has steps, then speeds up to `rush` steps per generation (tables do push the Moon once
+    Mars is done, but only 2-6 steps a generation: Moon and Venus steps cost a standard project or a
+    card each). rush=0 keeps the old assumption, the whole table's pace, which had the bots at 1.9
+    generations left in gen 11 of 14 in saaef7b876e15 (the last 3 Moon steps took two generations)."""
     own = max(own, 0.1)
     others = max(0.0, steps - n)
     tO = others / max(1.0, pace - own)
     if n <= own * tO:
         return n / own
-    return tO + (n - own * tO) / max(pace, own)
+    fast = max(own, min(pace, rush)) if rush > 0 else max(pace, own)
+    return tO + (n - own * tO) / fast
 
 
 def _track_pace(hist, prior):
@@ -113,7 +120,7 @@ def _track_pace(hist, prior):
 
 class State(v1.State):
     """Live table read. Same fields as v1.State (so shared helpers still work) plus a pace model."""
-    def __init__(self, view, pace_hist=None, track_hist=None):
+    def __init__(self, view, pace_hist=None, track_hist=None, rush=None):
         super().__init__(view)
         g, players = self.g, view["players"]
         gen = g.get("generation", 1)
@@ -144,7 +151,7 @@ class State(v1.State):
                 # doesn't mean it slowed down (sf9935008c881 gen 7: 1 step, and the estimate went
                 # from 8 to 16 generations left)
                 if len(gens) >= 3:
-                    obs = max(obs, 0.5 * obs + 0.5 * (pace_hist[gens[-2]] - pace_hist[gens[-1]]))
+                    obs = max(obs, (1 - PACE["recent"]) * obs + PACE["recent"] * (pace_hist[gens[-2]] - pace_hist[gens[-1]]))
                 obs *= 1.0 + 0.06 * max(0, gen - 6)
                 w = min(1.0, span / PACE["wdiv"])
                 pace = max(1.5, w * obs + (1 - w) * prior)
@@ -181,7 +188,8 @@ class State(v1.State):
         npl = min(self.np, 5)
         def finish(n, own):
             alone = n / own
-            return min(alone, _track_finish(n, own, pace, steps)) if PACE["share"] else alone
+            r = PACE["rush"] if rush is None else rush
+            return min(alone, _track_finish(n, own, pace, steps, r * npl)) if PACE["share"] else alone
         if getattr(self, "moon_left", 0) > 0:
             prior_m = (0.6 + 0.3 * npl) * accel
             mp = max(_track_pace(th.get("moon"), prior_m), 0.6 + 0.6 * npl)
@@ -719,6 +727,38 @@ def _near_term_play_budget(st, gens=3.0):
     return cash + 0.5 * (steel + ti) + per_gen * min(float(gens), max(1.0, st.gens_left))
 
 
+# Share of a card's price that steel/titanium on hand can cover and that we count as not costing
+# money. Stockpiled steel buys nothing but building cards: Hoebag finished saaef7b876e15 with 33
+# unspent steel (5 steel production, an empty hand) after passing on building cards priced in M€.
+ALLOY_W = 0.7
+
+
+def _alloy_cover(name, cost, stock):
+    """M€ of `cost` that the steel/titanium in `stock` ({"steel": n, "titanium": n, "steelValue",
+    "titaniumValue"}) can pay for this card. Uses up the stock it covers, so several cards bought
+    together don't all count the same pile."""
+    tags = (all_cards().get(name) or {}).get("tags") or []
+    cover = 0.0
+    for tag, res, val in (("building", "steel", "steelValue"), ("space", "titanium", "titaniumValue")):
+        if tag not in tags or cost - cover <= 0:
+            continue
+        v = stock.get(val) or (2 if res == "steel" else 3)
+        units = min(stock.get(res) or 0, int((cost - cover) // v))
+        stock[res] = (stock.get(res) or 0) - units
+        cover += units * v
+    return cover * ALLOY_W
+
+
+def _free_alloys(st):
+    """Steel/titanium left over after the cards already in hand take their share."""
+    me = st.me
+    stock = {"steel": me.get("steel") or 0, "titanium": me.get("titanium") or 0,
+             "steelValue": me.get("steelValue") or 2, "titaniumValue": me.get("titaniumValue") or 3}
+    for c in st.view.get("cardsInHand") or []:
+        _alloy_cover(c.get("name"), c.get("calculatedCost") or 0, stock)
+    return stock
+
+
 def _reqs_ok(name, st):
     """True when card requirements are met now (gap ~0)."""
     return _req_gap(name, st) <= 0.05
@@ -897,6 +937,12 @@ class Brain(v1.Brain):
     # Nov 3 fixes, switchable for the bench: opening buy, card-draw backlog, paid-delegate margin.
     # Off: together they lost on the bench (30 games: 27% wins vs 37% for the old code, ~-8 VP).
     nov3_buy = nov3_draw = nov3_del = False
+    # Nov 6 fixes (game saaef7b876e15): Moon/Venus catch-up speed in the game-length estimate, and
+    # steel/titanium on hand counted against building/space card prices when drafting and buying.
+    nov6 = True
+
+    def _rush(self):
+        return None if self.nov6 else 0.0
 
     def _flag(self, st):
         st.nov3_draw, st.nov3_del = self.nov3_draw, self.nov3_del
@@ -911,7 +957,7 @@ class Brain(v1.Brain):
         th = self.__dict__.setdefault("track_hist", {"moon": {}, "venus": {}})
         th["moon"].setdefault(gnum, getattr(tmp, "moon_left", 0))
         th["venus"].setdefault(gnum, getattr(tmp, "venus_left", 0))
-        self.st = State(view, hist if self.k["plan"] else None, th if self.k["plan"] else None)
+        self.st = State(view, hist if self.k["plan"] else None, th if self.k["plan"] else None, self._rush())
         self._flag(self.st)
         st = self.st
         if gnum != self.gen:
@@ -1758,7 +1804,7 @@ class Brain(v1.Brain):
                 tab.append({"name": n})
             me["tags"], me["tableau"] = tags, tab
             s = State(v, getattr(self, "pace_hist", None) if self.k["plan"] else None,
-                      getattr(self, "track_hist", None) if self.k["plan"] else None)
+                      getattr(self, "track_hist", None) if self.k["plan"] else None, self._rush())
             return self._flag(s)
         except Exception:
             return None
@@ -1841,6 +1887,8 @@ class Brain(v1.Brain):
         if wait >= G - 0.3:
             return None
         v = value * max(0.0, 1.0 - DRAFT["wait_decay"] * wait / max(1.0, G)) - DRAFT["wait_cost"] * wait
+        if self.nov6 and "alloy" not in ABL:
+            cost -= _alloy_cover(name, cost, _free_alloys(st))
         return v - cost * st.money_weight() - 3.0
 
     @staticmethod
@@ -1876,7 +1924,7 @@ class Brain(v1.Brain):
         v["thisPlayer"], v["cardsInHand"], v["draftedCards"] = p, [], []
         try:
             s = State(v, getattr(self, "pace_hist", None) if self.k["plan"] else None,
-                      getattr(self, "track_hist", None) if self.k["plan"] else None)
+                      getattr(self, "track_hist", None) if self.k["plan"] else None, self._rush())
             return self._flag(s)
         except Exception:
             return None
@@ -1971,9 +2019,10 @@ class Brain(v1.Brain):
         else:
             thresh = 2.0
         scored = []
+        free = _free_alloys(st) if self.nov6 and "alloy" not in ABL else {}
         for c in cards:
             cost = c.get("calculatedCost", all_cards().get(c["name"], {}).get("cost", 10)) or 0
-            net = self.cv(c["name"]) - cost * mw - 3
+            net = self.cv(c["name"]) - (cost - _alloy_cover(c["name"], cost, dict(free))) * mw - 3
             # Income fixes when engine is thin (Eric builds MCp before warehousing VP)
             bd = behaviors().get(c["name"], {})
             prod = (bd.get("behavior") or {}).get("production") or {}
@@ -2003,11 +2052,14 @@ class Brain(v1.Brain):
             target = min(target, 1)
         if cash < 6:
             target = min(target, 1)
+        pile = dict(free)
         for net, cost, name, mcg in scored:
             if len(out) >= hi or (len(out) + 1) * 3 > cash:
                 break
             if len(out) >= target:
                 break
+            trial = dict(pile)
+            cost = cost - _alloy_cover(name, cost, trial) / ALLOY_W  # M€ still needed after steel/Ti
             # Thin engine (Eric builds income before warehouses): never buy above near-term
             # play budget except a modest income-fixer (Food Factory-class, not Io Mining).
             if mcprod < 4:
@@ -2020,6 +2072,7 @@ class Brain(v1.Brain):
             if net > thresh and cost <= max(cap, 0):
                 out.append(name)
                 room = max(0.0, room - cost)
+                pile = trial
         # Floor: long game with cash — one card if nothing else (avoid empty buys)
         moon_or_venus = bool((st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion")
                              or (st.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion"))

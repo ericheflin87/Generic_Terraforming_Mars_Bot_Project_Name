@@ -1274,3 +1274,23 @@ def test_constructor_counts_cities_and_colonies():
     tags, feats, _ = v1.Brain._needs(b, "Have the most Colonies and Cities combined")
     assert "city" in feats and "colon" in feats
     assert v1.Brain._my_count(b, {"citiesCount": 13, "coloniesCount": 4, "tags": {}}, tags, feats) == 17
+
+
+def test_moon_catch_up_is_not_whole_table_pace():
+    # saaef7b876e15 gen 13: Mars done, 3 Moon steps left, table pace ~11. The last 3 steps took two
+    # generations; the old whole-table catch-up said a quarter of one.
+    from tmbot.evaluator import _track_finish
+    old = _track_finish(3, 2.4, 11.0, 3, 0.0)
+    new = _track_finish(3, 2.4, 11.0, 3, 1.5 * 3)
+    assert old < 0.3 and 0.6 < new < 0.7, (old, new)
+    # while Mars still has steps the Moon keeps its own pace either way
+    assert _track_finish(2, 2.4, 11.0, 30, 4.5) == _track_finish(2, 2.4, 11.0, 30, 0.0)
+
+
+def test_steel_on_hand_pays_for_building_cards_once():
+    from tmbot.evaluator import _alloy_cover, ALLOY_W
+    pile = {"steel": 6, "titanium": 0, "steelValue": 2, "titaniumValue": 3}
+    first = _alloy_cover("Research Outpost", 18, pile)       # building: 6 steel = 12 M€
+    assert abs(first - 12 * ALLOY_W) < 1e-9 and pile["steel"] == 0
+    assert _alloy_cover("Ironworks", 11, pile) == 0           # the pile is already spent
+    assert _alloy_cover("Sponsors", 6, {"steel": 9, "steelValue": 2}) == 0  # no building tag

@@ -744,7 +744,7 @@ Point Luna + Aerotech + Recyclon (Merger, and Double Down copying Merger), Karen
    - Lobbyist (gen 7): Hoebag sent 5 delegates that generation to finish it.
    - Merchant3, Sponsor, Hoverlord and One Giant Step were never claimed, because only three milestones can be claimed per game.
 2. **A slow start, for the fourth game running.** M€ production was 0 at the start of gens 2 and 3, and 4, 3, 4, 8, 8 in gens 4–8. Your gens 2–6 money went mostly into energy (Static Harvesting, Geothermal Power, Solar Wind Power: 5 energy production) and into buying cards: 17 cards in gens 2–6, while you played 16. Energy built up (10 at the end of gen 5) and paid for one trade, in gen 8. Commercial District (+4, gen 3) and Cartel (gen 6) were the only income cards before gen 8. The engine arrived in gens 8–10, and from gen 9 on you scored 155 to Hoebag's 69.
-3. **Delegates in the last generation: about 10 M€ for nothing.** You sent 3 delegates in gen 14, two of them paid. Turmoil doesn't score after the last generation, so that's most of a Greenery SP given up. The same thing happened in gen 13 of s633e9db25908. It's your own rule for the bots (no delegate chasing in the final round), so you know it. The game ended two generations later than Mars did, so gen 14 was easy to misjudge as not the last.
+3. **Delegates in the last generation (corrected).** You sent 3 delegates to Reds in gen 14, two of them paid. They weren't wasted: you placed them to meet a card's requirement (your note after the review). The log shows them after your last card play of the generation, so if the card was the one left in your hand, it didn't get played.
 4. **The second trade fleet was idle in gens 9–13.** Darkside Smugglers' Union gave you a free trade every generation, which is good. But it uses a fleet, so the fleet you added in gen 8 traded only in gen 14. That's 5 trades skipped, worth roughly 25 M€ net. You had 6–8 titanium most of those generations, and a trade costs 3.
 5. **Your cities also paid Hoebag.** Tharsis Republic gains 1 M€ production for every city placed on Mars. Your 11 City SPs in gens 11–14 are most of why Hoebag's M€ production went 27 → 43 → 55 in the last three generations. That cost you nothing on your margin; it's just something to know when a Tharsis player is at the table.
 
@@ -767,6 +767,8 @@ Better than any game so far: Hoebag scored 136 with all 3 milestones and second 
    - It sold 18 of the 33 cards it bought.
    - In the last generation it paid 39 M€ for Io Mining Industries: production it would never collect, plus about 2 VP.
 4. **Hoebag funded Manufacturer while leading, then weakened its own lead.** It funded at 8 to your 1, which was a reasonable bet. Then in gen 9 it played Sterling Vents, which cuts 2 heat production. You won the award 13 to 9.
+
+**Fixed after this game (Nov 6):** the game-length estimate now caps how fast the table finishes the Moon/Venus once Mars is done (1.5 steps per player per generation, fitted on 10 archived games), and drafting and buying count steel/titanium on hand against building/space card prices. Local bench, 64 games of new vs old code in Eric's settings: 38 wins to 26, +7 VP a seat, 40 cards bought vs 37.
 
 ---
 
