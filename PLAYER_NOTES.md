@@ -689,7 +689,88 @@ Sagitta Frontier Services + Septem Tribus (Merger), New Partner, Strategic Base 
 
 ---
 
-## Your early game, last three games
+## Game saaef7b876e15: 3 players, 14 gens. Eric 212, Hoebag 136, Schlit 86
+
+You against two bots, on the version with the award fix. Colonies Callisto, Europa, Ganymede, Pluto and Triton. Milestones Terran, Landshaper, Merchant3, Sponsor, Lobbyist, Hoverlord, One Giant Step. Hoebag played Tharsis Republic; Schlit played Philares.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 20 | 21 | 22 | 26 | 25 | 34 | 49 | 57 | 75 | 101 | 128 | 154 | 212 |
+| Hoebag | 26 | 24 | 23 | 34 | 36 | 43 | 54 | 63 | 67 | 79 | 90 | 104 | 113 | 136 |
+| Schlit | 24 | 24 | 26 | 26 | 27 | 28 | 31 | 32 | 38 | 50 | 60 | 70 | 75 | 86 |
+| M€ prod Eric | 0 | 0 | 0 | 4 | 3 | 4 | 8 | 8 | 21 | 44 | 47 | 51 | 61 | 85 |
+| M€ prod Hoebag | 0 | 1 | 3 | 5 | 6 | 7 | 12 | 14 | 19 | 22 | 23 | 27 | 43 | 55 |
+| M€ prod Schlit | 0 | 0 | 0 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 | 3 | 3 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Eric 100, Hoebag 64, Schlit 4.)
+
+Hoebag led on points through gen 9 (79 to your 75 at the end of gen 9). This is the strongest bot result in the 11 recorded games: Guy's 123 in sa8f9ea929164 was the previous best.
+
+### Eric
+
+Point Luna + Aerotech + Recyclon (Merger, and Double Down copying Merger), Karen, Galilean Mining from Karen in gen 3. 93 plays; Hoebag 47, Schlit 46.
+
+**What went right**
+- **Three corporations.** Merger twice through Double Down is a strong opening. Point Luna's draws kept 10–18 cards in your hand from gen 4 to gen 9, and Aerotech paid titanium for the cards you passed on.
+- **Awards: 15 VP again.** You funded Innovator (gen 9) and Physicist (gen 10), and won Manufacturer, which Hoebag funded in gen 7 while leading it 8 to 1. Your steel and heat production went 1 → 13 by the end; Hoebag's went down to 9.
+- **0 cards sold all game**, 1 left in hand. Bought 43, played all but one.
+- **The middle game.** M€ production 8 → 21 → 44 in gens 8–10 (16 Psyche, Venus Governor, Sulphur Exports, Momentum Virium Habitat, Satellites, Livestock). 10 cards in gen 8, then 10, 10, 15 and 9 in gens 11–14.
+- **Cities: 50 VP.** 11 City standard projects in gens 11–14, with greeneries around them (26 greenery VP). 58 VP in the last generation.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 4 | 8 | Merger, Double Down (Merger again): Point Luna, Aerotech, Recyclon. Karen. Static Harvesting. Colony on Europa (SP) |
+| 2 | 30 | 0 | 6 | 3 | 2 | Darkside Smugglers' Union, Geothermal Power. Traded with Pluto |
+| 3 | 31 | 0 | 9 | 3 | 3 | Galilean Mining (Karen), Solar Wind Power, Commercial District. Global Dust Storm |
+| 4 | 27 | 4 | 10 | 2 | 5 | Ceres Tech Market, Luna Project Office, Convoy From Europa, Jet Stream Microscrappers, Business Network. **Hoebag claims Landshaper** |
+| 5 | 36 | 3 | 10 | 4 | 4 | Sub-Crust Measurements, Colonial Representation, Trade Envoys, Galilean Waystation |
+| 6 | 29 | 4 | 13 | 5 | 2 | Mining Rights, Cartel. **Hoebag claims Terran** (you had 3 Earth tags) |
+| 7 | 48 | 8 | 18 | 3 | 4 | Giant Solar Shade, Arctic Algae, Stratospheric Birds, Underground Detonators. Colony on Ganymede. 2 delegates. **Hoebag claims Lobbyist (last slot) and funds Manufacturer** |
+| 8 | 55 | 8 | 18 | 2 | 10 | 16 Psyche, Sky Docks, Sulphur Exports, Venus Governor, Underground City, Industrial Microbes, Quantum Communications, Mooncrate Block Factory, Ishtar Expedition, Virus. First city and greenery. Second fleet |
+| 9 | 55 | 21 | 15 | 2 | 7 | **Innovator funded.** Momentum Virium Habitat, Satellites, Livestock, Cloud Tourism, Mining Quota |
+| 10 | 78 | 44 | 16 | 3 | 4 | **Physicist funded.** Tundra Farming, Maxwell Base, Asteroid Hollowing, Standard Technology. Asteroid SP. 3 delegates |
+| 11 | 88 | 47 | 12 | 3 | 10 | Homeostasis Bureau, Protected Valley, Comet Aiming, Venus Orbital Survey, Imported Nitrogen, Titanium Market Monopolists. 2 City SPs |
+| 12 | 103 | 51 | 6 | 3 | 10 | Space Elevator, Molecular Printing, Aqueduct Systems, Jupiter Floating Station and 6 more. Asteroid SP, 5 City SPs. 2 delegates |
+| 13 | 103 | 61 | 7 | 3 | 15 | Earth Elevator, L1 Trade Terminal, Capital, Lunar Exports, Advanced Ecosystems and 10 more. City SP |
+| 14 | 138 | 85 | 3 | 3 | 9 | Luna Senate, Trees, Plantation, Shipment to Earth and 5 more. 3 City SPs, 3 Greenery SPs, 6 plant conversions. 3 delegates |
+
+**Where the points went, biggest first**
+
+1. **No milestones: Hoebag took all three by gen 7 (a 15 VP gain for it, 0 for you).**
+   - Landshaper (gen 4): you had the special tile from gen 3 (Commercial District) but no city or greenery until gen 8.
+   - Terran (gen 6): you were at 3 Earth tags, then 4 at gen 7 and 5 at gen 9. One generation earlier would have tied the race.
+   - Lobbyist (gen 7): Hoebag sent 5 delegates that generation to finish it.
+   - Merchant3, Sponsor, Hoverlord and One Giant Step were never claimed, because only three milestones can be claimed per game.
+2. **A slow start, for the fourth game running.** M€ production was 0 at the start of gens 2 and 3, and 4, 3, 4, 8, 8 in gens 4–8. Your gens 2–6 money went mostly into energy (Static Harvesting, Geothermal Power, Solar Wind Power: 5 energy production) and into buying cards: 17 cards in gens 2–6, while you played 16. Energy built up (10 at the end of gen 5) and paid for one trade, in gen 8. Commercial District (+4, gen 3) and Cartel (gen 6) were the only income cards before gen 8. The engine arrived in gens 8–10, and from gen 9 on you scored 155 to Hoebag's 69.
+3. **Delegates in the last generation: about 10 M€ for nothing.** You sent 3 delegates in gen 14, two of them paid. Turmoil doesn't score after the last generation, so that's most of a Greenery SP given up. The same thing happened in gen 13 of s633e9db25908. It's your own rule for the bots (no delegate chasing in the final round), so you know it. The game ended two generations later than Mars did, so gen 14 was easy to misjudge as not the last.
+4. **The second trade fleet was idle in gens 9–13.** Darkside Smugglers' Union gave you a free trade every generation, which is good. But it uses a fleet, so the fleet you added in gen 8 traded only in gen 14. That's 5 trades skipped, worth roughly 25 M€ net. You had 6–8 titanium most of those generations, and a trade costs 3.
+5. **Your cities also paid Hoebag.** Tharsis Republic gains 1 M€ production for every city placed on Mars. Your 11 City SPs in gens 11–14 are most of why Hoebag's M€ production went 27 → 43 → 55 in the last three generations. That cost you nothing on your margin; it's just something to know when a Tharsis player is at the table.
+
+**Who closed the game.** Mars and Venus were finished by gen 13, but the Moon wasn't: it went 5/7/5 at the start of gen 12 and 8/7/8 at the start of gen 14. In gen 13 only two Moon steps were raised (Schlit's habitat raise, and yours as World Government). Schlit's Lunar Mine SP finished it in gen 14. Without the Moon the game ends after gen 12 at 128 to 104. The two extra generations gave you 84 more points to Hoebag's 32.
+
+### The bots this game
+
+Better than any game so far: Hoebag scored 136 with all 3 milestones and second place on all 3 awards. Schlit scored 86. What's still costing them points, biggest first:
+
+1. **Their game-length estimate broke at gen 11.** It was within one generation through gen 10. Then it read 1.9 generations left at gen 11 (there were 4), 1.4 at gen 12 (3) and 1.0 at gen 13 (2).
+   - **Two causes:**
+     - Gen 10 raised 18 global steps, which made the table look twice as fast as it was.
+     - The model assumes everyone rushes the Moon once Mars is done. Here the last 3 Moon steps took two generations, because nobody wanted to pay for them.
+   - **The effect:** both bots switched to end-of-game play three generations early. Schlit sold 11 cards in gens 11–14. In gen 12, Hoebag bought 1 of 4 cards while holding 79 M€.
+2. **Hoebag didn't buy enough cards.** It started every generation from gen 5 with 45–94 M€ and 0–3 cards in hand.
+   - In gens 6, 7 and 12 it bought 1 of the 4 cards on offer. For example, gen 7: 50 M€ and 2 cards in hand, and it passed on Vesta Shipyard, Black Polar Dust and Rego Plastics.
+   - Spare cash went into standard projects, which is fine, but spare steel can't go there. Hoebag finished with 33 unspent steel (about 66 M€) and no cards to spend it on.
+3. **Schlit never built income.** Its M€ production was 0–4 all game.
+   - Space Port (+4, gen 3) was its only income card, and Habitat 14 later cut it by 1.
+   - It sold 18 of the 33 cards it bought.
+   - In the last generation it paid 39 M€ for Io Mining Industries: production it would never collect, plus about 2 VP.
+4. **Hoebag funded Manufacturer while leading, then weakened its own lead.** It funded at 8 to your 1, which was a reasonable bet. Then in gen 9 it played Sterling Vents, which cuts 2 heat production. You won the award 13 to 9.
+
+---
+
+## Your early game, last four games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
 |---|---|---|---|---|---|
@@ -697,16 +778,17 @@ Sagitta Frontier Services + Septem Tribus (Merger), New Partner, Strategic Base 
 | sa8f9ea929164 | 0 | 4 | 7 | 3 | 51 |
 | sb50a869c1965 | 4 | 9 | 32 | 0 | 29 |
 | s633e9db25908 | 3 | 7 | 14 | 4 | 96 |
+| saaef7b876e15 | 0 | 3 | 8 | 5 | 76 |
 
-In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the three games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all three, but by 51, 29 and 96 instead of 203.
+In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203.
 
 **What to try:** in gens 1–3, rank cards by M€ production first, even plain ones like Acquired Company, Medical Lab or a city. A +2 M€ card in gen 2 pays 2 M€ about 11 times. Engines that need money each generation, such as Neptunian Power Consultants or paid trades, come after income, not before.
 
 ---
 
-## How Eric plays: 10 recorded games
+## How Eric plays: 11 recorded games
 
-You won all 10, by 29 to 203 points. The same strengths and the same leak show up in every game.
+You won all 11, by 29 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -720,21 +802,22 @@ You won all 10, by 29 to 203 points. The same strengths and the same leak show u
 | sa8f9ea929164 | 3p, 13 | 174 | 123 | 5 (Sponsor) | 15 | 68 | 70 / 35 / 5 | 15 (gen 2) | gen 12 |
 | sb50a869c1965 | 4p, 13 | 122 | 93 | 10 (Terran, Sponsor) | 15 | 91 | 61 / 37 / 0 | 12 (gen 4) | gen 11 |
 | s633e9db25908 | 3p, 13 | 197 | 101 | 5 (Lobbyist) | 15 | 121 | 89 / 40 / 13 | 9 (gen 6) | gen 9 |
+| saaef7b876e15 | 3p, 14 | 212 | 136 | 0 | 15 | 100 | 93 / 43 / 0 | 15 (gen 2) | gen 8 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
 **Strengths, every game**
-- **Awards are perfect: all 3 won, 15 VP in all 10 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed).
+- **Awards are perfect: all 3 won, 15 VP in all 11 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed).
 - **Engine first.** In s6e6f70dc063a your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight. When the engine starts late, the margin shrinks: in sa8f9ea929164 you had no M€ production until gen 4, 9 by gen 8, and won by 51.
-- **You play what you buy.** Seven of the ten games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
+- **You play what you buy.** Eight of the eleven games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
 
 **The leak: milestones.**
-- There were 30 milestone slots across these games. You claimed 10 (50 VP); the bots and Katya claimed the other 20. The last three games went better: 4 of 9 slots, each claimed the turn you qualified.
-- **Landshaper went to someone else in 4 of 10 games.** It needs a greenery, and your first greenery comes late: gen 7 at the earliest, gen 9 typically, gen 13 at the latest. In s6e6f70dc063a and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
+- There were 33 milestone slots across these games. You claimed 10 (50 VP); the bots and Katya claimed the other 23. Three games in a row went better (4 of 9 slots, each claimed the turn you qualified), then in saaef7b876e15 Hoebag took all three by gen 7.
+- **Landshaper went to someone else in 5 of 11 games.** It needs a greenery, and your first greenery comes late: gen 7 at the earliest, gen 9 typically, gen 13 at the latest. In s6e6f70dc063a and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
 - **Sponsor went to someone else in 3 games.** In s6e6f70dc063a it was play order: you had the third qualifying card in hand and played two other cards first. In sa8f9ea929164 you played the qualifying card first and claimed it in gen 5, which is the habit below working.
 - The slots are usually gone by gen 7–8, and the bots claim the moment they qualify.
 
-**The newer leak: slow starts.** In the last three games your M€ production was 4–9 at gen 5, against 20 in s6e6f70dc063a, and the bots kept pace until gen 8–9. See "Your early game, last three games" above.
+**The newer leak: slow starts.** In the last four games your M€ production was 3–9 at gen 5, against 20 in s6e6f70dc063a, and the bots kept pace until gen 8–10. See "Your early game, last four games" above.
 
 **One habit that covers most of it:** at the start of each generation from gen 2, check each open milestone. If one cheap action finishes it (a Greenery SP, or playing the qualifying card first), do that action and claim in the same turn, ahead of engine plays. A milestone is 5 VP for 8 M€ and takes 5 from someone else. Your engine plays still win the game; this just stops giving away 10–20 points a game.
 
