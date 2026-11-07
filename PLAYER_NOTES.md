@@ -903,7 +903,145 @@ The Darkside of The Moon Syndicate + Arklight + Junk Ventures (Merger, and Doubl
 
 ---
 
-## Your early game, last five games
+## Game sb2f46badfc1f: 4 players, 15 gens. Eric 176, Katya 148, Host McHostface 146, Girth the Girthy 140
+
+You and Katya against two bots, the first game on the Nov 6 code (8a1e5f2). Amazonis. Colonies Leavitt, Luna, Pallas, Titan, Triton, Venus. Milestones T. Collector, Polar Explorer, Rim Settler, Tropicalist, Gambler, Lobbyist. Awards Space Baron, Venuphile, A. Manufacturer, Thermalist, Industrialist, Botanist.
+
+The bots stopped at 23:45 in gen 9. Their service had been started from my working session, and it closed with that session. It was restarted at 08:29 on the same code, and now runs on its own, so a session ending can't stop it again.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 21 | 24 | 26 | 27 | 30 | 33 | 40 | 47 | 53 | 71 | 88 | 124 | 160 | 176 |
+| Katya | 19 | 20 | 24 | 26 | 31 | 39 | 44 | 51 | 55 | 63 | 76 | 93 | 114 | 130 | 148 |
+| Host | 23 | 23 | 23 | 23 | 24 | 24 | 34 | 40 | 45 | 63 | 77 | 95 | 105 | 123 | 146 |
+| Girth | 21 | 20 | 20 | 20 | 26 | 30 | 36 | 40 | 48 | 57 | 81 | 94 | 105 | 121 | 140 |
+| M€ prod Eric | 0 | −1 | 1 | 1 | 1 | 7 | 10 | 10 | 10 | 20 | 36 | 54 | 62 | 65 | 76 |
+| M€ prod Katya | 0 | 5 | 7 | 8 | 9 | 10 | 12 | 17 | 22 | 22 | 23 | 28 | 33 | 49 | 54 |
+| M€ prod Host | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 6 | 6 | 6 | 7 | 15 | 16 | 30 | 32 |
+| M€ prod Girth | 0 | 1 | 3 | 3 | 5 | 3 | 10 | 11 | 12 | 17 | 18 | 28 | 36 | 45 | 49 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Eric 79, Katya 59, Girth 57, Host 36.)
+
+This was the closest game in the archive: a 28-point margin, beating the 29 in sb50a869c1965. You were last or tied for last at the end of gens 7, 8, 10, 11 and 12. Katya led from gen 5 until Host tied her in gen 10. The four of you were within 7 points at the end of gen 12. You took the lead in gen 13 and kept it.
+
+| VP from | Eric | Katya | Host | Girth |
+|---|---|---|---|---|
+| TR | 37 | 42 | 47 | 38 |
+| Milestones | 0 | 0 | 5 | 10 |
+| Awards | 7 | 2 | 7 | 5 |
+| Greenery | 14 | 5 | 9 | 19 |
+| City | 39 | 18 | 13 | 14 |
+| Moon tiles | 3 | 10 | 19 | 10 |
+| Cards | 76 | 71 | 46 | 44 |
+| Played / bought / sold | 77 / 34 / 11 | 59 / 30 / 6 | 46 / 27 / 5 | 66 / 28 / 22 |
+| Trades | 27 | 11 | 12 | 12 |
+
+### Eric
+
+TerraLabs Research + Nanotech Industries (Merger), Supplier, Floyd. 77 plays, the most at the table.
+
+**What went right**
+- **The engine, once it started.** M€ production went 10 → 20 → 36 → 54 in gens 9–12. You played 27 cards in those three generations, including Cartel, Rover Drivers Union, Acquired Company, Community Services, Farming and Martian Media Center.
+- **The board in gens 11–14.** You built 9 cities on Mars in three generations: 8 City standard projects plus Cultural Metropolis. Then you surrounded them with 13 greeneries in gens 13–14.
+  - That gave 39 VP from cities, your second-best (50 in saaef7b876e15).
+  - Your VP went 88 → 124 → 160, from last place to a 30-point lead in two generations.
+- **27 trades, the first in gen 2.** The most at the table by more than double.
+- **7 award VP without funding an award.** You won Industrialist, which Host funded, and came second in Space Baron.
+- **76 VP from cards**, the most at the table.
+
+**What cost you points**
+1. **Your slowest start in 13 recorded games.**
+   - M€ production was −1 at gen 2 and 1 for gens 3–5. Your previous low at gen 5 was 3.
+   - Peroxide Power in gen 1 cost the first step. In gen 3 you put about 32 M€ into Lava Flows and an Asteroid standard project (3 TR) while production sat at 1.
+   - At gen 5 Katya had 9 M€ production and Girth 5. Your first income cards came in gen 5 (Sponsors, Natural Preserve, Sister Planet Support).
+   - The game ran 15 generations, two more than your usual 4-player game. At the end of gen 13 you led Katya by only 10 (124–114). The last two generations gave you 52 VP, and without them it would have been close.
+2. **TerraLabs makes every card a free look, and you bought 34.**
+   - With TerraLabs a card costs 1 M€ to buy and sells back for 1 M€, so a card you don't need costs nothing.
+   - You were offered about 65 over the game and kept fewer than half. In gens 2–5, with production at 1, more options would have been free.
+   - The 10 cards left in your hand at the end cost you only 10 M€. TerraLabs is the one corporation where buying wide is right.
+3. **No milestones, for the first time since saaef7b876e15.**
+   - Girth took Lobbyist in gen 5 and T. Collector in gen 6. Host took Rim Settler in gen 7, with its third Jovian tag; you had one.
+   - You weren't close to any of the three, and all three slots were gone by gen 7.
+4. **The awards went without you.** The bots funded all three by gen 11: Industrialist in gen 8, Venuphile in gen 10, Space Baron in gen 11.
+   - This is the first game below 15 award VP in 13 games.
+   - Botanist would have been yours: you finished with 11 plant production against 1–2 for everyone else. But that production came in gens 12–14, after the last slot was gone.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 5 | 6 | TerraLabs Research + Nanotech Industries (Merger), Supplier, Floyd. Peroxide Power (−1 M€ prod) |
+| 2 | 21 | −1 | 6 | 1 | 0 | Colony SP (Luna). First trade |
+| 3 | 32 | 1 | 7 | 3 | 2 | Lava Flows (18 M€), Power Plant, Asteroid SP. Sold 3 |
+| 4 | 25 | 1 | 6 | 2 | 2 | Staging Station "Behemoth", Hi-Tech Lab (17 M€) |
+| 5 | 39 | 1 | 8 | 2 | 5 | Jupiter Floating Station, Natural Preserve, Dirigibles, Sister Planet Support, Sponsors. Girth claims Lobbyist |
+| 6 | 41 | 7 | 7 | 4 | 4 | Ice Moon Colony (23 M€), Lightning Harvest, Supermarkets, Industrial Center. Girth claims T. Collector |
+| 7 | 35 | 10 | 10 | 2 | 3 | Saturn Surfing, Orbital Reflectors, Syndicate Pirate Raids. Host claims Rim Settler; no milestone slots left |
+| 8 | 40 | 10 | 12 | 3 | 4 | Lagrange Observatory, AI Controlled Mine Network, Cryo-Sleep, SF Memorial. Colony SP (Pallas). Host funds Industrialist |
+| 9 | 46 | 10 | 14 | 2 | 9 | Cartel, Sub-Crust Measurements, Mercurian Alloys, Sub-zero Salt Fish, Mass Converter, Fuel Factory, Callisto Penal Mines, GHG Import From Venus, Underground Detonators |
+| 10 | 61 | 20 | 9 | 2 | 8 | Rover Drivers Union, Acquired Company, Martian Rails, HE3 Refinery, Luna Political Institute, Martian Media Center, Parliament Hall, Convoy From Europa. Air Scrapping SP |
+| 11 | 78 | 36 | 7 | 4 | 10 | Community Services, Farming, Livestock, Predators, Casinos, Stanford Torus, Nuclear Zone and 3 more. First city and first greenery. Sold 2 |
+| 12 | 107 | 54 | 4 | 3 | 5 | Five City SPs plus Cultural Metropolis. Space Port Colony, Aerial Mappers |
+| 13 | 106 | 62 | 6 | 2 | 7 | Two more cities and 8 greeneries (4 SP, 4 from plants). Ecology Research, Noctis Farming, Nitrogen-Rich Asteroid. Sold 6 |
+| 14 | 112 | 65 | 3 | 3 | 7 | 5 greeneries. Luna Senate (32 M€), Lake Marineris, Imported Hydrogen, Imported Nutrients, Large Convoy |
+| 15 | 125 | 76 | 8 | 1 | 5 | AI Central, Phobos Space Haven, L.T.F. Headquarters, Eos Chasma National Park. 2× Air Scrapping, Lunar Habitat. 10 cards left in hand |
+
+### Katya
+
+Curiosity II + Poseidon (Merger), Early Colonization, Lowell (then Tate). **Your best game: 148 and second place, ahead of both bots.** Your previous best was 114 in sf9935008c881.
+
+**What went right**
+- **The steadiest engine at the table.** M€ production 5 at gen 2, 12 at gen 7, 22 at gen 9 and 54 at the end. You started gens 2–5 with more production than anyone.
+- **You led the table from gen 5 to gen 9** and were tied for first at gen 10.
+- **71 VP from cards**, almost as many as Eric. Stratopolis, Atmo Collectors, Security Fleet and Stratospheric Birds kept adding resources from gen 1 on.
+- **You worked the Moon early:** Improved Moon Concrete, a Lunar Mine SP in gen 4, then Mare Nectaris and Mare Serenitatis Mines. That gave 10 VP from Moon tiles.
+- **You played what you bought:** 59 plays, nothing sold until the final generation.
+
+**What cost you points**
+1. **Gens 10–12, while the bots and Eric sped up.**
+   - Your M€ production went 22 → 23 → 28 while Eric went 20 → 54.
+   - Your big cards in those generations were Soletta (35 M€, heat production), 16 Psyche (27 M€) and Copernicus Tower (36 M€), which pay slowly. Plain income cards would have done more there.
+   - Your hand grew to 15 cards at gen 12.
+2. **Cities came late.** Four of your cities came in gens 13–14, and a city in gen 14 has one generation for greeneries to land next to it. You scored 18 VP from cities against Eric's 39. Your greenery VP was 5, the lowest at the table.
+3. **No milestones and only 2 award VP.** All three milestone slots went to bots by gen 7. You never funded an award; the third slot was gone in gen 11.
+4. **Six cards sold in the final generation**: about 18 M€ of buys that never played.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 6 | 7 | Curiosity II + Poseidon (Merger), Early Colonization, Lowell. Colonies on Luna and Triton. Stratopolis (22 M€), Micro-Mills |
+| 2 | 25 | 5 | 4 | 2 | 2 | Tate, Geothermal Power |
+| 3 | 33 | 7 | 5 | 2 | 3 | Atmo Collectors, Improved Moon Concrete, Urban Decomposers |
+| 4 | 29 | 8 | 4 | 2 | 1 | Lunar Dust Processing Plant. Lunar Mine SP |
+| 5 | 40 | 9 | 7 | 3 | 2 | Luna Staging Station, Project Inspection. Colony SP (Titan) |
+| 6 | 47 | 10 | 9 | 2 | 5 | Big Asteroid, Mars University, Research, Security Fleet, Dust Seals. Road SP |
+| 7 | 43 | 12 | 8 | 1 | 3 | HE3 Production Quotas, Soil Factory, Lunar Exports. Power Plant SP |
+| 8 | 53 | 17 | 6 | 3 | 3 | Mare Nectaris Mine, Commercial District, Lunar Steel. First greenery |
+| 9 | 56 | 22 | 11 | 2 | 5 | Giant Ice Asteroid (33 M€), Luna Project Office, Ore Processor, Import of Advanced GHG, Technology Demonstration |
+| 10 | 60 | 22 | 12 | 2 | 3 | Soletta (35 M€), Mare Serenitatis Mine, House Printing |
+| 11 | 73 | 23 | 12 | 4 | 4 | 16 Psyche, Luna Mining Hub, Outdoor Sports, Sulphur-Eating Bacteria. City SP, greenery |
+| 12 | 71 | 28 | 15 | 1 | 4 | Copernicus Tower (36 M€), Protected Valley, Urbanized Area, Stratospheric Birds. Aquifer SP |
+| 13 | 82 | 33 | 12 | 4 | 7 | Maxwell Base, New Holland, Interplanetary Trade, Atalanta Planitia Lab, Gene Repair, Wave Power, Minority Refuge. City SP |
+| 14 | 97 | 49 | 13 | 1 | 6 | Plantation, Refugee Camps, Equatorial Magnetizer, Space Hotels, Industrial Microbes, Solar Power. Two City SPs, Greenery SP |
+| 15 | 81 | 54 | 8 | 1 | 4 | Mars Nomads, Freyja Biodomes, Mohole Lake, Corroder Suits. Lunar Habitat, Air Scrapping. Sold 6 |
+
+### The bots this game
+
+- **Both bots beat their previous typical scores.** Host scored 146 and Girth 140; before this game the bots averaged 88 against you. Only Schlit's 160 in s6cb15d9bec99 is higher. This was the first game on the Nov 6 code.
+- **Host McHostface** (Nirgal Enterprises, Planetary Alliance, Double Down, Gordon):
+  - TR 47, the table's highest. 19 VP from the Moon, with 8 Road standard projects.
+  - It claimed Rim Settler and funded two awards, winning Venuphile.
+  - **It funded Industrialist in gen 8 while leading, and you won it 11 to 10.** Host's 8 M€ gave you 5 VP and itself 2. The bots fund an award as soon as they lead it, without asking whether the lead will hold.
+  - Its M€ production was 0 until gen 6 and 6–7 until gen 11, the same weak engine as before.
+- **Girth the Girthy** (Philares, Metals Company, Terraforming Deal, Naomi):
+  - It claimed two milestones, Lobbyist and T. Collector, and won Space Baron.
+  - 14 Greenery standard projects gave it 19 VP from greeneries, the most at the table.
+  - **It sold 22 cards, 7 of them in gen 8.** The sell leak is still there.
+
+---
+
+## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
 |---|---|---|---|---|---|
@@ -913,6 +1051,7 @@ The Darkside of The Moon Syndicate + Arklight + Junk Ventures (Merger, and Doubl
 | s633e9db25908 | 3 | 7 | 14 | 4 | 96 |
 | saaef7b876e15 | 0 | 3 | 8 | 5 | 76 |
 | s6cb15d9bec99 | 9 | 22 | 27 | 6 | 58 |
+| sb2f46badfc1f | 1 | 1 | 10 | 2 | 28 |
 
 In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203. In s6cb15d9bec99 you went for plain income cards in gens 2–4 and had 22 M€ production at gen 5, your best start since s6e6f70dc063a.
 
@@ -920,9 +1059,9 @@ In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production
 
 ---
 
-## How Eric plays: 12 recorded games
+## How Eric plays: 13 recorded games
 
-You won all 12, by 29 to 203 points. The same strengths and the same leak show up in every game.
+You won all 13, by 28 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -938,21 +1077,22 @@ You won all 12, by 29 to 203 points. The same strengths and the same leak show u
 | s633e9db25908 | 3p, 13 | 197 | 101 | 5 (Lobbyist) | 15 | 121 | 89 / 40 / 13 | 9 (gen 6) | gen 9 |
 | saaef7b876e15 | 3p, 14 | 212 | 136 | 0 | 15 | 100 | 93 / 43 / 0 | 15 (gen 2) | gen 8 |
 | s6cb15d9bec99 | 4p, 13 | 218 | 160 | 5 (Terran) | 15 | 83 | 82 / 35 / 7 | 20 (gen 2) | gen 5 |
+| sb2f46badfc1f | 4p, 15 | 176 | 148 | 0 | 7 | 79 | 77 / 34 / 11 | 27 (gen 2) | gen 11 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
 **Strengths, every game**
-- **Awards are perfect: all 3 won, 15 VP in all 12 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed).
+- **Awards: 15 VP in 12 of 13 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron).
 - **Engine first.** In s6e6f70dc063a your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight. When the engine starts late, the margin shrinks: in sa8f9ea929164 you had no M€ production until gen 4, 9 by gen 8, and won by 51.
 - **You play what you buy.** Eight of the eleven games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
 
 **The leak: milestones.**
-- There were 36 milestone slots across these games. You claimed 11 (55 VP); the bots and Katya claimed the other 25. Three games in a row went better (4 of 9 slots, each claimed the turn you qualified), then in saaef7b876e15 Hoebag took all three by gen 7. In s6cb15d9bec99 you took Terran in gen 3 and the other two were gone by gen 6.
+- There were 39 milestone slots across these games. You claimed 11 (55 VP); the bots and Katya claimed the other 28. Three games in a row went better (4 of 9 slots, each claimed the turn you qualified), then in saaef7b876e15 Hoebag took all three by gen 7. In s6cb15d9bec99 you took Terran in gen 3 and the other two were gone by gen 6. In sb2f46badfc1f the bots had all three by gen 7, and you weren't close to any.
 - **Landshaper went to someone else in 5 of 12 games.** It needs a greenery, and your first greenery usually comes late: gen 9 typically, gen 13 at the latest (gen 5 in s6cb15d9bec99, after the slots were nearly gone). In s6e6f70dc063a and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
 - **Sponsor went to someone else in 3 games.** In s6e6f70dc063a it was play order: you had the third qualifying card in hand and played two other cards first. In sa8f9ea929164 you played the qualifying card first and claimed it in gen 5, which is the habit below working.
 - The slots are usually gone by gen 7–8, and the bots claim the moment they qualify.
 
-**The newer leak: slow starts.** In four games in a row your M€ production was 3–9 at gen 5, against 20 in s6e6f70dc063a, and the bots kept pace until gen 8–10. s6cb15d9bec99 broke the run (22 at gen 5). See "Your early game, last five games" above.
+**The newer leak: slow starts.** In four games in a row your M€ production was 3–9 at gen 5, against 20 in s6e6f70dc063a, and the bots kept pace until gen 8–10. s6cb15d9bec99 broke the run (22 at gen 5). sb2f46badfc1f was the slowest yet (1 at gen 5): you were last on VP at the end of gen 12 and won only because the game ran 15 generations. See "Your early game, recent games" above.
 
 **One habit that covers most of it:** at the start of each generation from gen 2, check each open milestone. If one cheap action finishes it (a Greenery SP, or playing the qualifying card first), do that action and claim in the same turn, ahead of engine plays. A milestone is 5 VP for 8 M€ and takes 5 from someone else. Your engine plays still win the game; this just stops giving away 10–20 points a game.
 
