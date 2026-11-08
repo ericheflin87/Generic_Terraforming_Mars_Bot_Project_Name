@@ -152,7 +152,9 @@ class SeatRunner(threading.Thread):
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
         policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1, "v2olddraft": BrainOldDraft, "v2prenov3": BrainPreNov3,
-              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly, "v2nov3": BrainNov3All, "v2prenov6": BrainPreNov6}.get(self.engine, Brain)(self.level, briefing, self.rng)
+              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly, "v2nov3": BrainNov3All, "v2prenov6": BrainPreNov6}.get(self.engine.split("@")[0], Brain)(self.level, briefing, self.rng)
+        if "@" in self.engine:  # bench knobs: "v2@growth=0.3;kp=1.2"
+            policy.knobs = {k: float(x) for k, x in (kv.split("=") for kv in self.engine.split("@", 1)[1].split(";") if kv)}
         name = view.get("thisPlayer", {}).get("name", "?")
         idle = 0.2 if not self.client.public else 2.0
         while not self.sup.stopping and not self.stop:

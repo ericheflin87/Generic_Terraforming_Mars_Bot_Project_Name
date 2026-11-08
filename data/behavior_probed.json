@@ -1,0 +1,222 @@
+{
+ "Aqueduct Systems": {
+  "drawCard": 3
+ },
+ "Capital": {
+  "city": {},
+  "production": {
+   "energy": -2,
+   "megacredits": 5
+  }
+ },
+ "Community Services": {
+  "production": {
+   "megacredits": 1
+  }
+ },
+ "Darkside Mining Syndicate": {
+  "moon": {
+   "miningRate": 1
+  },
+  "production": {
+   "titanium": 2
+  }
+ },
+ "Flooding": {
+  "ocean": {}
+ },
+ "Frontier Town": {
+  "city": {},
+  "production": {
+   "energy": -1
+  }
+ },
+ "GMO Contract": {
+  "stock": {
+   "megacredits": 2
+  }
+ },
+ "Giant Ice Asteroid": {
+  "global": {
+   "oceans": 2,
+   "temperature": 2
+  },
+  "removeAnyPlants": 6
+ },
+ "Ice Asteroid": {
+  "global": {
+   "oceans": 2
+  }
+ },
+ "Immigrant City": {
+  "city": {},
+  "production": {
+   "energy": -1,
+   "megacredits": -1
+  }
+ },
+ "Interplanetary Trade": {
+  "production": {
+   "megacredits": 1
+  }
+ },
+ "Io Sulphur Research": {
+  "drawCard": 1
+ },
+ "Ishtar Expedition": {
+  "drawCard": 2,
+  "stock": {
+   "titanium": 3
+  }
+ },
+ "Lake Marineris": {
+  "global": {
+   "oceans": 2
+  }
+ },
+ "Lava Tube Settlement": {
+  "city": {},
+  "production": {
+   "energy": -1,
+   "megacredits": 2
+  }
+ },
+ "Local Heat Trapping": {
+  "stock": {
+   "plants": 4
+  }
+ },
+ "Mare Imbrium Mine": {
+  "moon": {
+   "mineTile": {}
+  },
+  "production": {
+   "steel": 1,
+   "titanium": 1
+  }
+ },
+ "Mare Nectaris Mine": {
+  "moon": {
+   "mineTile": {}
+  },
+  "production": {
+   "steel": 1
+  }
+ },
+ "Mare Nubium Mine": {
+  "moon": {
+   "mineTile": {}
+  },
+  "production": {
+   "titanium": 1
+  }
+ },
+ "Mare Serenitatis Mine": {
+  "moon": {
+   "mineTile": {},
+   "roadTile": {}
+  },
+  "production": {
+   "steel": 1,
+   "titanium": 1
+  }
+ },
+ "Mining Rights": {
+  "production": {
+   "steel": 1
+  },
+  "tile": {}
+ },
+ "Momentum Virium Habitat": {
+  "moon": {
+   "habitatTile": {}
+  },
+  "production": {
+   "heat": 2,
+   "megacredits": 3
+  }
+ },
+ "Moss": {
+  "production": {
+   "plants": 1
+  },
+  "stock": {
+   "plants": -1
+  }
+ },
+ "Nitrogen-Rich Asteroid": {
+  "global": {
+   "temperature": 1
+  },
+  "production": {
+   "plants": 1
+  },
+  "tr": 2
+ },
+ "Nitrophilic Moss": {
+  "production": {
+   "plants": 2
+  },
+  "stock": {
+   "plants": -2
+  }
+ },
+ "Noctis City": {
+  "city": {},
+  "production": {
+   "energy": -1,
+   "megacredits": 3
+  }
+ },
+ "Potatoes": {
+  "production": {
+   "megacredits": 2
+  },
+  "stock": {
+   "plants": -2
+  }
+ },
+ "Rover Drivers Union": {
+  "moon": {
+   "logisticRate": 1
+  },
+  "production": {
+   "megacredits": 1
+  }
+ },
+ "Shipment to Earth": {
+  "stock": {
+   "megacredits": {
+    "each": 2,
+    "tag": "earth"
+   },
+   "plants": -3,
+   "steel": -3
+  },
+  "tr": 3
+ },
+ "Stratospheric Expedition": {
+  "addResourcesToAnyCard": {
+   "count": 2,
+   "type": "Floater"
+  },
+  "drawCard": 2
+ },
+ "Terraforming Ganymede": {
+  "tr": 1
+ },
+ "Urbanized Area": {
+  "production": {
+   "energy": -1,
+   "megacredits": 2
+  }
+ },
+ "Viral Enhancers": {
+  "stock": {
+   "plants": 1
+  }
+ },
+ "Vote Of No Confidence": {
+  "tr": 1
+ }
+}

@@ -8,16 +8,30 @@ import json, math, os, random, re
 from .briefing import DATA_DIR, all_cards
 from .moves import RandomPolicy, text
 from . import ceo as ceo_mod
+from .knobs import knob
 
 _beh = None
 
 
+_beh_fixed = None
+
+
 def behaviors():
-    global _beh
+    """Card behaviors exported from the server's card definitions, with the corrections from
+    playing each card on the server (data/behavior_probed.json, tools/merge_probed.py) on top:
+    the export misses production costs, cities and whole effects written as custom code."""
+    global _beh, _beh_fixed
     if _beh is None:
         with open(os.path.join(DATA_DIR, "behavior.json")) as f:
             _beh = json.load(f)
-    return _beh
+        fixed = {k: dict(v) for k, v in _beh.items()}
+        path = os.path.join(DATA_DIR, "behavior_probed.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for name, b in json.load(f).items():
+                    fixed[name] = dict(fixed.get(name) or {}, behavior=b)
+        _beh_fixed = fixed
+    return _beh_fixed if knob("fx", 1) else _beh
 
 
 # level -> knobs. temp: softmax noise (MC units). mistake: chance per decision of a human slip.
