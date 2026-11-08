@@ -1041,6 +1041,111 @@ Curiosity II + Poseidon (Merger), Early Colonization, Lowell (then Tate). **Your
 
 ---
 
+## Game s147332b27dc: 3 players, 16 gens. Eric 305, Host McHostface 192, CuM Whore 143
+
+You against two bots on the Nov 6 code (8a1e5f2). Amazonis. Colonies Ceres, Io, Pallas, Pluto, Titan. Milestones Capitalist, Smith, V. Electrician, T. Collector, Generalist, Ecologist. Awards Visionary, Industrialist, Contractor, Desert Settler, Benefactor, T. Politician.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 26 | 27 | 32 | 33 | 36 | 39 | 49 | 59 | 68 | 82 | 111 | 146 | 157 | 193 | 243 | 305 |
+| Host | 29 | 29 | 26 | 27 | 26 | 31 | 33 | 32 | 38 | 40 | 51 | 67 | 97 | 128 | 167 | 192 |
+| CuM | 26 | 25 | 26 | 25 | 24 | 25 | 29 | 34 | 37 | 41 | 49 | 66 | 81 | 97 | 123 | 143 |
+| M€ prod Eric | 0 | 2 | 4 | 4 | 4 | 12 | 15 | 18 | 18 | 23 | 26 | 34 | 51 | 55 | 66 | 73 |
+| M€ prod Host | 0 | −1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 4 | 5 | 5 | 13 | 26 | 27 |
+| M€ prod CuM | 0 | −2 | −2 | −2 | −2 | −2 | −2 | 2 | 6 | 8 | 8 | 8 | 12 | 13 | 13 | 16 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Eric 86, Host 30, CuM 28.)
+
+**305 is the highest score in the archive**, past 296 in s6e6f70dc063a. You led from gen 3 to the end. The bots had their best game against you so far (192 and 143), but almost all of it came after gen 10.
+
+| VP from | Eric | Host | CuM |
+|---|---|---|---|
+| TR | 62 | 53 | 44 |
+| Milestones | 10 | 5 | 0 |
+| Awards | 15 | 4 | 2 |
+| Greenery | 29 | 5 | 6 |
+| City | 55 | 20 | 15 |
+| Moon tiles | 6 | 13 | 14 |
+| Cards | 128 | 92 | 62 |
+| Played / bought / sold | 122 / 47 / 15 | 65 / 30 / 2 | 61 / 28 / 6 |
+| Trades | 23 | 11 | 15 |
+
+### Eric
+
+Factorum + Junk Ventures (Merger), Nobel Prize, Rogers. 122 plays, twice as many as either bot.
+
+**What went right**
+- **Your best city game.** 17 cities and 55 city VP, past the 50 in saaef7b876e15.
+  - Nine were City standard projects in gens 11–15. The others included Cupola City, Frontier Town, New Holland and Immigrant City.
+  - Then you filled in around them: 29 greenery VP, with 13 greeneries from standard projects in gens 14–15 alone.
+- **128 VP from cards.** Pets 15, Decomposers 10, Neptunian Power Consultants 10, Luna Train Station 8, Ecological Zone 7, Venusian Animals 7. The microbe and animal cards came down in gens 8–10 and had 6–8 generations to grow.
+- **The engine turned in gen 5.**
+  - WG Project, Heavy Taxation, Sister Planet Support, Research Colony and Tropical Resort took M€ production from 4 to 12. After that it rose every generation, to 73.
+  - You played 10 cards in gen 8 and 10 in gen 10, then 13, 13 and 21 in the last three generations.
+- **Two milestones:** V. Electrician in gen 3 and Ecologist in gen 7. That's 10 VP, which ties your best. Host took the third slot (Smith) in gen 6.
+- **15 award VP, for the 13th time in 14 games.** You won all three funded awards.
+  - CuM paid for one of them. Vitor's free first action funded Contractor in gen 1, and you won it 34 to 20.
+- **23 trades**, starting in gen 2, and two per generation from gen 8.
+
+**What cost you points**
+1. **Another slow start.** M€ production was 4 from gen 3 through gen 5.
+   - In gens 1–4 you mostly played engines that cost money before they paid: Fusion Power (14 M€) and Hackers in gen 1, then Power Supply Consortium, Dusk Laser Mining, GHG Factories, Static Harvesting and Underground Detonators. Your first income cards came in gen 5.
+   - This time it cost nothing, because the bots were slower still: Host had 1 M€ production until gen 10.
+   - Against a faster table, those three generations are the ones you'd want back. (See "Your early game, recent games" below.)
+2. **Gen 13 was a pause.**
+   - You started it with 146 M€, played 3 cards, two City SPs and an Asteroid SP, and carried about 79 M€ into gen 14.
+   - You'd bought only 2 cards that generation, so the hand was the limit, not the money.
+   - In gen 14 you spent it on 3 Greenery SPs, 2 cities, an Aquifer and 13 cards, so little was lost. In a game that ended a generation earlier, that money would have gone unspent.
+3. **Small leaks:** Aerial Lenses (tier 20), Hackers and Heavy Taxation are −1 VP each, 3 points between them. Hackers knocked CuM to −2 M€ production for six generations, so it paid for itself.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 3 | 7 | Factorum + Junk Ventures (Merger), Nobel Prize, Rogers. Fusion Power (14 M€), Hackers (CuM −2 M€ prod). Colony SP (Ceres) |
+| 2 | 22 | 2 | 4 | 2 | 1 | Protected Valley (first greenery). First trade |
+| 3 | 31 | 4 | 6 | 3 | 4 | Power Supply Consortium, Sponsored Mohole, Dusk Laser Mining, GHG Factories. Claimed V. Electrician |
+| 4 | 29 | 4 | 7 | 2 | 2 | Static Harvesting, Underground Detonators |
+| 5 | 41 | 4 | 7 | 2 | 6 | WG Project, Smelting Plant, Heavy Taxation, Sister Planet Support, Research Colony, Tropical Resort. Colony SP (Pallas) |
+| 6 | 40 | 12 | 7 | 4 | 5 | L1 Trade Terminal, Kaguya Tech, Self-replicating Robots, Noctis Farming, Hospitals. Power Plant SP. Host claims Smith |
+| 7 | 42 | 15 | 12 | 3 | 5 | Space Elevator, Nuclear Power, Space Port, Arctic Algae, Rad-Suits. Claimed Ecologist |
+| 8 | 58 | 18 | 13 | 3 | 10 | Decomposers, Neptunian Power Consultants, Ecological Zone, Frontier Town, Permafrost Extraction, Comet for Venus, Adaptation Technology and 3 more |
+| 9 | 60 | 18 | 11 | 3 | 6 | Viral Enhancers, Eos Chasma National Park, Nitrite Reducing Bacteria, Nitrophilic Moss, Cupola City, Vesta Shipyard. Colony SP (Io) |
+| 10 | 65 | 23 | 15 | 4 | 10 | Extremophiles, Worms, Soil Studies, Cloud Tourism, Archimedes Hydroponics Station, Titanium Extraction Center and 4 more. 3 greeneries |
+| 11 | 72 | 26 | 9 | 4 | 8 | Pets, Luna Mining Hub, Colonial Representation, St. Joseph of Cupertino Mission, Callisto Penal Mines and 3 more. City SP, Colony SP (Titan), colony on Pluto, Air Scrapping |
+| 12 | 97 | 34 | 11 | 4 | 8 | Three City SPs plus New Holland. Livestock, Satellites, Public Baths, Imported Nitrogen, Public Celebrations, Banned Delegate, Vote Of No Confidence |
+| 13 | 146 | 51 | 10 | 2 | 3 | Topsoil Contract, Martian Media Center, Restricted Area. Two City SPs, Asteroid SP. About 79 M€ carried over |
+| 14 | 185 | 55 | 16 | 3 | 13 | Three Greenery SPs, two City SPs, Aquifer, Air Scrapping. Magnetic Field Generators, Beam From A Thorium Asteroid, Robotic Workforce and 10 more. Sold 5 |
+| 15 | 148 | 66 | 4 | 3 | 13 | Immigrant City, City SP, five Greenery SPs. Commercial District, Freyja Biodomes, Venus Trade Hub and 10 more. Funded Desert Settler |
+| 16 | 137 | 73 | 7 | 2 | 21 | Funded T. Politician. Luna Train Station, Io Sulphur Research, Maxwell Base, Venusian Animals and 17 more. Two Lunar Habitats, Lunar Mine, Road. Sold 10 |
+
+### The bots
+
+Both bots had almost no income for half the game:
+- Host's M€ production was −1 to 1 from gen 2 to gen 10.
+- CuM was at −2 from gen 2 to gen 7, after your Hackers.
+- Over gens 2–9 your tableau went from 7 cards to 40. Host's went from 7 to 13.
+- Their VP stayed in the 20s and 30s until gen 9. Host scored 152 of its points in the last six generations, and CuM 102.
+
+What went wrong, from their decision logs:
+- **Buying one card a generation while poor.**
+  - The buying code capped a bot with under 3 M€ production at one card a generation (two if one added income), and only cheap ones.
+  - Host bought one card a generation for eight generations and never found the income cards it needed.
+  - You do the opposite: when money is short, you look harder for cards that make it.
+- **Buying cards it couldn't play.** Host bought Floating Habs in gen 2 (played gen 9), Stratospheric Birds in gen 4 (gen 12), Moon Tether in gen 6 (gen 11) and Magnetic Shield in gen 7 (never played).
+- **Standard projects instead of cards.** With nothing playable, Host built three Lunar Mines and two Power Plants. CuM built four Power Plants in gens 2–5.
+- **The opening buy went biggest-first.** Earth Elevator (43 M€) took Host's budget, so it didn't buy Tropical Resort. That card would have turned Polar Industries' heat production into +3 M€ income. You played Tropical Resort in gen 5 as part of your jump to 12.
+- **Pharmacy Union.** Host chose it through Merger, then paid 4 M€ cash for each microbe tag played, mostly yours: about ten times.
+- **A free award for you.** CuM's Vitor action funded Contractor in gen 1, and you won it.
+
+The bot code being tested now goes after most of these:
+- no buying limit when income is low
+- a much bigger penalty for cards that are far from playable
+- an opening buy that picks the best set it can afford instead of the most expensive card first
+- Pharmacy Union priced by the microbe tags everyone else plays
+
+---
+
 ## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
@@ -1052,6 +1157,7 @@ Curiosity II + Poseidon (Merger), Early Colonization, Lowell (then Tate). **Your
 | saaef7b876e15 | 0 | 3 | 8 | 5 | 76 |
 | s6cb15d9bec99 | 9 | 22 | 27 | 6 | 58 |
 | sb2f46badfc1f | 1 | 1 | 10 | 2 | 28 |
+| s147332b27dc | 4 | 4 | 15 | 5 | 113 |
 
 In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203. In s6cb15d9bec99 you went for plain income cards in gens 2–4 and had 22 M€ production at gen 5, your best start since s6e6f70dc063a.
 
@@ -1059,9 +1165,9 @@ In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production
 
 ---
 
-## How Eric plays: 13 recorded games
+## How Eric plays: 14 recorded games
 
-You won all 13, by 28 to 203 points. The same strengths and the same leak show up in every game.
+You won all 14, by 28 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1078,11 +1184,12 @@ You won all 13, by 28 to 203 points. The same strengths and the same leak show u
 | saaef7b876e15 | 3p, 14 | 212 | 136 | 0 | 15 | 100 | 93 / 43 / 0 | 15 (gen 2) | gen 8 |
 | s6cb15d9bec99 | 4p, 13 | 218 | 160 | 5 (Terran) | 15 | 83 | 82 / 35 / 7 | 20 (gen 2) | gen 5 |
 | sb2f46badfc1f | 4p, 15 | 176 | 148 | 0 | 7 | 79 | 77 / 34 / 11 | 27 (gen 2) | gen 11 |
+| s147332b27dc | 3p, 16 | 305 | 192 | 10 (V. Electrician, Ecologist) | 15 | 86 | 122 / 47 / 15 | 23 (gen 2) | gen 2 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
 **Strengths, every game**
-- **Awards: 15 VP in 12 of 13 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron).
+- **Awards: 15 VP in 13 of 14 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron).
 - **Engine first.** In s6e6f70dc063a your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight. When the engine starts late, the margin shrinks: in sa8f9ea929164 you had no M€ production until gen 4, 9 by gen 8, and won by 51.
 - **You play what you buy.** Eight of the eleven games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
 
