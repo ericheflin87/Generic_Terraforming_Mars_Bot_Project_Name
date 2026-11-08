@@ -1145,6 +1145,95 @@ The bot code being tested now goes after most of these:
 
 ---
 
+## Game sc7cb2a2fe17e: 3 players, 17 gens. Slut bot 1 179, Katya 155, Slut bot 2 107
+
+Katya against two bots on the Nov 6 code (8a1e5f2), without Eric. Amazonis. Colonies Callisto, Ceres, Europa, Pallas, Pluto. Milestones Terran, Landshaper, Merchant3, Sponsor, Lobbyist, Hoverlord, One Giant Step. Awards Collector, Innovator, Constructor, Manufacturer, Physicist, Venuphile, Lunar Magnate.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Katya | 20 | 19 | 21 | 22 | 23 | 23 | 25 | 32 | 37 | 45 | 54 | 59 | 77 | 93 | 113 | 130 | 155 |
+| Bot 1 | 20 | 21 | 21 | 18 | 19 | 22 | 24 | 33 | 42 | 50 | 59 | 71 | 70 | 108 | 125 | 151 | 179 |
+| Bot 2 | 26 | 26 | 26 | 21 | 20 | 24 | 25 | 29 | 28 | 32 | 37 | 44 | 51 | 66 | 75 | 94 | 107 |
+| M€ prod Katya | 0 | 5 | 6 | 7 | 8 | 9 | 14 | 15 | 16 | 17 | 22 | 25 | 48 | 51 | 54 | 59 | 63 |
+| M€ prod Bot 1 | 0 | 7 | 7 | 8 | 8 | 8 | 10 | 10 | 10 | 11 | 11 | 18 | 18 | 18 | 43 | 56 | 59 |
+| M€ prod Bot 2 | 0 | 0 | 1 | 4 | 4 | 5 | 5 | 7 | 9 | 9 | 11 | 14 | 19 | 23 | 28 | 60 | 64 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Katya 69, Bot 1 67, Bot 2 67.)
+
+**The first game in the archive won by a bot.** It's also **your best score**: 155, past 148 in sb2f46badfc1f. You led after gen 13 (77 to 70). Bot 1 then scored 38 in gen 14 and stayed ahead.
+
+| VP from | Katya | Bot 1 | Bot 2 |
+|---|---|---|---|
+| TR | 42 | 34 | 34 |
+| Milestones | 5 | 5 | 5 |
+| Awards | 4 | 15 | 2 |
+| Greenery | 12 | 17 | 12 |
+| City | 20 | 32 | 24 |
+| Moon tiles | 7 | 5 | 3 |
+| Cards | 65 | 71 | 27 |
+| Played / bought / sold | 80 / 43 / 6 | 81 / 41 / 18 | 52 / 33 / 31 |
+| Trades | 28 | 21 | 12 |
+
+The 24-point gap came almost entirely from two lines: **awards (−11) and cities (−12)**. You were ahead on TR (+8) and Moon tiles (+2).
+
+### Katya
+
+ThorGate + Playwrights (Merger), Business Empire, Musk. In gen 13, Double Down replayed Merger and added United Nations Mission One as a third corporation.
+
+**What went right**
+- **The best engine at the table.** M€ production was higher than both bots' from gen 6 to gen 16, and went 25 → 48 between gens 12 and 13.
+- **The third corporation paid.** Double Down + Merger in gen 13 brought United Nations Mission One, which paid 1 M€ per TR step: 31 M€ over the last five generations.
+- **28 trades**, the most at the table: from gen 1, and two a generation from gen 5.
+- **Playwrights used 11 times.** You replayed Lava Flows, Release of Inert Gases, Import of Advanced GHG, Large Convoy, Convoy From Europa, Hydrogen to Venus, Thorium Rush and others for free.
+- **The most TR (42) and 65 card VP.** Pets alone gave 17. Herbivores 7, Neptunian Power Consultants 6.
+- **Merchant3 in gen 10.**
+
+**What cost you points**
+1. **Cities came last.**
+   - You finished with 6 cities and 20 city VP. Bot 1 had 11 cities and 32 city VP.
+   - Bot 1 started City standard projects in gen 14 and built 6. Yours came in gens 15–17 (4), when there was less time for greeneries to grow around them.
+   - Greenery was 12 to 17 for the same reason: Bot 1's greeneries sat next to its own cities.
+   - From gen 13 you had 48–63 M€ production. Two City SPs a generation from gen 13 or 14 would have covered most of the 12-point gap.
+2. **The awards went to Bot 1.**
+   - Bot 2 funded Physicist (gen 8) and Manufacturer (gen 9). Bot 1 funded Innovator (gen 14). Bot 1 won all three, for 15 VP.
+   - **Manufacturer was lost by one point**: steel + heat production 9 against Bot 1's 10. One more step of heat or steel production would have been a 6-point swing: 5 VP for you instead of 2, and 2 for Bot 1 instead of 5.
+   - Innovator was 55 to 72, too far to catch late.
+   - You funded no award. Nothing you were leading came up, so the fix here is Manufacturer: watch the close ones.
+3. **A big hand in the middle game.**
+   - You held 12–18 cards in gens 9–13 and played 3–6 a generation, then 13 in gen 13.
+   - That's about 50 M€ of cards waiting. Some of them were the plays that later ran your engine, so it's a smaller leak than the other two. But cards bought in gen 9 and played in gen 13 earn nothing for four generations.
+4. **The first six generations were quiet.** You played 9 cards in gens 2–6 and your VP sat at 19–23. Income was fine (5–9, the best at the table), but the plays came from gen 7.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 4 | 4 | 6 | ThorGate + Playwrights (Merger), Business Empire, Musk. Neptunian Power Consultants. First trade (Europa) |
+| 2 | 26 | 5 | 3 | 2 | 0 | Colony SP (Callisto). Musk action |
+| 3 | 29 | 6 | 5 | 2 | 1 | Lava Flows (replayed with Playwrights) |
+| 4 | 33 | 7 | 7 | 2 | 2 | ArchaeBacteria, Space Port Colony (colony on Pallas) |
+| 5 | 31 | 8 | 7 | 2 | 4 | Aerial Mappers, Pets, Floater Prototypes (twice). Two trades |
+| 6 | 30 | 9 | 6 | 3 | 2 | Lunar Exports, Business Network. Bot 2 claims Sponsor |
+| 7 | 55 | 14 | 8 | 3 | 4 | Darkside Mining Syndicate, Release of Inert Gases, Protected Growth (twice) |
+| 8 | 41 | 15 | 10 | 3 | 4 | Convoy From Europa, Imported GHG, Release of Inert Gases again, Sterling Vents. Bot 2 funds Physicist |
+| 9 | 46 | 16 | 12 | 3 | 3 | 16 Psyche (29 M€), Import of Advanced GHG, Technology Demonstration. Bot 2 funds Manufacturer |
+| 10 | 44 | 17 | 18 | 2 | 4 | Claimed Merchant3. Lunar Industry Complex, Miranda Resort, Fusion Power, Micro-Mills. Bot 1 claims Landshaper |
+| 11 | 56 | 22 | 17 | 2 | 6 | Jet Stream Microscrappers, Bio Printing Facility, Robotic Workforce, Mercurian Alloys, Comet, Tundra Farming |
+| 12 | 60 | 25 | 14 | 4 | 5 | Titanium Extraction Center, Kaguya Tech, Interplanetary Trade, Satellites, Technology Demonstration again |
+| 13 | 98 | 48 | 18 | 2 | 13 | Double Down + Merger → United Nations Mission One. WG Project, Gene Repair, Herbivores, Mars Nomads, Lunar Security Stations and more. Lunar Mine. Sold 2 |
+| 14 | 93 | 51 | 11 | 3 | 8 | Field-Capped City, Wildlife Dome, Sphere Habitats, Earth Elevator, Luna Archives, Luxury Foods, St. Joseph of Cupertino Mission. Bot 1 funds Innovator |
+| 15 | 98 | 54 | 11 | 2 | 6 | Two City SPs. Interstellar Colony Ship, Small Animals, Great Dam, Outdoor Sports, Algae. Sold 4 |
+| 16 | 112 | 59 | 4 | 3 | 8 | City SP, Air Scrapping. Martian Rails, Farming, Cyberia Systems, Rad-Chem Factory, Red Ships, Insulation, Invention Contest |
+| 17 | 133 | 63 | 3 | 1 | 4 | City SP and five Greenery SPs. Parliament Hall, Rad-Suits, Lunar Mine Urbanization. Two trades |
+
+### The bots
+
+- **Bot 1 (Mons Insurance + Tycho Magnetics, Naomi) won with awards and cities.** It took 15 award VP, including two awards Bot 2 paid for, and built 11 cities, 6 of them City SPs in gens 14–16. Its M€ production sat at 8–11 until gen 11 and 18 for gens 12–14, then jumped to 43 and 56 in gens 15–16.
+- **Bot 2 sold 31 of the 33 cards it bought**, 8 of them in gen 8, and finished with 27 card VP.
+- **The bots converted heat 8 times in gens 14–17, after the temperature was maxed.** Those conversions did nothing and dragged out the end of each generation. Fixed today (c3c53ab): a bot won't convert heat once the temperature is done.
+
+---
+
 ## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
