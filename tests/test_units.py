@@ -54,6 +54,22 @@ def test_no_pass_with_cash_late():
     vals = [b.option_value(o, {}) for o in node["options"]]
     assert vals[1] >= vals[0], vals
 
+def test_no_heat_conversion_at_max_temperature():
+    """The server offers Convert 8 heat at max temperature and it does nothing. Scored 0 it beat
+    passing, so bots converted heat 8 at a time and stretched every generation (sc7cb2a2fe17e)."""
+    from tmbot.evaluator import Brain
+    node = {"type": "or", "options": [{"type": "option", "title": "Convert 8 heat into temperature"},
+                                      {"type": "option", "title": "Pass for this generation"}]}
+    view = _late_view(temp=8)
+    view["thisPlayer"]["heat"] = 30
+    b = Brain(6, {}, random.Random(1)); b.observe(view)
+    vals = [b.option_value(o, {}) for o in node["options"]]
+    assert vals[0] < vals[1], vals
+    view = _late_view(temp=0)  # still worth a TR below max
+    view["thisPlayer"]["heat"] = 30
+    b = Brain(6, {}, random.Random(1)); b.observe(view)
+    assert b.option_value(node["options"][0], {}) > 0
+
 def _ceo_view(tiles_bonus, gen=1, gens_params=None, expansions=None, corp="Aphrodite", ceo="Jansson", disabled=False):
     """Minimal player view for CEO unit tests. tiles_bonus: list of bonus lists on owned spaces."""
     gens_params = gens_params or dict(temperature=-26, oxygenLevel=0, oceans=0, venusScaleLevel=0)

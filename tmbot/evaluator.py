@@ -1507,6 +1507,11 @@ class Brain(v1.Brain):
         ):
             return self._wgt_param_value(t)
         if "convert 8 heat" in t or ("heat" in t and "temperature" in t and "convert" in t):
+            if st.temp_left <= 0:
+                # The server still offers it at max temperature (with a warning) and it does
+                # nothing. Scored 0, it beat passing, so bots burned heat 8 at a time and dragged
+                # out the end of each generation (Katya's game sc7cb2a2fe17e, 11 times from gen 12).
+                return -50.0
             return st.global_value("temperature") - (2 if "convert" in self.forgot else 0)
         if "plants into greenery" in t or ("convert" in t and "greenery" in t):
             return st.global_value("oxygen") + st.vp_value() + 1 - (3 if "convert" in self.forgot else 0)
