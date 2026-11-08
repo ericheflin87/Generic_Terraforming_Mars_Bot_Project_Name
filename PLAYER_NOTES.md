@@ -1135,14 +1135,13 @@ What went wrong, from their decision logs:
 - **Buying cards it couldn't play.** Host bought Floating Habs in gen 2 (played gen 9), Stratospheric Birds in gen 4 (gen 12), Moon Tether in gen 6 (gen 11) and Magnetic Shield in gen 7 (never played).
 - **Standard projects instead of cards.** With nothing playable, Host built three Lunar Mines and two Power Plants. CuM built four Power Plants in gens 2–5.
 - **The opening buy went biggest-first.** Earth Elevator (43 M€) took Host's budget, so it didn't buy Tropical Resort. That card would have turned Polar Industries' heat production into +3 M€ income. You played Tropical Resort in gen 5 as part of your jump to 12.
-- **Pharmacy Union.** Host chose it through Merger, then paid 4 M€ cash for each microbe tag played, mostly yours: about ten times.
+- **Pharmacy Union was not one of them.** Host chose it through Merger and paid 52 M€ in cash over 16 microbe tags, mostly yours. But its science tags turned those diseases into 13 TR, which is worth more. The only cost was timing: 32 M€ of it went in gens 6–10, when Host had no income.
 - **A free award for you.** CuM's Vitor action funded Contractor in gen 1, and you won it.
 
 The bot code being tested now goes after most of these:
 - no buying limit when income is low
 - a much bigger penalty for cards that are far from playable
 - an opening buy that picks the best set it can afford instead of the most expensive card first
-- Pharmacy Union priced by the microbe tags everyone else plays
 
 ---
 
