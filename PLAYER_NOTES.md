@@ -1234,6 +1234,90 @@ ThorGate + Playwrights (Merger), Business Empire, Musk. In gen 13, Double Down r
 
 ---
 
+## Game s2c191d8ea760: 3 players, 15 gens. Eric 219, Host McHostface 153, CuM Whore 125
+
+You against two bots, the first game on the Nov 8 code (c3c53ab): scaling cards counted, money priced by the hand, and no heat conversions at max temperature. Amazonis. Colonies Enceladus, Europa, Io, Mercury, Miranda. Milestones Economizer, Builder, Specialist, V. Electrician, Hoverlord, V. Spacefarer. Awards Full Moon, Venuphile, Collector, Landlord, Miner, Promoter.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 18 | 18 | 19 | 20 | 33 | 42 | 47 | 52 | 57 | 67 | 76 | 92 | 124 | 151 | 219 |
+| Host | 19 | 18 | 19 | 21 | 20 | 23 | 27 | 33 | 39 | 47 | 65 | 85 | 103 | 127 | 153 |
+| CuM | 19 | 18 | 20 | 21 | 21 | 22 | 26 | 32 | 37 | 49 | 57 | 75 | 86 | 97 | 125 |
+| M€ prod Eric | 0 | 3 | 3 | 6 | 9 | 9 | 9 | 14 | 18 | 20 | 45 | 52 | 59 | 75 | 84 |
+| M€ prod Host | 0 | 3 | 3 | 5 | 6 | 7 | 9 | 9 | 11 | 16 | 16 | 17 | 22 | 33 | 42 |
+| M€ prod CuM | 0 | 7 | 8 | 6 | 6 | 9 | 9 | 9 | 9 | 9 | 20 | 22 | 33 | 39 | 43 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Eric 86, Host 45, CuM 44.)
+
+A 66-point margin, against 113 in s147332b27dc. The bots' income at gen 10 was 16 and 9, against 1 and 8 last game. They were level with you or ahead through gen 4. You took the lead in gen 5 with two milestones and never gave it back. You scored 68 points in the last generation.
+
+| VP from | Eric | Host | CuM |
+|---|---|---|---|
+| TR | 49 | 49 | 46 |
+| Milestones | 15 | 0 | 0 |
+| Awards | 10 | 4 | 7 |
+| Greenery | 10 | 10 | 7 |
+| City | 21 | 11 | 17 |
+| Moon tiles | 2 | 7 | 7 |
+| Cards | 112 | 72 | 41 |
+| Played / bought / sold | 103 / 39 / 37 | 67 / 40 / 7 | 45 / 39 / 10 |
+| Trades | 26 | 13 | 14 |
+
+### Eric
+
+Aerotech + Playwrights (Merger), Power Generation, Faraday. 103 plays.
+
+**What went right**
+- **All three milestones, by gen 6. The first time in 15 recorded games.** V. Electrician and V. Spacefarer in gen 5, Economizer in gen 6: 15 VP, and none left for the bots. That's the milestone habit from the notes below, working.
+- **The engine turned in gen 10.** You played 14 cards that generation (Capital, Supermarkets, Galilean Waystation, Standard Technology, Space Port and more), and M€ production went 20 → 45. After that it was 52, 59, 75 and 84.
+- **112 VP from cards.** Penguins 11, Rust Eating Bacteria 8, Predators 7, Ecological Zone 6, Io Mining Industries 6.
+- **26 trades**, twice as many as either bot, across five colonies.
+- **68 VP in the last generation**: five City SPs in gens 14–15, 13 cards, and the final greenery push.
+
+**What cost you points**
+1. **Another slow start.**
+   - M€ production was 3 in gens 2–3 and 9 from gen 5 to gen 7. Your VP sat at 18–20 for four generations, and both bots were ahead of you at the end of gen 4.
+   - Corporate Stronghold (gen 1, −2 VP) and Community Services (gen 3) were the income. Most of gens 2–7 went to colonies and engines: Heliostat Mirror Array, Solar Wind Power, Mining Colony, Toll Station, Ice Moon Colony, Space Port Colony.
+   - The engine didn't start until gen 10. Against these bots, which now have 16 M€ production at gen 10, that's the window where a faster start would pay most.
+2. **Landlord by three tiles.**
+   - CuM funded it in gen 15 and won with 27 tiles. Host had 25 and you 24, so you scored nothing from it.
+   - You built five City SPs in gens 14–15. Three more tiles would have tied CuM for first and scored you 5; four would have won it outright. A greenery or two from gen 12 on would have done it.
+   - The bots started City SPs in gen 13 (five that generation); yours started in gen 14.
+3. **A very big hand.**
+   - You held 13–18 cards from gen 8 and 24 at the start of gen 15. You sold 6 in gen 13 and 31 in the last generation, 37 in all. You bought 39 cards over the game.
+   - Some of those came free from Faraday and other draws, and dumping dead cards at the end is your rule. But every card bought for 3 M€ and sold for 1 lost 2 M€, and 31 is the most you've sold in one game.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 4 | 6 | Aerotech + Playwrights (Merger), Power Generation, Faraday. Corporate Stronghold. Colony SP (Mercury) |
+| 2 | 28 | 3 | 3 | 2 | 2 | Heliostat Mirror Array, Solar Wind Power. First trade |
+| 3 | 38 | 3 | 3 | 4 | 2 | Mining Colony (Europa), Community Services |
+| 4 | 23 | 6 | 7 | 2 | 2 | Toll Station, Asteroid Mining Consortium |
+| 5 | 38 | 9 | 7 | 3 | 1 | Claimed V. Electrician and V. Spacefarer. Ice Moon Colony (Io) |
+| 6 | 37 | 9 | 9 | 3 | 2 | Claimed Economizer. Space Port Colony (Mercury), Media Group |
+| 7 | 45 | 9 | 10 | 3 | 3 | Martian Survey, Lava Flows (Playwrights), Lunar Exports |
+| 8 | 45 | 14 | 13 | 2 | 8 | WG Project, Lunar Industry Complex, Mineral Deposit (twice), Venus Orbital Survey, Sub-Crust Measurements, Microgravity Nutrition, By-Election |
+| 9 | 59 | 18 | 14 | 2 | 6 | Rust Eating Bacteria, Urban Decomposers, Venus Governor, Ecological Zone, Interplanetary Colony Ship (Miranda), Event Analysts. First greenery (SP) |
+| 10 | 75 | 20 | 13 | 2 | 14 | Capital, Supermarkets, Galilean Waystation, Standard Technology, Space Port, Venus Waystation, Stanford Torus, Conscription (twice) and 5 more. Air Scrapping |
+| 11 | 84 | 45 | 11 | 3 | 8 | Predators, The Womb, Security Fleet, Spin-off Department, Lightning Harvest, Venus Trade Hub, Trade Envoys, St. Joseph of Cupertino Mission. Host funds Miner |
+| 12 | 95 | 52 | 18 | 3 | 15 | Interplanetary Trade (27 M€), Luna Archives, Orbital Cleanup, Development Center, Cryo-Sleep, Penguins, Refugee Camps, Investment Loan (twice) and 6 more |
+| 13 | 123 | 59 | 18 | 2 | 12 | Io Mining Industries (37 M€), Luna Senate, Methane From Titan, Warp Drive, Venus Soils, Lunar Mining and 6 more. Sold 6. Bots start City SPs |
+| 14 | 113 | 75 | 13 | 4 | 9 | Four City SPs, Frontier Town. Colonial Representation, Venus Allies, Martian Media Center, Grass, Hospitals and more |
+| 15 | 134 | 84 | 24 | 0 | 13 | City SP. Copernicus Tower, AI Central, Asteroid Mining, Anti-Gravity Technology, Terraforming Ganymede and 8 more. Sold 31. Funded Venuphile; CuM funds Landlord |
+
+### The bots
+
+The first game on the new code, and it showed where it was meant to:
+- **Income.** Host had 16 M€ production at gen 10 and 45 at the end; CuM 20 at gen 11 and 44 at the end. Last game they had 1 and 8 at gen 10, and 30 and 28 at the end.
+- **Score.** Both were at 47–49 VP at the end of gen 10, against 40–41 last game, and level with you through gen 4.
+- **Cards.** Host played 67 cards and sold 7; CuM played 45 and sold 10. CuM's Asteroid Deflection System alone scored 21.
+- **Heat.** The temperature was maxed from gen 10, and no bot converted heat after gen 8.
+- **What they still miss:** no milestones (you took all three by gen 6), and only 72 and 41 card VP against your 112. They started City SPs in gen 13, a generation before you, but finished with 6 and 11 cities against your 10.
+
+---
+
 ## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
@@ -1246,6 +1330,7 @@ ThorGate + Playwrights (Merger), Business Empire, Musk. In gen 13, Double Down r
 | s6cb15d9bec99 | 9 | 22 | 27 | 6 | 58 |
 | sb2f46badfc1f | 1 | 1 | 10 | 2 | 28 |
 | s147332b27dc | 4 | 4 | 15 | 5 | 113 |
+| s2c191d8ea760 | 3 | 9 | 9 | 4 | 66 |
 
 In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203. In s6cb15d9bec99 you went for plain income cards in gens 2–4 and had 22 M€ production at gen 5, your best start since s6e6f70dc063a.
 
@@ -1253,9 +1338,9 @@ In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production
 
 ---
 
-## How Eric plays: 14 recorded games
+## How Eric plays: 15 recorded games
 
-You won all 14, by 28 to 203 points. The same strengths and the same leak show up in every game.
+You won all 15, by 28 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1273,11 +1358,12 @@ You won all 14, by 28 to 203 points. The same strengths and the same leak show u
 | s6cb15d9bec99 | 4p, 13 | 218 | 160 | 5 (Terran) | 15 | 83 | 82 / 35 / 7 | 20 (gen 2) | gen 5 |
 | sb2f46badfc1f | 4p, 15 | 176 | 148 | 0 | 7 | 79 | 77 / 34 / 11 | 27 (gen 2) | gen 11 |
 | s147332b27dc | 3p, 16 | 305 | 192 | 10 (V. Electrician, Ecologist) | 15 | 86 | 122 / 47 / 15 | 23 (gen 2) | gen 2 |
+| s2c191d8ea760 | 3p, 15 | 219 | 153 | 15 (V. Electrician, V. Spacefarer, Economizer) | 10 | 86 | 103 / 39 / 37 | 26 (gen 2) | gen 9 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
 **Strengths, every game**
-- **Awards: 15 VP in 13 of 14 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron).
+- **Awards: 15 VP in 13 of 15 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron).
 - **Engine first.** In s6e6f70dc063a your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight. When the engine starts late, the margin shrinks: in sa8f9ea929164 you had no M€ production until gen 4, 9 by gen 8, and won by 51.
 - **You play what you buy.** Eight of the eleven games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
 
