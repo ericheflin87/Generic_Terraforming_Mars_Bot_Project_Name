@@ -96,7 +96,7 @@ HSYN = 1
 # card a generation, cheap ones only, so Host sat at 1 M€ production for nine generations buying one
 # card each time. Poor now means: buy up to three cards that pay back fast (M€/steel/titanium
 # production) or can be played now, and keep away from cards whose requirements are far off.
-POOR = 0
+POOR = 1  # bench, 72 games with dly: +9.2 +- 5.2 VP, 19/72 wins (26%); on from Nov 10 for live play
 # Nov 8, same game (bench knob "kbuy"): the opening buy took the best card first and then whatever
 # still fit, so Earth Elevator (43 M€) crowded out Tropical Resort (+3 M€ production for 13) and
 # Darkside Mining Syndicate. kbuy picks the best set that fits the gen 1-2 budget, and counts the
@@ -107,7 +107,7 @@ KBUY = 0
 # Birds (12% Venus) at 83, against 26 for Acquired Company. dly values a locked card at the
 # generations left once we can play it: tag requirements wait on our own tag rate, the rest at
 # about one step a generation.
-DLY = 0
+DLY = 1  # see POOR
 # Draft: requirement-gap units closed per generation, how much a wait costs, option smoothing,
 # share of a held card's value credited to a tag it needs, and how much denial counts
 DRAFT = dict(req_per_gen=1.5, wait_decay=0.6, wait_cost=1.0, soft=2.5, need_share=0.3, need_cap=12.0, deny=0.8)
@@ -2343,7 +2343,9 @@ class Brain(v1.Brain):
             # play budget except a modest income-fixer (Food Factory-class, not Io Mining).
             if poor and mcprod < 4:
                 if quick:
-                    cap = near + 4  # pays for itself: worth stretching for
+                    # pays for itself, so stretch for it, but only as far as next generation's money:
+                    # botGrok bought Io Mining Industries (39 M€) at 0 M€ production and sat on it
+                    cap = _near_term_play_budget(st, 1.0) + 4
                 elif now:
                     cap = room  # playable now: up to what we can spend soon
                 else:

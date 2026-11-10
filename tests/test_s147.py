@@ -57,7 +57,7 @@ def test_locked_card_waits_on_own_tag_rate():
 
 def test_poor_buys_income_not_moon_tether():
     offer = ["Acquired Company", "Sponsors", "Moon Tether", "Magnetic Shield"]
-    old = _brain(_host_gen4(), 4, {}, ["Floating Habs"])._buy(_node(offer))
+    old = _brain(_host_gen4(), 4, {"poor": 0, "dly": 0}, ["Floating Habs"])._buy(_node(offer))
     assert "Moon Tether" in old  # what the live code did
     new = _brain(_host_gen4(), 4, {"poor": 1, "dly": 1}, ["Floating Habs"])._buy(_node(offer))
     assert "Acquired Company" in new and "Sponsors" in new, new
@@ -66,7 +66,7 @@ def test_poor_buys_income_not_moon_tether():
 
 def test_poor_buys_more_than_one_card():
     offer = ["Asteroid Hollowing", "Stratospheric Birds", "GHG Import From Venus", "CEO's Favorite Project"]
-    assert len(_brain(_host_gen4(), 4, {}, ["Floating Habs"])._buy(_node(offer))) == 1
+    assert len(_brain(_host_gen4(), 4, {"poor": 0, "dly": 0}, ["Floating Habs"])._buy(_node(offer))) == 1
     assert len(_brain(_host_gen4(), 4, {"poor": 1, "dly": 1}, ["Floating Habs"])._buy(_node(offer))) >= 2
 
 
@@ -89,8 +89,8 @@ def test_opening_knapsack_keeps_income_cards():
     assert "Tropical Resort" in new and "Acquired Company" in new and "Earth Elevator" not in new, new
 
 
-def test_knobs_off_by_default_change_nothing():
+def test_defaults_are_poor_and_dly_on_kbuy_off():
     offer = ["Acquired Company", "Sponsors", "Moon Tether", "Magnetic Shield"]
     a = _brain(_host_gen4(), 4, {}, ["Floating Habs"])._buy(_node(offer))
-    b = _brain(_host_gen4(), 4, {"poor": 0, "dly": 0, "kbuy": 0}, ["Floating Habs"])._buy(_node(offer))
+    b = _brain(_host_gen4(), 4, {"poor": 1, "dly": 1, "kbuy": 0}, ["Floating Habs"])._buy(_node(offer))
     assert a == b
