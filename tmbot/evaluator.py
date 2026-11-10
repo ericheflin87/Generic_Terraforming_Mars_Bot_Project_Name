@@ -78,6 +78,7 @@ if "rush" in ABL:
 TRADE_FIRST_MIN = 2.0  # net M€ a trade must clear to be taken before ordinary plays
 # Nov 7: award projections fitted on the live archives + slot denial (aw2). Bench knob; live default.
 AW2 = 0
+CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
 # instead of skipping them (production) or guessing flat (VP); see countable.py. Bench knob "cnt".
 # Bench (36 paired games vs the old code): +11.7 +- 8.1 VP, M€ production at gen 10 19 vs 15.
@@ -152,6 +153,32 @@ def _track_pace(hist, prior):
             w = min(0.75, span / 4.0)  # keep some prior: tracks move in bursts
             return max(0.4, w * obs + (1 - w) * prior)
     return max(0.4, prior)
+
+
+# Standard-project price of one step on each track (Moon: average of the three Moon projects)
+_STEP_COST = {"temp": 14, "oxy": 23, "ocean": 18, "venus": 15, "moon": 21}
+# Finish cost / table cash at or below this means the game ends this generation. Eric's 17 games:
+# 11 of 12 last generations were at 0.3 or less; no generation with 3+ left was under 0.33.
+LAST_FRAC = 0.3
+
+
+def finish_cost_share(st):
+    """M€ it takes to finish every required track by standard projects, after everyone's 8-heat and
+    8-plant conversions, as a share of all the cash on the table."""
+    try:
+        ps = st.view.get("players") or []
+        req_venus = bool((st.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion"))
+        temp = max(0, st.temp_left - sum((p.get("heat") or 0) // 8 for p in ps))
+        oxy = max(0, st.oxy_left - sum((p.get("plants") or 0) // 8 for p in ps))
+        cost = (temp * _STEP_COST["temp"] + oxy * _STEP_COST["oxy"] + st.ocean_left * _STEP_COST["ocean"]
+                + (st.venus_left * _STEP_COST["venus"] if req_venus else 0)
+                + (getattr(st, "moon_left", 0) or 0) * _STEP_COST["moon"])
+        if cost <= 0:
+            return 0.0
+        cash = sum(p.get("megacredits") or 0 for p in ps)
+        return cost / cash if cash > 0 else 99.0
+    except Exception:
+        return 99.0
 
 
 class State(v1.State):
@@ -245,6 +272,8 @@ class State(v1.State):
         self.rush = False
         self.players = players
         self.me_p = next((p for p in players if p["color"] == self.my_color), self.me)
+        # The table can easily finish the remaining steps this generation, so it will be the last one
+        self.likely_last = self.np > 1 and not self.final_round and finish_cost_share(self) <= LAST_FRAC
 
     # ---- pace distribution (rollout over uncertainty in game length) ----
     def g_samples(self):
@@ -713,8 +742,8 @@ def _req_gap(name, st):
             have = int(tags.get(tag) or 0)
             gap = max(gap, max(0, need - have) * 1.5)
         elif "party" in r:
-            ruling = (g.get("turmoil") or {}).get("ruling")
-            if ruling != r.get("party"):
+            # "Requires that X is ruling or that you have 2 delegates there"
+            if not _party_req_met(st, r.get("party")):
                 gap = max(gap, 2.5)
         else:
             gap = max(gap, _other_req_gap(r, st))
@@ -979,15 +1008,49 @@ def _delegate_finishes_lobbyist(st):
     return n == 6
 
 
+def _party_delegates(st, party_name):
+    for party in (st.g.get("turmoil") or {}).get("parties") or []:
+        if isinstance(party, dict) and party.get("name") == party_name:
+            return _party_counts(party, st.my_color)[0]
+    return 0
+
+
+def _party_req_met(st, party_name):
+    return (st.g.get("turmoil") or {}).get("ruling") == party_name or _party_delegates(st, party_name) >= 2
+
+
+def _unlock_parties(st):
+    """Parties where one more delegate (our second) lets us play a card in hand this generation."""
+    out = set()
+    cash = st.me.get("megacredits", 0) or 0
+    for c in st.view.get("cardsInHand") or []:
+        reqs = (all_cards().get(c.get("name")) or {}).get("requirements") or []
+        party = next((r.get("party") for r in reqs if isinstance(r, dict) and "party" in r), None)
+        if not party or _party_req_met(st, party) or _party_delegates(st, party) != 1:
+            continue
+        if any(isinstance(r, dict) and "party" not in r for r in reqs) and _req_gap(c.get("name"), st) > 0.05:
+            continue  # blocked by something else too
+        if (c.get("calculatedCost") or 0) <= cash:
+            out.add(party)
+    return out
+
+
+def last_gen_for_delegates(st):
+    """No turmoil phase follows the last generation, so party leaders and the chairman give nothing.
+    True when this is (all but surely) that generation: every track done, or the table can easily
+    finish them (Eric: no delegates once it's clear Mars will be terraformed this generation)."""
+    return bool(getattr(st, "final_round", False) or (knob("lastdel", 1) and getattr(st, "likely_last", False)))
+
+
 def _delegate_action_value(st, free):
     """Value of the 'send a delegate' action (before choosing the party)."""
     turmoil = st.g.get("turmoil") or {}
     if not turmoil:
         return -2.0
-    if getattr(st, "final_round", False):
-        # No turmoil phase follows the last generation: party leader / chairman give nothing.
-        # Only a delegate that completes Lobbyist (all 7 in parties) still scores.
-        if not _delegate_finishes_lobbyist(st):
+    if last_gen_for_delegates(st):
+        # Only a delegate that completes Lobbyist (all 7 in parties) or unlocks a card in hand
+        # still does anything.
+        if not _delegate_finishes_lobbyist(st) and not _unlock_parties(st):
             return -1.0 if free else -6.0
     best = max((_party_place_value(st, name) for name in PARTIES), default=0.0)
     gen = st.g.get("generation", 1)
@@ -1758,6 +1821,9 @@ class Brain(v1.Brain):
         seq = list(seq)
         if seq and all(isinstance(x, str) and x in PARTIES for x in seq):
             vals = [_party_place_value(self.st, name) for name in seq]
+            if last_gen_for_delegates(self.st):
+                unlock = _unlock_parties(self.st)
+                vals = [v + (100.0 if name in unlock else 0.0) for v, name in zip(vals, seq)]
             return seq[self.pick(vals)]
         return super().choose(seq, ctx)
 
@@ -2390,6 +2456,47 @@ class Brain(v1.Brain):
                 out.append(name)
         return out
 
+    def _space_value2(self, sid, is_city):
+        """City and greenery placement priced in end-game VP (knob city2).
+
+        A city scores 1 VP per adjacent greenery, so an empty land space next to it is a future
+        greenery, while an ocean (2 M€ once) or another city next to it is a slot lost for good.
+        In s7abdf94583b2 the bots' cities scored 1.5-2.4 VP each against Eric's 3.2-3.6."""
+        st = self.st
+        adj, sp, me = st.adjacency(), st.spaces, st.my_color
+        vp = max(3.5, st.vp_value())
+        # chance an empty land space next to our city is a greenery by the end
+        fill = max(0.2, min(0.8, 0.1 + 0.07 * st.gens_left))
+        gift = 1.0 if st.np <= 2 else (0.6 if st.np == 3 else 0.3)
+        s = sp.get(sid, {})
+        v = sum(BONUS_V.get(b, 0.5) for b in s.get("bonus", []))
+        for n in adj.get(sid, []):
+            ns = sp.get(n, {})
+            tt, col = ns.get("tileType"), ns.get("color")
+            if tt == 1:
+                v += 2.0  # placement bonus, paid once
+            is_c = tt in CITY_TILES
+            if is_city:
+                if tt == 0:
+                    v += vp
+                elif tt is None and ns.get("spaceType") == "land":
+                    shared = any((sp.get(m) or {}).get("tileType") in CITY_TILES
+                                 and (sp.get(m) or {}).get("color") not in (None, me)
+                                 for m in adj.get(n, []))
+                    v += vp * fill * (0.6 if shared else 1.0)
+                elif is_c and col == me:
+                    v -= vp * fill  # takes a greenery slot from our own city
+                elif is_c:
+                    v -= 0.8
+            else:
+                if is_c and col == me:
+                    v += vp
+                elif is_c and col:
+                    v -= vp * gift
+                elif tt == 0 and col == me:
+                    v += 0.6
+        return v
+
     def choose_space(self, node, ctx):
         """Placement with meta adjacency: own city↔greenery up, opp city greenery down hard."""
         t = text(node.get("title")).lower()
@@ -2397,6 +2504,9 @@ class Brain(v1.Brain):
         sp = self.st.spaces
         me = self.st.my_color
         vals = []
+        city2 = knob("city2", CITY2) and ("city" in t or "greenery" in t or "forest" in t)
+        if city2:
+            return node["spaces"][self.pick([self._space_value2(sid, "city" in t) for sid in node["spaces"]])]
         for sid in node["spaces"]:
             s = sp.get(sid, {})
             v = sum(BONUS_V.get(b, 0.5) for b in s.get("bonus", []))
