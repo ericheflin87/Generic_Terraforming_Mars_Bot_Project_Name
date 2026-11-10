@@ -1310,3 +1310,48 @@ def test_steel_on_hand_pays_for_building_cards_once():
     assert abs(first - 12 * ALLOY_W) < 1e-9 and pile["steel"] == 0
     assert _alloy_cover("Ironworks", 11, pile) == 0           # the pile is already spent
     assert _alloy_cover("Sponsors", 6, {"steel": 9, "steelValue": 2}) == 0  # no building tag
+
+
+def test_rejected_move_retries_with_the_bot_not_random():
+    """s7abdf94583b2: every submit waits ~5 s, so after one rejection the old 4-s rule made every
+    retry random. Host played gen 7 at random and passed with 21 M€ and 14 cards."""
+    from tmbot.runner import SeatRunner
+    from tmbot.client import ApiError
+    from tmbot.moves import RandomPolicy
+
+    class First(RandomPolicy):  # deterministic: first option still allowed
+        def observe(self, view):
+            pass
+        def choose_or(self, node, ctx):
+            return 0
+
+    said = []
+    class Sup:
+        def say(self, m):
+            said.append(m)
+
+    class Client:
+        def __init__(self):
+            self.sent = []
+        def submit(self, resp, run_id, req_id):
+            self.sent.append(resp)
+            if len(self.sent) == 1:
+                raise ApiError(400, "not allowed")
+            return {"ok": True}
+
+    r = SeatRunner("https://terraforming-mars.herokuapp.com/player?id=pabc123", 6, Sup(), seed=1)
+    r.client = Client()
+    t0 = [0.0]
+    import tmbot.runner as runner_mod
+    real_time = runner_mod.time.time
+    runner_mod.time.time = lambda: t0.__setitem__(0, t0[0] + 5.0) or t0[0]  # 5 s per call
+    try:
+        wf = {"type": "or", "title": "Take your next action", "options": [
+            {"type": "option", "title": "Trade with a colony tile"},
+            {"type": "option", "title": "Pass for this generation"}]}
+        view = {"thisPlayer": {"megacredits": 0}, "game": {"generation": 7}, "runId": "r", "requestId": 1}
+        r._answer(view, wf, First())
+    finally:
+        runner_mod.time.time = real_time
+    assert r.client.sent[0]["index"] == 0 and r.client.sent[1]["index"] == 1, r.client.sent
+    assert any("rejected" in m and "First" in m for m in said), said

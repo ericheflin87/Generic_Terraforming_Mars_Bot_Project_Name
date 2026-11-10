@@ -236,7 +236,11 @@ class SeatRunner(threading.Thread):
         _t_start = time.time()
         for attempt in range(self.max_retries):
             policy.retry = attempt
-            if attempt >= self.max_retries // 2 or time.time() - _t_start > 4.0:  # last resort: any legal-looking answer
+            # Last resort: any legal-looking answer. Was also "after 4 s", but every submit waits ~5 s
+            # to be polite, so one rejected move made the next try random: Host's whole gen 7 in
+            # s7abdf94583b2 (passed with 21 M€ and 14 cards). The bot retries with the rejected choice
+            # banned; random only after many failures or a minute of trying.
+            if attempt >= self.max_retries // 2 or time.time() - _t_start > 60.0:
                 policy_used = RandomPolicy(self.rng)
             else:
                 policy_used = policy
@@ -287,11 +291,13 @@ class SeatRunner(threading.Thread):
                 return newview
             except ApiError as e:
                 last = e
+                self.sup.say(f"[seat {self.pid[:8]}] rejected (try {attempt + 1}, "
+                             f"{type(policy_used).__name__}): {json.dumps(resp)[:160]} -> {str(e)[:200]}")
                 # server rejected this card/project for this input: never offer it again this turn
                 if resp.get("type") == "or":
                     fails[resp["index"]] = fails.get(resp["index"], 0) + 1
-                    if fails[resp["index"]] >= 3:
-                        ctx["ban_top"].add(resp["index"])
+                    if fails[resp["index"]] >= 2 or e.status not in (500, 502, 503, 429):
+                        ctx["ban_top"].add(resp["index"])  # a plain rejection won't pass on a retry
                 if ctx.get("last_card"):
                     ctx["banned"].add(ctx.pop("last_card"))
                 if e.status in (500, 502, 503, 429):
