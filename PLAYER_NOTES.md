@@ -1318,6 +1318,53 @@ The first game on the new code, and it showed where it was meant to:
 
 ---
 
+## Game s7abdf94583b2: 3 players, 14 gens. Eric 237, Host McHostface 115, CuM Whore 93
+
+Bots on c3c53ab (scaling cards, money priced by the hand, no heat at max temperature; poor and dly still off). Amazonis. Colonies Ganymede, Io, Luna, Pluto, Venus. Eric asked for the bots' side only this time.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 19 | 19 | 22 | 25 | 26 | 43 | 53 | 57 | 65 | 82 | 101 | 141 | 175 | 237 |
+| Host | 19 | 19 | 21 | 23 | 26 | 33 | 33 | 39 | 41 | 55 | 71 | 82 | 93 | 115 |
+| CuM | 22 | 21 | 22 | 21 | 25 | 27 | 36 | 37 | 41 | 50 | 58 | 64 | 76 | 93 |
+| M€ prod Eric | 0 | 2 | 2 | 1 | 3 | 8 | 9 | 11 | 16 | 21 | 39 | 46 | 55 | 73 |
+| M€ prod Host | 0 | 12 | 12 | 10 | 12 | 15 | 15 | 15 | 22 | 28 | 34 | 39 | 45 | 52 |
+| M€ prod CuM | 0 | 2 | 5 | 5 | 5 | 5 | 5 | 6 | 7 | 12 | 14 | 22 | 30 | 36 |
+
+| VP from | Eric | Host | CuM |
+|---|---|---|---|
+| TR | 74 | 35 | 37 |
+| Milestones | 10 | 0 | 5 |
+| Awards | 12 | 7 | 2 |
+| Greenery | 15 | 19 | 9 |
+| City | 51 | 24 | 9 |
+| Moon tiles | 9 | 1 | 2 |
+| Cards | 66 | 29 | 29 |
+
+**Host had the best start at the table and still finished 122 behind.** Teractor + Business Empire + Allied Bank gave it 12 M€ production in gen 2, against 1–3 for Eric until gen 5. Host was level with Eric on VP through gen 5, then fell away.
+
+### What went wrong for the bots
+
+1. **Host played gen 7 at random.**
+   - Its first answer in each of seven decisions was rejected by the server. Every submit waits about 5 seconds to be polite, so the runner's "4 seconds, then fall back to a random legal move" rule fired on every retry.
+   - The random moves traded, converted heat, sent a delegate, funded Industrialist (which it went on to win) and then **passed with 21 M€ and 14 cards in hand**. Host started gen 8 with 77 M€ unspent.
+   - The same thing hit Slut bot 2 for 12 moves in sc7cb2a2fe17e (gens 7–10).
+   - **Fixed (094aa70):** retries now go through the bot with the rejected choice banned. Random play is only a last resort after 20 failures or a minute, and every rejection is logged so the cause can be found next time.
+2. **Cities in the wrong places.**
+   - Over the last three games, Eric's cities scored 3.2, 2.1 and 3.6 VP each. The bots' scored 1.5–2.4.
+   - At game end, the bots' cities had 0.7–1.0 oceans next to them, against Eric's 0.2–0.4. In s147332b27dc, Host's cities had 1.7 other cities next to each. Neither oceans nor cities score at the end.
+   - The placement code values an adjacent ocean (+2.2, a one-time 2 M€ bonus) almost as much as an adjacent greenery (+2.5–3.5), and an empty land space only +0.5. But an empty land space next to a city usually becomes a greenery worth 1 VP, and an ocean blocks that space for good.
+   - Eric does the opposite: he surrounds his cities with his own greeneries, 2.5–3.0 per city in two of the last three games.
+3. **TR was given away at the end.** Bot TR was 25 and 24 at gen 10, level with Eric's 27. Eric then gained 47 TR from gen 10 on (his heat production reached 22) and finished at 74, against 35 and 37. The bots don't push the global parameters themselves in the final generations.
+4. **Card VP is still half of Eric's:** 29 and 29 against 66 here, 72 and 41 against 112 in s2c191d8ea760, and 92 and 62 against 128 in s147332b27dc. Eric's comes from resource cards started by mid-game (animals, microbes, Immigration Shuttles) that grow for many generations.
+5. **Milestones:** in the last two games the bots took one milestone out of six slots. Eric took five.
+
+### Changes going live after the current games
+- poor + dly on (fedb115): when income is low, the bot buys more of the cards that pay back fast and avoids cards it can't play yet.
+- The runner retry fix (094aa70).
+
+---
+
 ## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
