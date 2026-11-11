@@ -1365,6 +1365,94 @@ Bots on c3c53ab (scaling cards, money priced by the hand, no heat at max tempera
 
 ---
 
+## Game s6de8b1304e35: 3 players, 15 gens. Eric 218, CuM Whore 148, Host McHostface 125
+
+You against two bots, the first full game on 594a673: poor + dly on, the retry fix, no delegates in the last generation, and the award-pick fix. Amazonis. Colonies Ceres, Ganymede, Luna, Mercury, Miranda. Milestones Tycoon, Rim Settler, Planner, Specialist, Diversifier, Legend. Awards Industrialist, Estate Dealer, Thermalist, Contractor, Full Moon, Excentric.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 20 | 20 | 19 | 26 | 27 | 33 | 36 | 43 | 53 | 74 | 87 | 112 | 154 | 188 | 218 |
+| CuM | 23 | 24 | 25 | 33 | 37 | 44 | 47 | 46 | 53 | 69 | 93 | 100 | 110 | 126 | 148 |
+| Host | 21 | 20 | 22 | 21 | 20 | 24 | 31 | 32 | 44 | 55 | 68 | 83 | 91 | 109 | 125 |
+| M€ prod Eric | 0 | 5 | 5 | 10 | 20 | 20 | 25 | 28 | 26 | 28 | 42 | 59 | 67 | 78 | 88 |
+| M€ prod CuM | 0 | 4 | 4 | 7 | 9 | 13 | 16 | 15 | 17 | 23 | 26 | 26 | 29 | 35 | 35 |
+| M€ prod Host | 0 | 3 | 6 | 6 | 8 | 9 | 10 | 12 | 13 | 18 | 25 | 32 | 39 | 48 | 54 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Eric 88, Host 62, CuM 41.)
+
+A 70-point margin. CuM led on VP from gen 1 to gen 8 and was level with you at the end of gen 9 (53 each). You pulled away from gen 10 and scored 165 points in the last six generations.
+
+| VP from | Eric | CuM | Host |
+|---|---|---|---|
+| TR | 51 | 43 | 50 |
+| Milestones | 5 | 10 | 0 |
+| Awards | 9 | 7 | 5 |
+| Greenery | 10 | 10 | 21 |
+| City | 28 | 12 | 24 |
+| Moon tiles | 8 | 9 | 4 |
+| Cards | 107 | 57 | 21 |
+| Played / bought / sold | 93 / 51 / 5 | 49 / 39 / 11 | 53 / 36 / 8 |
+| Trades | 20 | 11 | 19 |
+
+### Eric
+
+Aridor + Helion (Merger), Van Allen, Core Mine and Mine. 93 plays.
+
+**What went right**
+- **Your best start in a while.** 5 M€ production in gen 2, 10 in gen 4 (Acquired Company, Interplanetary Trade) and 20 in gen 5, against 8–9 for the bots. That's the fastest since s6cb15d9bec99 (22 at gen 5), and what "Your early game" below asks for.
+- **Specialist in gen 4,** claimed the turn you reached 10 M€ production. The other two slots weren't reachable:
+  - CuM took Diversifier (8 different tags) in gen 4.
+  - It took Planner (16 cards in hand) in gen 6 by buying 3 cards to reach 16, and claimed before your first turn. You had 14 after buying 2 of your 4.
+- **Turmoil paid.** You were chairman 7 times (+7 TR). Kelvinists, which pays 1 M€ per heat production, ruled in gens 6, 8, 10, 12 and 14 and paid you 10–19 M€ each time.
+- **107 VP from cards**, twice CuM's and five times Host's. Penguins scored 19 VP for 6 M€ (gen 10). Luna Senate and Copernicus Tower scored 8 each, Pride of the Earth Arkship and Stratospheric Birds 7 each, Luna Train Station and Venusian Animals 6 each.
+- **Hand discipline.** 51 bought, 5 sold, nothing left in hand. 20 trades.
+
+**What cost you points**
+1. **The last-generation Industrialist chase: about 230 M€ for no change in the result.**
+   - In gen 15 you used the Kelvinists policy (10 M€ for +1 energy and +1 heat production) **23 times**, and played Power Grid (17 M€) and Biomass Combustors (−1 VP), all for energy production. Industrialist counts steel plus energy, and the energy you hold after the last production phase equals your energy production.
+   - You finished at 63, Host at 68. The 23 Kelvinists actions took you from about 40 to 63, and you were second at either number (CuM had 33). Thermalist was already safe on your heat production.
+   - Host's count kept rising during gen 15: it started at 50 (42 steel, 8 energy) and gained steel from trades and production. You'd have needed 5 more actions to tie.
+   - What the money could have done instead: 8 land spaces were still empty at the end. A Greenery SP (23 M€, payable in heat through Helion) was 1 VP plus 1 for each of your cities next to it, so about 8–15 VP.
+   - The rule for next time: before a last-generation award chase, add the opponent's production phase to their number. Then compare the cost with Greenery and City SPs.
+2. **Awards: 9 VP, against 15 in most games.**
+   - The bots funded first: Host took Industrialist in gen 9, CuM Excentric in gen 10. You funded Thermalist in gen 11 at 20 M€.
+   - Thermalist was yours from gen 6, with heat production of 7–10 against the bots' 2–5. Funding it first at 8 M€ would have saved you 12 M€ and made the bots pay 14 and 20 for theirs instead of 8 and 14.
+   - Excentric (resources on cards) went to CuM 95 to 68.
+3. **107 M€ carried from gen 14 into gen 15.** Oxygen was maxed by gen 14, so a greenery in gen 14 was worth the same as one in gen 15. It also cost nothing to keep the money, so this is only worth noting because gen 15 then went into the chase.
+
+**Who closed the game.** Mars and the Moon were finished during gen 13, so Venus set the length: it sat at 8 from gen 9 to gen 13. You raised it 3 times in gen 13 (Air Scrapping). The bots took it the rest of the way with 9 Air Scrapping projects in gens 14–15, while 60–80 points behind.
+
+**Generation by generation**
+
+| Gen | Start M€ | M€ prod | Hand | Bought | Played | What happened |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 6 | 6 | Aridor + Helion (Merger), Van Allen, Core Mine, Mine. Colony SP |
+| 2 | 30 | 5 | 5 | 4 | 1 | Mars Nomads. Chairman |
+| 3 | 36 | 5 | 8 | 3 | 4 | Power Plant, Robotic Workforce, SF Memorial, Hackers. Colony SP |
+| 4 | 26 | 10 | 8 | 2 | 3 | **Specialist claimed**, Acquired Company, Interplanetary Trade, Underground Detonators. Chairman. CuM claims Diversifier |
+| 5 | 50 | 20 | 9 | 3 | 2 | Martian Survey, Atmo Collectors. First trade |
+| 6 | 42 | 20 | 14 | 2 | 4 | L1 Trade Terminal, Venus Soils, Sky Docks, Sister Planet Support. Chairman. **CuM claims Planner (last slot)** |
+| 7 | 57 | 25 | 12 | 2 | 4 | Water Import From Europa, Titanium Market Monopolists, Air-Scrapping Expedition, Venus Governor. Colony SP |
+| 8 | 52 | 28 | 10 | 4 | 7 | Venus Allies, Mohole Area, Nuclear Power, Stratospheric Expedition, Public Plans, Bushes, Space Mirrors. Chairman |
+| 9 | 93 | 26 | 13 | 4 | 9 | Public Celebrations, Mining Rights, Restricted Area, Self-replicating Robots and 5 more. First City SP. Host funds Industrialist |
+| 10 | 65 | 28 | 9 | 5 | 9 | Penguins, Cloud Tourism, Fusion Power, Research, Quantum Communications and 4 more. City SP, first greenery. Chairman. CuM funds Excentric |
+| 11 | 107 | 42 | 11 | 4 | 8 | Beam From A Thorium Asteroid, Venus Orbital Survey, Space Hotels, Miranda Resort, House Printing and 3 more. City SP, colony. **Thermalist funded (20 M€)**. Temperature maxed. Sold 1 |
+| 12 | 126 | 59 | 9 | 4 | 7 | Large Convoy, Magnetic Field Generators, Tropical Resort, HE3 Refinery and 3 more. 4 City SPs. Chairman |
+| 13 | 129 | 67 | 12 | 3 | 15 | Pride of the Earth Arkship, Interstellar Colony Ship, Maxwell Base, Stratospheric Birds, Luna Train Station, Advanced Ecosystems and 9 more. 3 Air Scrapping, 2 Road Infrastructure. Sold 2 |
+| 14 | 145 | 78 | 2 | 3 | 8 | Luna Senate, Venusian Animals, Mohole Lake, Colonial Representation and 4 more. 2 Greenery SPs, 7 delegates. Chairman |
+| 15 | 246 | 88 | 2 | 2 | 6 | Copernicus Tower, Power Grid, Atalanta Planitia Lab, Biomass Combustors and 2 more. 23 Kelvinists actions. Sold 2 |
+
+### The bots
+
+- **Income kept improving.** Host finished at 62 M€ production and CuM at 41. Host had 18 at gen 10, CuM 23. CuM led on VP for the first eight generations.
+- **CuM's milestones were well played.** It claimed Diversifier in gen 4, then bought 3 cards in gen 6 to reach Planner's 16 and claimed it before you could. That's 10 VP, and you had 14 cards that turn.
+- **The award fix held.** Both bot-funded awards were ones the bot was winning: Host's Industrialist (68–63) and CuM's Excentric (95–68).
+- **Host sat on steel.** It had 20+ from gen 10, 42 at the start of gen 15 and 59 at the end (118 M€ at a steel value of 2), with 0–5 cards in hand from gen 9. The pile is what won it Industrialist by 5. But steel production with nothing to build is the same mismatch as Guy's titanium in sa8f9ea929164.
+- **Card VP is still the gap:** 57 and 21 against your 107. Host's 21 is the lowest on the new code.
+- **They ended the game while far behind:** 9 Air Scrapping projects in gens 14–15 finished Venus. Each was 1 TR for 15 M€ to the bot, but a 16th generation would have widened your lead more than it helped either of them.
+
+---
+
 ## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
@@ -1378,16 +1466,17 @@ Bots on c3c53ab (scaling cards, money priced by the hand, no heat at max tempera
 | sb2f46badfc1f | 1 | 1 | 10 | 2 | 28 |
 | s147332b27dc | 4 | 4 | 15 | 5 | 113 |
 | s2c191d8ea760 | 3 | 9 | 9 | 4 | 66 |
+| s6de8b1304e35 | 5 | 20 | 25 | 5 | 70 |
 
-In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203. In s6cb15d9bec99 you went for plain income cards in gens 2–4 and had 22 M€ production at gen 5, your best start since s6e6f70dc063a.
+In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203. In s6cb15d9bec99 you went for plain income cards in gens 2–4 and had 22 M€ production at gen 5, your best start since s6e6f70dc063a. s6de8b1304e35 was close behind: 20 at gen 5 from Acquired Company and Interplanetary Trade in gen 4.
 
 **What to try:** in gens 1–3, rank cards by M€ production first, even plain ones like Acquired Company, Medical Lab or a city. A +2 M€ card in gen 2 pays 2 M€ about 11 times. Engines that need money each generation, such as Neptunian Power Consultants or paid trades, come after income, not before.
 
 ---
 
-## How Eric plays: 15 recorded games
+## How Eric plays: 16 recorded games
 
-You won all 15, by 28 to 203 points. The same strengths and the same leak show up in every game.
+You won all 16, by 28 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1406,21 +1495,22 @@ You won all 15, by 28 to 203 points. The same strengths and the same leak show u
 | sb2f46badfc1f | 4p, 15 | 176 | 148 | 0 | 7 | 79 | 77 / 34 / 11 | 27 (gen 2) | gen 11 |
 | s147332b27dc | 3p, 16 | 305 | 192 | 10 (V. Electrician, Ecologist) | 15 | 86 | 122 / 47 / 15 | 23 (gen 2) | gen 2 |
 | s2c191d8ea760 | 3p, 15 | 219 | 153 | 15 (V. Electrician, V. Spacefarer, Economizer) | 10 | 86 | 103 / 39 / 37 | 26 (gen 2) | gen 9 |
+| s6de8b1304e35 | 3p, 15 | 218 | 148 | 5 (Specialist) | 9 | 88 | 93 / 51 / 5 | 20 (gen 5) | gen 10 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
 **Strengths, every game**
-- **Awards: 15 VP in 13 of 15 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron).
+- **Awards: 15 VP in 13 of 16 games.** You fund them once nobody can catch you, and nobody has. In sa8f9ea929164 Guy funded two of them for you (a bot bug, now fixed). In sb2f46badfc1f the bots funded all three by gen 11, and you still scored 7 (first in Industrialist, second in Space Baron). In s6de8b1304e35 the bots funded first again (gens 9 and 10) and you scored 9; Thermalist was yours from gen 6 and could have gone in first at 8 M€.
 - **Engine first.** In s6e6f70dc063a your VP went 20 → 24 over the first six generations while M€ production went 2 → 36, then you scored 272 points in the last eight. When the engine starts late, the margin shrinks: in sa8f9ea929164 you had no M€ production until gen 4, 9 by gen 8, and won by 51.
-- **You play what you buy.** Eight of the eleven games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
+- **You play what you buy.** Nine of the sixteen games ended with 5 or fewer cards sold. In s6e6f70dc063a: 53 bought, 1 sold, 1 left in hand.
 
 **The leak: milestones.**
-- There were 39 milestone slots across these games. You claimed 11 (55 VP); the bots and Katya claimed the other 28. Three games in a row went better (4 of 9 slots, each claimed the turn you qualified), then in saaef7b876e15 Hoebag took all three by gen 7. In s6cb15d9bec99 you took Terran in gen 3 and the other two were gone by gen 6. In sb2f46badfc1f the bots had all three by gen 7, and you weren't close to any.
+- There were 42 milestone slots across these games. You claimed 12 (60 VP); the bots and Katya claimed the other 30. Three games in a row went better (4 of 9 slots, each claimed the turn you qualified), then in saaef7b876e15 Hoebag took all three by gen 7. In s6cb15d9bec99 you took Terran in gen 3 and the other two were gone by gen 6. In sb2f46badfc1f the bots had all three by gen 7, and you weren't close to any.
 - **Landshaper went to someone else in 5 of 12 games.** It needs a greenery, and your first greenery usually comes late: gen 9 typically, gen 13 at the latest (gen 5 in s6cb15d9bec99, after the slots were nearly gone). In s6e6f70dc063a and in se176fbeb9241 you had the city and the special tile by gen 2, and the greenery was the only missing piece.
 - **Sponsor went to someone else in 3 games.** In s6e6f70dc063a it was play order: you had the third qualifying card in hand and played two other cards first. In sa8f9ea929164 you played the qualifying card first and claimed it in gen 5, which is the habit below working.
 - The slots are usually gone by gen 7–8, and the bots claim the moment they qualify.
 
-**The newer leak: slow starts.** In four games in a row your M€ production was 3–9 at gen 5, against 20 in s6e6f70dc063a, and the bots kept pace until gen 8–10. s6cb15d9bec99 broke the run (22 at gen 5). sb2f46badfc1f was the slowest yet (1 at gen 5): you were last on VP at the end of gen 12 and won only because the game ran 15 generations. See "Your early game, recent games" above.
+**The newer leak: slow starts.** In four games in a row your M€ production was 3–9 at gen 5, against 20 in s6e6f70dc063a, and the bots kept pace until gen 8–10. s6cb15d9bec99 broke the run (22 at gen 5), and so did s6de8b1304e35 (20). sb2f46badfc1f was the slowest yet (1 at gen 5): you were last on VP at the end of gen 12 and won only because the game ran 15 generations. See "Your early game, recent games" above.
 
 **One habit that covers most of it:** at the start of each generation from gen 2, check each open milestone. If one cheap action finishes it (a Greenery SP, or playing the qualifying card first), do that action and claim in the same turn, ahead of engine plays. A milestone is 5 VP for 8 M€ and takes 5 from someone else. Your engine plays still win the game; this just stops giving away 10–20 points a game.
 
@@ -1448,3 +1538,4 @@ You won all 15, by 28 to 203 points. The same strengths and the same leak show u
 2. **Awards:** am I leading an unfunded award by 2 or more where others can't easily catch up? If so, fund it now while it's 8 M€.
 3. **Game end:** how many production phases are left? Use that count before buying any production card.
 4. **Hand:** is anything I'm buying this generation something I won't play before the end?
+5. **Last generation:** rank what's left by VP per M€. A Greenery SP next to my cities is 2–3 VP for 23 M€. An award chase only counts if I pass the leader's number after *their* production phase (s6de8b1304e35: 230 M€ of Kelvinists actions, Industrialist still lost by 5).
