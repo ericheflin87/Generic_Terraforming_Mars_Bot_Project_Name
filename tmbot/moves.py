@@ -182,10 +182,26 @@ def build(node, policy, ctx):
             po["steel"] = po.get("steel", True) and "building" in tags
             po["titanium"] = po.get("titanium", True) and "space" in tags
             # card-resource payments are corp-specific; only use when the server exposes a count
+            # Units a card makes you spend on top of its price (Moon cards) can't also pay for it.
+            # 60 live rejections ("1 units of steel must be reserved for Mare Serenitatis Mine"),
+            # each one a retry and sometimes a worse move.
+            ru = c.get("reserveUnits")
+            if not isinstance(ru, dict):
+                try:
+                    from .evaluator import reserve_units
+                    ru = reserve_units(c["name"])
+                except Exception:
+                    ru = {}
+            me_pay = me
+            if any(ru.get(k) for k in ("steel", "titanium", "heat", "plants", "megacredits")):
+                me_pay = dict(me)
+                for k in ("steel", "titanium", "heat", "plants", "megacredits"):
+                    if ru.get(k):
+                        me_pay[k] = max(0, (me.get(k, 0) or 0) - ru[k])
             try:
                 ctx["last_card"] = c["name"]
                 return {"type": "projectCard", "card": c["name"],
-                        "payment": pay(c.get("calculatedCost", 0), po, me, res, getattr(policy, "alt_first", False))}
+                        "payment": pay(c.get("calculatedCost", 0), po, me_pay, res, getattr(policy, "alt_first", False))}
             except Infeasible:
                 cards = [x for x in cards if x is not c]
         raise Infeasible("no affordable card")

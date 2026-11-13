@@ -80,3 +80,21 @@ def test_greenery_feeds_own_city_over_ocean_bonus():
 
 def test_city2_is_off_by_default():
     assert ev.CITY2 == 0
+
+
+def test_cityv_prices_a_city_by_our_greeneries():
+    """Knob cityv: no plants -> a city is worth little; plant engine -> worth more; each extra city less."""
+    from tmbot import evaluator as ev
+    from tmbot.knobs import install
+    b = _brain({}, {"cityv": 1})
+    st = b.st
+    st.me["plants"], st.me["plantProduction"] = 0, 0
+    poor = ev.city_vp(st)
+    st.me["plantProduction"] = 6
+    rich = ev.city_vp(st)
+    assert poor < 1.0 < rich
+    st.me["plantProduction"] = 0
+    new = ev.behavior_value({"city": {}}, st)
+    install({"cityv": 0})
+    assert ev.behavior_value({"city": {}}, st) > new  # the flat value was higher with no plants
+    install({})

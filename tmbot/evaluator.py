@@ -78,6 +78,11 @@ if "rush" in ABL:
 TRADE_FIRST_MIN = 2.0  # net M€ a trade must clear to be taken before ordinary plays
 # Nov 7: award projections fitted on the live archives + slot denial (aw2). Bench knob; live default.
 AW2 = 0
+CITYV = 0  # city priced by the greeneries we can put next to it (Nov 13); bench knob
+DUO = 0  # 2p pace prior (Nov 13, tfmbot games); bench knob
+FIN = 0  # exact scoring in the last generation (fin_* below); 4 benches on both sides of zero
+GEV = 1  # delegates count the global event about to resolve (globalevents.py); +12 +/- 5 VP, 48 3p games
+TRADEFLOOR = 1  # a trade that loses value never beats passing (Nov 13: Venus trade for 0 resources)
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
 # instead of skipping them (production) or guessing flat (VP); see countable.py. Bench knob "cnt".
@@ -202,6 +207,11 @@ class State(v1.State):
         base = max(1.5, 1.2 * min(self.np, 5) - 1.1 + wgt)
         # Fitted on Amazonis games counted with standard maxima; scale to this board's track length
         base *= _track_total(g, self.max) / _track_total(g, v1.STANDARD_MAX)
+        # Nov 13 (knob duo): 2p without the solar phase got the 1.5 floor, i.e. a ~28-gen Corporate
+        # Era game. Four 1v1 games vs tfmbot ended in gens 10-13 (~4 steps/gen) while the bot still
+        # thought 12-14 gens were left at gen 5, so it built engine and never greened.
+        if self.np == 2 and knob("duo", DUO):
+            base = max(base, float(knob("duo_base", 3.0)))
         grow = lambda gg: 1.0 + PACE["grow"] * max(0, gg - 3)
         prior = base * grow(gen)
         pace = prior
@@ -293,7 +303,7 @@ class State(v1.State):
     def money_weight(self):
         # a M€ kept is worth what it can buy next generation; in the last generation leftover cash is ~0
         if self.gens_left <= 1.05:
-            return 0.05
+            return fin_rho(self) if _fin(self) else 0.05
         return min(1.0, vp_per_mc(self.gens_left - 1) / self.u0 + 0.05)
 
     # ---- rollout of a stream ----
@@ -361,6 +371,10 @@ class State(v1.State):
             gvp = 1.0 + (1.0 if self.oxy_left > 0 else 0.0) + 0.3
             vp = self.stream_vp(lambda k: max(gvp / 8.0, 1.6 * vp_per_mc(k)) if k >= 0 else 0)
             vp *= 0.85  # last partial batch of plants is often wasted
+            if self.np == 2:
+                # Nov 13 (knob pmul): vs tfmbot the bots took 35 of ~165 plant-production offers and
+                # played 11 such cards in 8 games to its 53; greeneries 0-6 vs 13-18 per game.
+                vp *= float(knob("pmul", 1.0))
         elif kind == "heat":
             # Heat only matters while temperature can still rise (8 heat = 1 TR). It used to score
             # 2x a M€ production, which made heat/energy look like the best engine in the game.
@@ -400,6 +414,8 @@ def behavior_value(b, st, know=1.0, name=None):
     such as "per Earth tag" include its own tags)."""
     if not b:
         return 0.0
+    if _fin(st):
+        return fin_behavior_value(b, st, name) * know
     v = 0.0
     for k, n in (b.get("production") or {}).items():
         n = _resolve(n, st, name)
@@ -431,6 +447,8 @@ def behavior_value(b, st, know=1.0, name=None):
             base += 1.8  # must place cities in 2p
         elif st.np == 3:
             base += 0.8
+        if knob("cityv", CITYV):
+            base = city_vp(st)
         v += st.mc(base) + 2
     if "tile" in b:
         v += 3
@@ -461,6 +479,160 @@ def behavior_value(b, st, know=1.0, name=None):
 
 
 CITY_TILES = (2, 3, 20, 37, 43)  # city, Capital, ocean city, Red City, New Holland (server TileType)
+
+
+def city_vp(st):
+    """VP one more city of ours is worth: the greeneries that will end up next to it (knob cityv).
+
+    A city scores only through adjacent greeneries, and most of those are our own. The flat value
+    (up to 6 VP in 2p) had the bots buy 32 City standard projects in 12 games vs tfmbot for 0.9 VP
+    a city: they made 2.5 greeneries a game. tfmbot: 3.6 cities, 14.8 greeneries, 3.7 VP a city.
+    Live 3-4p archives: bots 2.2 VP a city with 1.5 own greeneries per city.
+    """
+    try:
+        me = st.me
+        own_g = ((me.get("plants") or 0) + (me.get("plantProduction") or 0) * st.gens_left) / 8.0
+        cities = sum(1 for s in st.spaces.values() if s.get("tileType") in CITY_TILES and s.get("color") == st.my_color)
+        mine = min(3.0, own_g / (cities + 1))
+    except Exception:
+        mine = 1.0
+    others = 0.4 if st.np <= 2 else 0.9  # greeneries opponents put next to it
+    return others + 0.85 * mine
+
+
+def _fin(st):
+    """Last generation with knob fin: score everything by the points it still makes."""
+    k = knob("fin", FIN)
+    if not k or getattr(st, "np", 1) <= 1 or getattr(st, "gens_left", 9) > 1.05:
+        return False
+    # fin=2: only once the end is sure (tracks done) or the table can easily finish this generation.
+    # gens_left reads 1.0 a generation early in 2-player games, and dropping production then costs.
+    return k < 2 or bool(getattr(st, "final_round", False) or getattr(st, "likely_last", False))
+
+
+def fin_city_vp(st):
+    """VP of one more city placed now: the greeneries already next to its best legal space.
+
+    Nov 13: the flat city value was 3.4 VP in a 2-player last generation (41 M EUR) against 1.3
+    for a greenery, so the bots ended every game vs tfmbot on City standard projects worth 0.9 VP.
+    """
+    cached = getattr(st, "_fin_city", None)
+    if cached is not None:
+        return cached
+    best = 0.0
+    try:
+        adj, sp = st.adjacency(), st.spaces
+        for sid, s in sp.items():
+            if s.get("tileType") is not None or s.get("spaceType") != "land":
+                continue
+            near = [sp.get(n) or {} for n in adj.get(sid, [])]
+            if any(x.get("tileType") in CITY_TILES for x in near):
+                continue
+            best = max(best, float(sum(1 for x in near if x.get("tileType") == 0)))
+    except Exception:
+        best = 0.5
+    st._fin_city = best
+    return best
+
+
+def fin_greenery_vp(st):
+    return 1.0 + (1.0 if st.oxy_left else 0.0) + max(0.0, greenery_city_vp(st))
+
+
+def fin_behavior_vp(b, st, name=None):
+    """(VP, M EUR) a behavior still makes in the last generation. Production makes nothing."""
+    if not b:
+        return 0.0, 0.0
+    vp = cash = 0.0
+    me = st.me
+    left = {"temperature": st.temp_left, "oxygen": st.oxy_left, "oceans": st.ocean_left,
+            "venus": getattr(st, "venus_left", 0)}
+    for k, n in (b.get("global") or {}).items():
+        if isinstance(n, (int, float)):
+            vp += max(0, min(n, left.get(k, 0) or 0))
+    if isinstance(b.get("tr"), (int, float)):
+        vp += b["tr"]
+    if "ocean" in b and st.ocean_left:
+        vp += 1.0
+        cash += 2.0
+    if "greenery" in b:
+        vp += fin_greenery_vp(st)
+    if "city" in b:
+        vp += fin_city_vp(st)
+    for k, n in (b.get("stock") or {}).items():
+        n = _resolve(n, st, name)
+        if not n:
+            continue
+        if k == "megacredits":
+            cash += n
+        elif k == "titanium":
+            cash += 1.0 * n
+        elif k == "steel":
+            cash += 0.5 * n
+        elif k == "plants" and n > 0:
+            have = me.get("plants") or 0
+            vp += ((have + n) // 8 - have // 8) * fin_greenery_vp(st)
+        elif k == "heat" and n > 0 and st.temp_left:
+            have = me.get("heat") or 0
+            vp += min(st.temp_left, (have + n) // 8 - have // 8)
+    if "removeAnyPlants" in b and st.np == 2:
+        vp += 0.3
+    if b.get("addResources") or b.get("addResourcesToAnyCard"):
+        vp += 0.2
+    if b.get("or"):
+        opts = [fin_behavior_vp(o, st, name) for o in (b["or"].get("behaviors") or [])]
+        if opts:
+            bv, bc = max(opts, key=lambda x: x[0] * 11.5 + x[1])
+            vp, cash = vp + bv, cash + bc
+    return vp, cash
+
+
+def fin_behavior_value(b, st, name=None):
+    vp, cash = fin_behavior_vp(b, st, name)
+    v = st.mc(vp) + cash * 0.5
+    if b and isinstance(b.get("moon"), dict):
+        v += moon_value(b["moon"], st)
+    return v
+
+
+def fin_card_value(name, st, know=1.0):
+    """A project card played in the last generation: its points, and what its effect scores now."""
+    c, bd = all_cards().get(name, {}), behaviors().get(name, {})
+    vp = bd.get("vp", c.get("victoryPoints"))
+    pts = 0.0
+    if isinstance(vp, (int, float)):
+        pts += vp
+    elif isinstance(vp, dict):
+        if cnt.modelled(vp):
+            pts += cnt.count(vp, st, name, at_end=True)
+        elif "resourcesHere" in vp and c.get("hasAction") and "each" not in vp:
+            pts += 0.8 / (vp.get("per", 1) or 1)  # one use of its action this generation
+    v = st.mc(pts) + fin_behavior_value(bd.get("behavior"), st, name)
+    try:
+        v += cnt.scaler_bonus(name, st)  # a Jovian tag next to "1 VP per Jovian tag"
+    except Exception:
+        pass
+    return v * know
+
+
+def fin_rho(st):
+    """What a M EUR is worth in the last generation: the best standard project it could still go
+    into (points per M EUR). Paying 23 M EUR for a 2 VP card is a loss when the same money buys a
+    greenery worth 3."""
+    cached = getattr(st, "_fin_rho", None)
+    if cached is not None:
+        return cached
+    cash = st.me.get("megacredits", 0) or 0
+    sinks = [(23, fin_greenery_vp(st)), (25, fin_city_vp(st))]
+    if st.temp_left:
+        sinks.append((14, 1.0))
+    if st.ocean_left:
+        sinks.append((18, 1.15))
+    if (st.g.get("gameOptions") or {}).get("venusNextExtension") and getattr(st, "venus_left", 0):
+        sinks.append((15, 1.0))
+    best = max([vp / cost for cost, vp in sinks if cost <= cash] or [0.0])
+    st._fin_rho = max(0.05, 0.9 * st.mc(best))
+    return st._fin_rho
 
 
 def greenery_city_vp(st):
@@ -564,6 +736,8 @@ def cards_per_gen(st):
 def card_value(name, st, know=1.0, played=False):
     c, bd = all_cards().get(name, {}), behaviors().get(name, {})
     G = st.gens_left
+    if _fin(st) and c.get("type") != "corporation":
+        return fin_card_value(name, st, know)
     v = behavior_value(bd.get("behavior"), st, know, name)
     vp = bd.get("vp", c.get("victoryPoints"))
     use_cnt = knob("cnt", CNT)
@@ -988,7 +1162,14 @@ def _party_place_value(st, party_name):
     if gen <= 5 and mcprod < 4 and st.gens_left >= 8:
         fit *= 0.55
         swing *= 0.7
-    return max(-2.0, fit + swing)
+    ev_bonus = 0.0
+    if knob("gev", GEV):
+        try:
+            from . import globalevents
+            ev_bonus = globalevents.delegate_bonus(st, party_name)
+        except Exception:
+            ev_bonus = 0.0
+    return max(-2.0, fit + swing) + ev_bonus
 
 
 def _delegate_finishes_lobbyist(st):
@@ -1061,6 +1242,12 @@ def _delegate_action_value(st, free):
         base = 1.6 + 0.35 * min(3.0, best)
         if gen <= 4 and mcprod < 3:
             base = min(base, 2.2)  # keep below healthy trades / production plays
+        if knob("gev", GEV):
+            try:
+                from . import globalevents
+                base += max(0.0, max(globalevents.delegate_bonus(st, name) for name in PARTIES))
+            except Exception:
+                pass
         return base
     # Paid 5 M€: only when the swing is real
     cost = 5.0 * st.money_weight()
@@ -1547,6 +1734,10 @@ class Brain(v1.Brain):
                 if sub.get("type") == "colony" and sub.get("coloniesModel"):
                     models = sub["coloniesModel"]
             net, _name = col.best_trade(st, models)
+            if net < 0 and knob("tradefloor", TRADEFLOOR):
+                # Nov 13 live: Host paid 3 titanium to trade with Venus at a position that pays
+                # nothing, because passing scored lower (-8) than the trade's own -8.6 did.
+                return -50.0 + net
             v = self._with_eric(o, net)
             if self.level >= 4 and net >= TRADE_FIRST_MIN:
                 # A fleet trades once per generation, so a good trade should go before ordinary
@@ -1790,6 +1981,10 @@ class Brain(v1.Brain):
             if "Power Plant" in key and st.energy_demand() <= (me.get("energyProduction") or 0):
                 continue  # energy we can't use
             v = behavior_value(eff, st) - cost * mw
+            if _fin(st):
+                if "Sell" not in key and cost <= (me.get("megacredits", 0) or 0):
+                    best = max(best, v)
+                continue
             # Early long game: Power Plant / Colony are economy; TR SPs less so
             if gen <= 5 and st.gens_left >= 6:
                 if "Build Colony" in key or "City" in key:
@@ -1898,12 +2093,20 @@ class Brain(v1.Brain):
         ti_v = me.get("titaniumValue") or 3
         tags = (all_cards().get(name) or {}).get("tags") or []
         pay = (me.get("megacredits", 0) or 0)
+        # units the card makes you spend on top of its price must be held and can't pay for it
+        ru = {} if is_sp else reserve_units(name)
+        if any((me.get(res) or 0) < n for res, n in ru.items()):
+            return -50
         if "building" in tags or (is_sp and ("Plant" in name or "City" in name or "Colony" in name)):
-            pay += (me.get("steel", 0) or 0) * steel_v
+            pay += ((me.get("steel", 0) or 0) - ru.get("steel", 0)) * steel_v
         if "space" in tags or (is_sp and ("Asteroid" in name or "Air" in name)):
-            pay += (me.get("titanium", 0) or 0) * ti_v
+            pay += ((me.get("titanium", 0) or 0) - ru.get("titanium", 0)) * ti_v
         if cost > pay:
             return -50
+        if _fin(self.st):
+            # steel and titanium have no other use left: only the M EUR part costs anything
+            alloy = pay - (me.get("megacredits", 0) or 0)
+            return v - max(0, cost - alloy) * self.st.money_weight()
         net = v - cost * self.st.money_weight() * getattr(self.st, "lam", 1.0)
         # Thin M€ engine: a small push toward income cards. The rollout is calibrated now
         # (1 M€-prod ~5 M€ in gen 1), so this is a nudge, not the +15..+29 it used to be.

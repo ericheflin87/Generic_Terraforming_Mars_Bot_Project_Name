@@ -120,7 +120,12 @@ def main(n_games, tags):
         rot = tags[gi % len(tags):] + tags[:gi % len(tags)]  # rotate seats / first player
         # TM_PAIRED=1: each deal is played once per seat rotation, so the luck of the deal cancels out
         si = gi // len(tags) if os.environ.get("TM_PAIRED") else gi
-        links = create(**eric_preset(seed=int(os.environ.get("TM_SEED_BASE", 2000)) + si, n_players=len(tags)))
+        seed = int(os.environ.get("TM_SEED_BASE", 2000)) + si
+        if os.environ.get("TM_PRESET") == "classic":  # tfmbot's setup: Corporate Era + Prelude, draft
+            links = create(n_players=len(tags), expansions=("corpera", "prelude"), seed=seed, draftVariant=True,
+                           board=("tharsis", "hellas", "elysium")[si % 3])
+        else:
+            links = create(**eric_preset(seed=seed, n_players=len(tags)))
         games.append({link.split("id=")[-1]: tag for link, tag in zip(links, rot)})
         game_list.append(dict(seed_index=si, seats={link.split("id=")[-1]: tag for link, tag in zip(links, rot)}))
         for link, tag in zip(links, rot):
