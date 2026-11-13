@@ -138,7 +138,7 @@ stock/production table — no special script.
    card buys in gens 1–4 when Moon completion on; city count in 2p by end.
 3. Optional ablations via `TMBOT_ABL` (already supported).
 
-Results live in tournament JSON under `/tmp/tm-tourney-*.json` and README updates.
+Results live in tournament JSON under `/tmp/tm-tourney-*.json` and DEVLOG.md updates.
 
 ## Implementation map
 

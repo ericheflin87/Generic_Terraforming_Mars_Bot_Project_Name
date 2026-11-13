@@ -1,113 +1,197 @@
-# tm-bot: Terraforming Mars seat bot (Phase 1 + start of Phase 2/3)
+# TMBot: a Terraforming Mars seat bot
 
-## Ground rules (enforced in code)
-- The bot follows only the player links Eric gives it. It never creates games and never makes links for Eric. `TMClient.create_game` refuses to run against the public host; only `tests/` use it, and only on the local test server.
-- It never undoes a move. The "Undo last action" option is stripped from every choice, and `tests/test_units.py` checks this.
-- No paid AI. It's heuristics only.
-- Each seat plays independently, with no teaming.
-- It polls politely: on the public host, it sends at most 1 request a second in total and backs off to 10 s while waiting.
+TMBot plays a seat in a game on the open-source Terraforming Mars web app
+(https://terraforming-mars.herokuapp.com). You create a game there as usual,
+hand the bot one of the player links, and it plays that seat.
 
-## Launch (Eric gives links)
-    cd /workspace/tm-bot
-    python3 -m tmbot "https://terraforming-mars.herokuapp.com/player?id=pXXXX" "…/player?id=pYYYY"
-The bot asks for a difficulty from 1 to 6 for each seat that doesn't have one yet. You can also pass `--level 3` for every seat, or `--levels pXXXX=2,pYYYY=5` per seat. Links from different games can go in one command, and each game gets its own rules briefing.
+It is plain Python with hand-written heuristics: no AI model, no paid services
+and no packages to install.
 
-## Layout
-- `tmbot/archive.py` + `archives/`: auto post-game logs (end_game_log, finals, decision journal).
-- `tmbot/paths.py`: Windows-safe home (`%LOCALAPPDATA%\tmbot`) and archive paths.
-- `tmbot/client.py`: the API: `api/player`, `api/waitingfor`, `player/input` (with runId and requestId), and `api/game/logs`.
-- `tmbot/briefing.py`: reads `gameOptions` and loads the `rules/*.md` digests and card pool. It blocks moves until its status is READY.
-- `tmbot/moves.py`: a legal-response builder for every input type. If a branch is infeasible, it backtracks to another choice in the same OR.
-- `tmbot/policy.py`: levels 1–6 (temperature plus a mistake model). For now it uses a simple scorer.
-- `tmbot/runner.py`: one thread per seat, with a supervisor and a session for each game.
-- `tests/`: local-server end-to-end games and unit tests.
+## What you need
 
-## Local test server (testing only)
-    cd /workspace/tmsrc && HOST=127.0.0.1 PORT=8765 LOCAL_FS_DB=1 node build/src/server/server.js
-    python3 tests/run_full_game.py base2,corp_prelude3,... 3
+- Python 3.10 or newer (`python3 --version`). On Windows the command is `python`.
+- Git, to get the code.
 
-## Status (Oct 25, 2026, 9:20 PM ET)
-- **Phase 2: rules digests.** Base, Venus, Colonies, Turmoil, Prelude, Ares, Moon, Pathfinders, Underworld, and CEO are written out in detail. The other expansions and variants have short digests. The briefing also loads the descriptions of the game's milestones and awards and its colony tiles.
-- **Phase 3: move evaluation** (`tmbot/evaluator.py`).
-  - Values are in MC equivalents.
-  - Card effects come from `data/behavior.json`, exported from the server's own card classes (`tmsrc/build/export_behavior.js`).
-  - It accounts for generations left, VP and TR value, awards and milestones, tile placement and adjacency, payment (steel and titanium first), and the Reds tax.
-- **Phase 4: background service** (`python3 -m tmbot serve`, plus `bin/tmbot-start.sh` and `bin/tmbot-stop.sh`).
-  - Seats are saved in `~/.local/share/tmbot/seats.json`.
-  - A kill-and-restart test resumed mid-game and finished.
-- **Phase 5: planning (level 6).**
-  - It picks a bundle of plays that fits this generation's money, choosing among playable cards.
-  - It only buys cards it can afford to play before the game ends.
-  - It has an endgame race model: rush to the end when ahead, stall when behind.
-  - It hate-drafts lightly.
-  - This is not a full game-tree search.
-- **Difficulty levels:** they differ in decision noise, mistake rate (forgotten actions, milestones, awards, and conversions; overbuying; spending cash before steel or titanium), how much card text they "read", and planning.
+```bash
+git clone https://github.com/ericheflin87/Generic_Terraforming_Mars_Bot_Project_Name.git tm-bot
+```
 
-### Tournament (local server, Oct 25)
-2-player, Corporate Era, 8 games per pair (wins listed first):
-- L2 beat L1 7–1.
-- L3 beat L2 7–1.
-- L4 beat L3 7–1.
-- L5 beat L4 6–2.
-- L6 beat L5 6–2.
-- L6 beat L1 8–0 (avg 170 VP vs 51).
+```bash
+cd tm-bot
+```
 
-6-player, all levels in each game, with Corporate Era, Prelude, Venus, Colonies, and Turmoil, 4 games:
+## Quick start: the web page
 
-| Level | Wins | Average rank |
+This starts a small web page on your own computer where you add and stop seats.
+
+macOS / Linux:
+
+```bash
+TMBOT_PASSWORD=pick-a-password python3 cloud/webui.py
+```
+
+Windows (PowerShell):
+
+```powershell
+$env:TMBOT_PASSWORD = "pick-a-password"; python cloud\webui.py
+```
+
+Then:
+
+1. Open http://localhost:8080 in a browser.
+2. Log in with any username and the password you picked.
+3. On the Terraforming Mars site, create a game with one extra player for each
+   bot. Copy that player's link (it looks like `…/player?id=p1a2b3c…`).
+4. Paste the link into the page, pick a level, and press **Add / start seat**.
+5. Play your own seat as normal. The bot moves when it is its turn.
+
+The page refreshes every 20 seconds and shows each seat's status and the last
+60 lines of the log. Leave the terminal window open for as long as the game
+runs; closing it stops the bot. If you start it again, it picks up every active
+seat where it left off, because the game state lives on the game server.
+
+Press Ctrl+C in the terminal to stop.
+
+### Levels
+
+| Level | Name | How it plays |
 |---|---|---|
-| L6 | 3 | 1.25 |
-| L5 | 1 | 2.75 |
-| L3 | 0 | 3.25 |
-| L4 | 0 | 4.5 |
-| L1 | 0 | 4.5 |
-| L2 | 0 | 4.75 |
+| 1 | Beginner | Greedy, noisy, makes frequent believable mistakes |
+| 2 | Casual | Basic timing, still forgets actions and awards |
+| 3 | Solid | Full heuristics, occasional mistakes |
+| 4 | Strong | Card synergies, light hate-drafting, rare mistakes |
+| 5 | Expert | Opponent modelling and endgame race maths |
+| 6 | Stomp | No deliberate mistakes, plans each generation |
 
-### Gaps
-- It isn't tested against humans, so "strong" only means strong relative to the lower levels.
-- In 6-player games, adjacent levels at the bottom (1–4) overlap.
-- Expansion-specific tactics are rough: Turmoil delegates, colony choice, Moon, Underworld, and CEO timing.
-- There is no full game-tree search.
-- No in-game chat exists. Status goes to the log and to agent chat.
+### Settings
 
-## Evaluator v2 (Oct 27): situational rollout
-- `tmbot/evaluator.py` is now v2. The old phase/threshold evaluator is kept as `tmbot/evaluator_v1.py` (backup). Seats take `engine="v1"` to use it (`Supervisor.add_seat(..., engine=)`); the default is v2.
-- There are no engine/cash-out phases. Each value is the projected end-game VP, converted to "M€ now" with `vp_per_mc(k)`. Generations left comes from observed table pace plus heat/plant stockpiles about to convert, as a G-1/G/G+1 distribution. Production, TR, discounts, blue actions and VP-resource cards are played forward generation by generation.
-- Opponent model: each player's VP growth rate (history plus engine income). It drives award projection (fund only if P(win at end) ≥ 0.55), milestone denial against every opponent including the other bot, and end timing (rush when ahead and slower, stall when behind and faster).
-- Tuning knobs: `TMBOT_GROWTH`, `TMBOT_KB`, `TMBOT_KP`, `TMBOT_KD`, and `TMBOT_ABL` (ablation). They're for local tuning only; the defaults are the tuned values.
-- Benchmark: `tests/tournament.py N "6,6o"`. `6o` is the old engine and `6b` is a second copy of the new one. `TM_SEED_BASE` picks fresh seeds.
+All settings are environment variables.
 
-### Game 5 postmortem fixes (Oct 27 late): awards + Moon + 5p long clock
-- Trigger: 5p Moon+Venus-required game. Katya 148, Eric 95, bots 56/43/38. Bots funded Landlord/Miner/Banker for humans; placed zero Moon tiles; empty midgame buys.
-- `logisticRate` API key fixed in `moon_left`. Award fund requires lead-now + projected margin + higher P(1st) in long/4–5p. Moon card/SP bias and resource-VP valuation raised.
-- Lessons: `LESSONS_game5.md`. Unit tests: 16 passing.
-- Local (new `6` vs pre-meta `6p`): 2p Corp+Prelude ×8 **4–4**; 2p Moon+Venus req ×4 **3–1** (308 vs 247 VP); 5p Moon+Venus ×3 avg rank **2.88 vs 3.14**.
+| Variable | Default | Meaning |
+|---|---|---|
+| `TMBOT_PASSWORD` | none (required) | Password for the web page |
+| `TMBOT_PORT` | `8080` | Port the web page listens on |
+| `TMBOT_HOME` | `~/.local/share/tmbot` (Windows: `%LOCALAPPDATA%\tmbot`) | Where the seat list (`seats.json`) and log (`tmbot.log`) are kept |
 
-### Meta upgrade (Oct 27 night): published meta + fan first-principles
-- Research notes: `META.md` (core published meta), `FAN_STRATEGY.md` (CEOs, Merger, Prelude 2, Moon, community, WGT).
-- Soft priors in `tmbot/meta_priors.py`; v2 evaluator buy curve, hate-draft, award funding, city/greenery placement, WGT param choice, moon card bias.
-- Pre-meta v2 frozen as `evaluator_v2_premeta.py` (tournament tag `6p`). `6o` still = v1.
-- Local tournaments (new `6` vs pre-meta `6p`):
-  - 2p Corp+Prelude ×12: **9–3**, avg VP 168.2 vs 146.5
-  - 4p Corp+Prelude ×6: wins 3–3, avg rank 2.33 vs 2.67, avg VP 78.8 vs 75.3
-  - 2p Corp+Prelude+CEO ×8: 4–4 (mixed; fan CEO priors soft)
-  - 5p Corp+Prelude ×4: new took 3/4 first places
-- Unit tests: all 12 passing. Deployed to live serve after these results.
+### Things to know
 
-### Nov 1 update (Claude): fixes from game s8b15e9776bbb (Eric 247, Gary 118, Schlit 82)
-- **Card actions are now scored.** `data/actions.json` (from `tools/export_actions.py`, read from the server's card source) + `tmbot/actions.py`. Before, every blue-card action scored a flat 3.0, so Gary used Utopia Invest every generation and cut his own M€ production in gens 1–4.
-- **Opening buy** (`Brain._initial_buy`): budgets from the chosen corp + preludes and skips cards with far-off requirements. Gary kept 8 and Schlit 7 opening cards, then sold 13 of them in gen 1.
-- **Energy/heat production** no longer outscore M€ production; energy only counts fully up to real demand (trades, energy-spending actions). The Power Plant SP is skipped when energy is already surplus (Schlit built 9).
-- **Milestones** are claimed the moment they're offered. **Yvonne** fires with 2 colonies, and every CEO fires when ≤4 gens remain.
-- **Decision journal** logs the bot's `gens_left`, cash, production and hand size on every move.
-- **Bench:** `tests/bench.py N "6,6g,6g"` on the local server with Eric's settings (`tests/localgame.py: eric_preset`). `6g` = frozen Grok engine (`evaluator_v2_grok.py`). Start the server with `bin/tmsrc-start.ps1`.
-- Not yet validated in local games: the server at C:\tmsrc still needs `npm ci` + `npm run build`.
+- **A player link is a key to that seat.** Anyone who has it can play the seat,
+  so only paste links for seats you want the bot to play.
+- **The page is reachable from your local network**, not only from your own
+  computer, and the password travels unencrypted over plain HTTP. That is fine
+  at home. Don't expose the port to the internet without HTTPS in front of it
+  (see "Running it on a server").
+- **One password, one shared view.** Everyone who logs in sees and controls
+  every seat.
+- **Run one copy per `TMBOT_HOME`.** A second copy would play the same seats.
+- **Be gentle with the public game server.** It is a donation-funded hobby
+  site. The bot limits itself to one request a second in total, so many seats
+  at once make every seat slower.
 
-### Nov 1 update, part 2: research + game ga53f06603645 (Eric 149, Katya 107, Dumas 80, Schlit 72)
-- **Economy calibrated** to the community value table for 3p/WGT (`STRATEGY_RESEARCH.md`): GROWTH 0.20, no early-game multiplier, KP 1.0. Card draw is ~3.5 M€. Pinned by `test_value_scale_matches_community_table`.
-- **Eric-style priors** are a tie-breaker (×0.3, applied once). They used to add ~+43 M€ to every card play.
-- **Tier-list prior** from rusliksu/tm-tierlist (MIT; `data/tier_scores.json`, `tmbot/tierlist.py`).
-- **Merger / Double Down** valued from the tier scale, and preludes picked as a pair. Both bots skipped Merger in both games.
-- **The Moon is modeled:** tiles, rate steps (+1 TR) and the three Moon standard projects. The bots placed zero Moon tiles in both games.
-- `PLAYER_NOTES.md`: what Eric and Katya could have done better.
-- Local server: `C:\tmsrc` is built. `bin/tmsrc-start.ps1` starts it (needs `C:\tmsrc\db\files`, now created).
+## Other ways to run it
+
+### Command line, no web page
+
+Play in the foreground until the game ends:
+
+```bash
+python3 -m tmbot play "https://terraforming-mars.herokuapp.com/player?id=pXXXX" --level 6
+```
+
+Several links can go in one command. Without `--level` it asks for each seat.
+
+Or run it as a background service with a saved seat list:
+
+```bash
+python3 -m tmbot serve
+```
+
+```bash
+python3 -m tmbot add "https://terraforming-mars.herokuapp.com/player?id=pXXXX" --level 6
+```
+
+```bash
+python3 -m tmbot status
+```
+
+```bash
+python3 -m tmbot remove "https://terraforming-mars.herokuapp.com/player?id=pXXXX"
+```
+
+The web page runs this same service, so use one or the other, not both.
+
+### Docker
+
+```bash
+docker build -f cloud/Dockerfile -t tmbot .
+```
+
+```bash
+docker run -d --name tmbot -p 8080:8080 -e TMBOT_PASSWORD=pick-a-password -v tmbot-data:/data tmbot
+```
+
+Then open http://localhost:8080. The `tmbot-data` volume keeps the seat list
+and log across restarts.
+
+### Windows app
+
+`winapp/tmbot_gui.py` is a double-click window around the same engine:
+
+```powershell
+python winapp\tmbot_gui.py
+```
+
+## Running it on a server
+
+`cloud/deploy_gcp.sh` puts the web page on a Google Cloud free-tier VM with
+HTTPS (via Caddy) at an automatic `sslip.io` address. It needs the `gcloud`
+tool, logged in, with a project selected:
+
+```bash
+TMBOT_PASSWORD=pick-a-password ./cloud/deploy_gcp.sh
+```
+
+To use your own domain instead, point a DNS record for a subdomain at the VM's
+IP address and put that name in `/etc/caddy/Caddyfile` on the VM in place of
+the `sslip.io` one. Caddy fetches the certificate itself.
+
+Before sharing the address beyond people you trust, note the limits under
+"Things to know": one shared password, and every visitor controls every seat.
+
+## What the bot will and won't do
+
+- It only plays seats whose links you give it. It never creates or joins games.
+- It never uses "Undo".
+- Each bot seat plays for itself, with no teaming between bots.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `tmbot/` | The bot: API client, move builder, evaluator, seat runner, service |
+| `cloud/` | Web page, Dockerfile, systemd unit and Google Cloud deploy script |
+| `winapp/` | Windows GUI |
+| `data/` | Card data, tier scores, play-style statistics and game replays |
+| `rules/` | Rules digests for each expansion, loaded at the start of a game |
+| `tests/` | Unit tests, plus bot-vs-bot benchmarks that need a local game server |
+| `tools/`, `bin/` | Data export scripts and service start/stop/watchdog scripts |
+
+## Development
+
+Unit tests need `pytest`:
+
+```bash
+python3 -m pytest tests
+```
+
+Three tests in `tests/test_city2.py` read a game archive under `archives/`,
+which is not kept in the repository, so they fail on a fresh clone.
+
+More background:
+
+- `DESIGN.md`: how the game site's API works and how the bot is built.
+- `DEVLOG.md`: build status, tournament results and dated change notes.
+- `HANDOFF.md`: operating notes for whoever runs the bot for Eric's games.
+- `META.md`, `FAN_STRATEGY.md`, `STRATEGY_RESEARCH.md`, `ERIC_STYLE.md`:
+  strategy research behind the evaluator.
+- `LESSONS_*.md`, `PLAYER_NOTES.md`: post-game reviews.
