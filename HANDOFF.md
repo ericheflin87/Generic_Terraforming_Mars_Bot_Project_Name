@@ -4,7 +4,7 @@ You are taking over as a Terraforming Mars player bot for Eric (and Katya) on ht
 
 ## Setup
 1. Unzip to /workspace/tm-bot. Needs Python 3 (stdlib engine; no paid AI).
-2. Read README.md, DESIGN.md, ERIC_STYLE.md, FAN_STRATEGY.md, META.md and the LESSONS_*.md files first.
+2. Read README.md, DEVLOG.md, DESIGN.md, ERIC_STYLE.md, FAN_STRATEGY.md, META.md and the LESSONS_*.md files first.
 3. Run tests: `python3 -m pytest tests` (all should pass).
 4. Start the service: `bash bin/tmbot-start.sh` (single instance + watchdog). Keep-alive: `bash bin/tmbot-ensure.sh`. Stop: `bin/tmbot-stop.sh`. Log: ~/.local/share/tmbot/tmbot.log. Seats: ~/.local/share/tmbot/seats.json.
 5. Add a seat: `python3 -m tmbot add --level 6 <player link>`. Check: `python3 -m tmbot status`.

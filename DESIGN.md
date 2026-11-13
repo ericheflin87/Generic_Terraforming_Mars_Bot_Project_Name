@@ -91,4 +91,4 @@ Supervisor (asyncio)
 5. **No in-game chat exists** on the site, so the bot talks in its own agent chat or terminal.
 
 ## 6. Build status
-See README.md: Phases 1–5 are built, and the README holds the tournament results.
+See DEVLOG.md: Phases 1–5 are built, and it holds the tournament results.
