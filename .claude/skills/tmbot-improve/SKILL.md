@@ -213,10 +213,12 @@ Rules for player-count changes:
 
 ## 6. Going after the leader
 
-**Today the bot is crude here.** When an effect makes it pick an opponent, `Brain.choose` in
-`evaluator_v1.py` picks the opponent with the highest TR, every time. Attack effects are worth
-a flat 1.5 M€ whoever they hit (`behavior_value`). Only awards and the draft weigh who is ahead.
-This is a known gap and a good place to gain points.
+**What the bot does now (knob `tgt`, on since Nov 13).** `projected_score` estimates each
+player's final score, `opp_weight` turns that into what a point of damage is worth, and
+`attack_value`, `plant_removal_value` and `Brain.choose_player` use it. Before that the bot hit
+the highest TR every time, valued every attack at a flat 1.5 M€, and skipped almost every
+plant removal because the option was priced as its own loss. The rules below are what that
+code implements; extend them there.
 
 When to attack, and whom:
 
@@ -302,6 +304,7 @@ version so far:
 | Countable amounts (`cnt`) | On. +11.7 ± 8.1 VP |
 | Global events in delegate choices (`gev`) | On. About +12 ± 5 VP over 48 games |
 | Trade floor (`tradefloor`) | On. Stops trades the bot itself rates as a loss |
+| Attack targeting and plant removal (`tgt`) | On. About +10 ± 6.5 VP in 3-player, +6.5 ± 5.1 in 1v1. Control run with a dummy knob: +2.1 ± 7.3 |
 | Exact last-generation scoring (`fin`) | Off. Four benches on both sides of zero |
 | City priced by own greeneries (`cityv`) | Off. Lost in 1v1 (-14.3 ± 4.5) |
 | Faster 2-player pace (`duo`), plant weight (`pmul`) | Off. Neutral, and worse against the 1v1 bot |

@@ -214,6 +214,8 @@ def build(node, policy, ctx):
             raise Infeasible("no space")
         return {"type": "space", "spaceId": policy.choose_space(node, ctx)}
     if t == "player":
+        if hasattr(policy, "choose_player"):
+            return {"type": "player", "player": policy.choose_player(node, ctx)}
         return {"type": "player", "player": policy.choose(node["players"], ctx)}
     if t == "delegate":
         return {"type": "delegate", "player": policy.choose(node["players"], ctx)}

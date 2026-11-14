@@ -83,6 +83,9 @@ DUO = 0  # 2p pace prior (Nov 13, tfmbot games); bench knob
 FIN = 0  # exact scoring in the last generation (fin_* below); 4 benches on both sides of zero
 GEV = 1  # delegates count the global event about to resolve (globalevents.py); +12 +/- 5 VP, 48 3p games
 TRADEFLOOR = 1  # a trade that loses value never beats passing (Nov 13: Venus trade for 0 resources)
+TGT = 1  # attacks: aim at the projected winner, price the damage that lands, stop skipping plant removal.
+# Bench: 3p +4.4 +/- 11.7 and +12.7 +/- 7.9 (about +10 +/- 6.5 over 48 games), 1v1 +6.5 +/- 5.1.
+# Control with a dummy knob on the same bench: +2.1 +/- 7.3.
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
 # instead of skipping them (production) or guessing flat (VP); see countable.py. Bench knob "cnt".
@@ -467,7 +470,10 @@ def behavior_value(b, st, know=1.0, name=None):
         else:
             v += 4 + st.mc(st.stream_vp(lambda k: 2.5 * vp_per_mc(k)))
     if "decreaseAnyProduction" in b or "removeAnyPlants" in b:
-        v += 1.5 if st.np > 1 else 0
+        if knob("tgt", TGT) and st.np > 1:
+            v += attack_value(b, st)
+        else:
+            v += 1.5 if st.np > 1 else 0
     if b.get("addResources") or b.get("addResourcesToAnyCard"):
         v += 2
     if "titaniumValue" in b or "steelValue" in b:
@@ -633,6 +639,90 @@ def fin_rho(st):
     best = max([vp / cost for cost, vp in sinks if cost <= cash] or [0.0])
     st._fin_rho = max(0.05, 0.9 * st.mc(best))
     return st._fin_rho
+
+
+_REMOVE_RE = re.compile(r"^remove (\d+) plants? from (\w+)")
+_STEAL_RE = re.compile(r"^steal (\d+) (\w+?)s? from (\w+)")
+
+
+def projected_score(p, st):
+    """Rough final score of a player: points now plus what their engine still adds.
+
+    Opponents' VP are hidden at Eric's table (victoryPointsBreakdown.total is 0), where the old
+    "leader" was simply the highest TR. The player who wins there is the one with the income and
+    the cards on the table."""
+    tab = len(p.get("tableau") or [])
+    now = (p.get("victoryPointsBreakdown") or {}).get("total") or 0
+    if not now:
+        now = (p.get("terraformRating") or 20) + 0.45 * tab + 2.0 * (p.get("citiesCount") or 0)
+    rate = 1.2 + engine_income(p) * 0.09 + 0.15 * tab
+    return now + rate * max(0.0, st.gens_left - 1.0)
+
+
+def opp_weight(st, color):
+    """What 1 VP taken from this opponent is worth to us in VP (knob tgt).
+
+    2 players: all of it. More players: most of it when it hits the player we have to beat, a
+    small share otherwise, because the rest of the table gains as much as we do."""
+    if color == st.my_color:
+        return -1.0
+    opps = [p for p in st.players if p.get("color") != st.my_color]
+    if not opps:
+        return 0.0
+    if len(opps) == 1:
+        return 1.0
+    scores = {p["color"]: projected_score(p, st) for p in opps}
+    lead = max(scores, key=scores.get)
+    mine = projected_score(st.me_p, st)
+    if color == lead:
+        # no fight to pick when we are clearly in front of everyone
+        return 0.75 if scores[lead] >= mine - 10 else 0.5
+    return 0.75 / len(opps)
+
+
+def _protected(p, key, kind):
+    return str((p.get(key) or {}).get(kind) or "off").lower() == "on"
+
+
+def plant_removal_value(st, color, n):
+    """M EUR-now value of removing n plants from `color`: the greenery they come short of."""
+    p = next((x for x in st.players if x.get("color") == color), None)
+    if p is None:
+        return 0.0
+    if color == st.my_color:
+        return -n * st.mc((2.0 if st.oxy_left else 1.0) / 8)
+    if _protected(p, "protectedResources", "plants"):
+        return 0.0
+    have = p.get("plants") or 0
+    n = min(n, have)
+    per_green = 2.0 if st.oxy_left else 1.0
+    if st.gens_left <= 1.05:
+        lost = (have // 8 - (have - n) // 8) * per_green   # only whole greeneries count now
+    else:
+        lost = n * per_green / 8
+    return st.mc(lost) * opp_weight(st, color)
+
+
+def attack_value(b, st):
+    """Value of the attack part of a behavior (knob tgt): the damage that lands on the best target.
+    Was a flat 1.5 whoever it hit, even with nobody to hit."""
+    v = 0.0
+    opps = [p for p in st.players if p.get("color") != st.my_color]
+    n = b.get("removeAnyPlants")
+    if isinstance(n, (int, float)) and n > 0:
+        v += max([plant_removal_value(st, p["color"], n) for p in opps] or [0.0])
+    d = b.get("decreaseAnyProduction")
+    if isinstance(d, dict) and isinstance(d.get("count"), (int, float)):
+        kind, cnt_ = d.get("type"), d["count"]
+        key = {"megacredits": "megacreditProduction", "plants": "plantProduction"}.get(kind, "%sProduction" % kind)
+        floor = -5 if kind == "megacredits" else 0
+        ok = [p for p in opps if (p.get(key) or 0) - cnt_ >= floor and not _protected(p, "protectedProduction", kind)]
+        unit = st.prod_value(kind, cnt_) if st.gens_left > 1.05 else 0.0
+        if ok:
+            v += 0.7 * unit * max(opp_weight(st, p["color"]) for p in ok)
+        elif (st.me.get(key) or 0) - cnt_ >= floor:
+            v -= unit   # nobody else has it: the cut lands on us
+    return v
 
 
 def greenery_city_vp(st):
@@ -1771,6 +1861,14 @@ class Brain(v1.Brain):
             return st.global_value("oxygen") + st.vp_value() + 1 - (3 if "convert" in self.forgot else 0)
         if "ceo" in t or "opg" in t or "once per game" in t:
             return self._with_eric(o, ceo_mod.opg_action_score(st))
+        if knob("tgt", TGT):
+            # "Remove 4 plants from red" was scored as our own loss (-3.2) and lost to "Skip
+            # removing plants" (-0.5): 12 of 13 removals in the live archives were skipped.
+            m = _REMOVE_RE.match(t.strip())
+            if m:
+                return plant_removal_value(st, m.group(2), int(m.group(1)))
+            if t.startswith("skip removing plants") or t.strip() == "skip removal":
+                return -0.05
         sub = ceo_mod.score_ceo_suboption(o, st)
         if sub is not None:
             return self._with_eric(o, sub)
@@ -2011,6 +2109,34 @@ class Brain(v1.Brain):
         if self.level <= 2 and self.rng.random() < 0.3:
             return self.rng.choice(names)
         return col.choose_colony(self.st, names, text(node.get("title")))
+
+    def choose_player(self, node, ctx):
+        """Which player an effect hits (knob tgt): the one where the damage is worth most to us.
+        Was: the highest TR, always."""
+        seq = list(node.get("players") or [])
+        if not knob("tgt", TGT) or self.level < 3 or not seq:
+            return self.choose(seq, ctx)
+        st = self.st
+        t = text(node.get("title")).lower()
+        by = {p["color"]: p for p in st.players}
+        m = re.search(r"(remove|steal) up to (\d+) ([a-z€]+)", t)
+        res = None
+        if m:
+            res = {"m€": "megacredits", "megacredit": "megacredits"}.get(m.group(3), m.group(3))
+        helpful = "add" in t or "give" in t or "gain" in t
+        vals = []
+        for c in seq:
+            w = opp_weight(st, c)
+            if helpful:
+                w = 1.0 if c == st.my_color else -abs(w)
+            amount = 1.0
+            if m and res and c in by:
+                amount = min(int(m.group(2)), by[c].get(res) or 0)
+                if _protected(by[c], "protectedResources", res):
+                    amount = 0.0
+            # ties go to the stronger player
+            vals.append(w * amount + 1e-4 * projected_score(by[c], st) if c in by else w * amount)
+        return seq[max(range(len(seq)), key=lambda i: vals[i])]
 
     def choose(self, seq, ctx):
         seq = list(seq)
