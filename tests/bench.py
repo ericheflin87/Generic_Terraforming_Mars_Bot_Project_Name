@@ -114,7 +114,13 @@ def _drop_history(game_ids):
 def main(n_games, tags):
     if _free_gb() < MIN_FREE_GB:
         sys.exit(f"only {_free_gb():.0f} GB free on the local server's disk (need {MIN_FREE_GB}); not starting")
-    sup = Supervisor(say=lambda m: None)
+    os.makedirs(BENCH_DIR, exist_ok=True)
+
+    def say(m):  # keep only what points at a bug: moves the server refused, and stuck seats
+        if "rejected (try" in m or "WATCHDOG" in m or "error" in m.lower():
+            with open(os.path.join(BENCH_DIR, "rejects.log"), "a", encoding="utf-8") as f:
+                f.write(m[:700] + "\n")
+    sup = Supervisor(say=say)
     seats, games, game_list = [], [], []  # games[gi] = {player id: engine tag}
     for gi in range(n_games):
         rot = tags[gi % len(tags):] + tags[:gi % len(tags)]  # rotate seats / first player

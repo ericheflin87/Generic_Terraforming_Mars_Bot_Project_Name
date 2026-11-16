@@ -130,6 +130,12 @@ def spend_cost(spend, st, card=None):
                 unit = 1.0
             cost += n * unit * mw
         elif k == "resourcesHere" and card:
+            # Nov 16 bench game g76695fa4067d: Icy Impactors with 0 asteroids and 2 M€ scored as
+            # "spend 1 asteroid, place an ocean". The server offered the card anyway, then sent a
+            # prompt with no options, and the game hung for good.
+            have = next((c.get("resources") or 0 for c in (me.get("tableau") or []) if c.get("name") == card), None)
+            if have is not None and have < n:
+                return None
             cost += n * resource_value(card, st)
     return cost
 

@@ -86,6 +86,7 @@ TRADEFLOOR = 1  # a trade that loses value never beats passing (Nov 13: Venus tr
 TGT = 1  # attacks: aim at the projected winner, price the damage that lands, stop skipping plant removal.
 # Bench: 3p +4.4 +/- 11.7 and +12.7 +/- 7.9 (about +10 +/- 6.5 over 48 games), 1v1 +6.5 +/- 5.1.
 # Control with a dummy knob on the same bench: +2.1 +/- 7.3.
+MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
 # instead of skipping them (production) or guessing flat (VP); see countable.py. Bench knob "cnt".
@@ -879,6 +880,12 @@ def card_value(name, st, know=1.0, played=False):
         v += trg.own_trigger_value(name, st)
     elif c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp:
         v += 2.0 * max(0.0, G - 0.5)  # ongoing effect we do not model precisely
+    if not is_corp and knob("msp", MSP):
+        try:
+            from . import milestones
+            v += milestones.progress_value(st, name)
+        except Exception:
+            pass
     if not is_corp:
         # what this card's tags earn from triggers we already own (Saturn Systems + a Jovian tag)
         v += trg.tableau_bonus(name, st)
@@ -2079,6 +2086,9 @@ class Brain(v1.Brain):
             if "Power Plant" in key and st.energy_demand() <= (me.get("energyProduction") or 0):
                 continue  # energy we can't use
             v = behavior_value(eff, st) - cost * mw
+            if knob("msp", MSP):
+                from . import milestones
+                v += milestones.progress_value(st, None, eff)
             if _fin(st):
                 if "Sell" not in key and cost <= (me.get("megacredits", 0) or 0):
                     best = max(best, v)
@@ -2209,6 +2219,9 @@ class Brain(v1.Brain):
         if is_sp:
             eff = next((e for k, e in SP_ALL if k in name), None)
             v = behavior_value(eff, self.st) if eff else 1.0
+            if eff and knob("msp", MSP):
+                from . import milestones
+                v += milestones.progress_value(self.st, None, eff)
             low = name.lower()
             if "power plant" in low and self.st.energy_demand() <= (self.st.me.get("energyProduction") or 0):
                 return -8.0  # 11 M€ for energy we can't use (game s8b15e9776bbb: 9 of these, 99 M€)
@@ -2727,11 +2740,15 @@ class Brain(v1.Brain):
             target = min(target, 1)
         target += int(knob("buy_t", 0))
         pile = dict(free)
+        # journal: why each offered card was or wasn't bought (runner writes it as "buy")
+        dbg = self.last_buy = dict(target=target, thresh=round(thresh, 1), room=round(room, 1), cash=cash, cards=[])
         for net, cost, name, mcg, quick, now in scored:
             if len(out) >= hi or (len(out) + 1) * 3 > cash:
-                break
+                dbg["cards"].append([name, round(net, 1), cost, "cash"])
+                continue
             if len(out) >= target:
-                break
+                dbg["cards"].append([name, round(net, 1), cost, "target"])
+                continue
             trial = dict(pile)
             cost = cost - _alloy_cover(name, cost, trial) / ALLOY_W  # M€ still needed after steel/Ti
             # Thin engine (Eric builds income before warehouses): never buy above near-term
@@ -2756,6 +2773,9 @@ class Brain(v1.Brain):
                 out.append(name)
                 room = max(0.0, room - cost)
                 pile = trial
+                dbg["cards"].append([name, round(net, 1), round(cost, 1), "BUY"])
+            else:
+                dbg["cards"].append([name, round(net, 1), round(cost, 1), "net" if net <= thresh else "cap %.0f" % cap])
         # Floor: long game with cash — one card if nothing else (avoid empty buys)
         moon_or_venus = bool((st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion")
                              or (st.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion"))

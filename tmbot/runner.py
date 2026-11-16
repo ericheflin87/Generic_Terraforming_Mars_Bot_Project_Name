@@ -284,6 +284,9 @@ class SeatRunner(threading.Thread):
                     if offered:
                         rec["offered"] = offered
                         rec["table"] = _public_table(view)
+                    if getattr(policy_used, "last_buy", None):
+                        rec["buy"] = policy_used.last_buy  # per-card net value and why it wasn't bought
+                        policy_used.last_buy = None
                     game_archive.append_decision(gid, seat_name, rec)
                 except Exception:
                     pass
