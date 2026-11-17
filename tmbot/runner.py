@@ -138,7 +138,9 @@ class SeatRunner(threading.Thread):
                     self._loop(); break
                 except Exception as e:
                     if self.sup.stopping or getattr(self, 'stop', False): raise
-                    self.sup.say(f"[seat {self.pid[:6]}] recovered from error, resuming in 5s: {e}")
+                    import traceback as _tb
+                    where = " | ".join(f"{f.name}:{f.lineno}" for f in _tb.extract_tb(e.__traceback__)[-4:])
+                    self.sup.say(f"[seat {self.pid[:6]}] recovered from error, resuming in 5s: {e} at {where}")
                     time.sleep(5)
         except Exception as e:  # report, never crash the supervisor
             self.error = e

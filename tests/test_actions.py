@@ -35,3 +35,21 @@ def test_same_action_is_affordable_with_an_asteroid_on_the_card():
                 if c["name"] == "Icy Impactors":
                     c["resources"] = 1
     assert acts.action_value("Icy Impactors", ev.State(v)) is not None
+
+
+def test_road_piracy_steal_stays_within_the_card_limit():
+    # 16 rejections in 96 bench games: the bot asked for each opponent's whole stock
+    from tmbot import moves
+
+    class P:
+        level = 6
+    node = {"type": "and", "title": {"message": "Steal ${0} titanium", "data": [{"type": 1, "value": "4"}]},
+            "options": [{"type": "amount", "min": 0, "max": 3, "title": "blue"},
+                        {"type": "amount", "min": 0, "max": 26, "title": "red"}]}
+    out = moves.build(node, P(), {"me": {}})
+    amounts = [r["amount"] for r in out["responses"]]
+    assert sum(amounts) == 4 and amounts == [0, 4], amounts
+    node["title"] = {"message": "Steal ${0} steel", "data": [{"type": 1, "value": "6"}]}
+    node["options"][1]["max"] = 5
+    amounts = [r["amount"] for r in moves.build(node, P(), {"me": {}})["responses"]]
+    assert amounts == [1, 5], amounts

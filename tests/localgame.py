@@ -34,12 +34,24 @@ ERIC_EXPANSIONS = ('corpera', 'promo', 'venus', 'colonies', 'prelude', 'prelude2
 
 
 def eric_preset(seed=1, n_players=3):
-    """The settings Eric actually plays (game gf8ae1e2154de): 3p, draft, two corps,
-    Moon + Venus required, CEOs, Turmoil, Colonies, solar phase, Amazonis Planitia."""
+    """The settings Eric plays now (checked Nov 16 against his games since Nov 8, e.g. s6de8b1304e35):
+    3p, draft with initial draft, Merger for everyone, Moon + Venus required, CEOs, Turmoil,
+    Colonies, Amazonis Planitia, NO World Government Terraforming, 4 corporations, 6 preludes,
+    6 CEOs, "Limited synergy" milestones and awards, and his custom colony / prelude / CEO lists
+    (tests/eric_template.json). TM_PRESET=old gives the setup benches used before Nov 16
+    (solar phase on, 6 corporations, 8 preludes, prelude draft, default lists)."""
+    if os.environ.get("TM_PRESET") == "old":
+        return dict(n_players=n_players, expansions=ERIC_EXPANSIONS, board='amazonis planitia', seed=seed,
+                    draftVariant=True, preludeDraftVariant=True, twoCorpsVariant=True,
+                    requiresMoonTrackCompletion=True, requiresVenusTrackCompletion=True,
+                    solarPhaseOption=True, startingCorporations=6, startingPreludes=8, startingCeos=6)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "eric_template.json"), encoding="utf-8") as f:
+        lists = json.load(f)
     return dict(n_players=n_players, expansions=ERIC_EXPANSIONS, board='amazonis planitia', seed=seed,
-                draftVariant=True, preludeDraftVariant=True, twoCorpsVariant=True,
+                draftVariant=True, initialDraft=True, preludeDraftVariant=False, twoCorpsVariant=True,
                 requiresMoonTrackCompletion=True, requiresVenusTrackCompletion=True,
-                solarPhaseOption=True, startingCorporations=6, startingPreludes=8, startingCeos=6)
+                solarPhaseOption=False, startingCorporations=4, startingPreludes=6, startingCeos=6,
+                randomMA='Limited synergy', **lists)
 
 
 def create(**kw):

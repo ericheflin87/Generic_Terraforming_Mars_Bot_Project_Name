@@ -3,6 +3,8 @@
 Every response is built only from what the server offers. A `Policy` scores choices; level 0 is random.
 """
 import random
+import re
+import re
 
 SPENDABLE = ["megacredits", "heat", "steel", "titanium", "plants", "microbes", "floaters",
              "lunaArchivesScience", "spireScience", "seeds", "auroraiData", "graphene", "kuiperAsteroids"]
@@ -159,6 +161,27 @@ def build(node, policy, ctx):
                 pick = policy.rng.randrange(len(subs))
             return {"type": "and", "responses": [{"type": "amount", "amount": (o["max"] if i == pick else 0)}
                                                  for i, o in enumerate(subs)]}
+        ttl = text(node.get("title")).lower()
+        if subs and "steal" in ttl and all(o["type"] == "amount" for o in subs):
+            # Road Piracy: one amount per opponent, and the total is capped (6 steel or 4 titanium).
+            # Asking for every opponent's whole stock was refused 9 times in 96 bench games (Nov 16).
+            m = re.search(r"(\d+)", ttl)
+            left = int(m.group(1)) if m else (4 if "titanium" in ttl else 6)
+            take = [0] * len(subs)
+            for i in sorted(range(len(subs)), key=lambda i: -(subs[i].get("max") or 0)):
+                take[i] = min(left, subs[i].get("max") or 0)
+                left -= take[i]
+            return {"type": "and", "responses": [{"type": "amount", "amount": n} for n in take]}
+        lim = re.search(r"steal (?:up to )?(\d+) (steel|titanium)", text(node.get("title")).lower())
+        if lim and subs and all(o["type"] == "amount" for o in subs):
+            # Road Piracy: one amount per opponent, and the total is capped (6 steel or 4 titanium).
+            # The bot asked for every opponent's whole stock; 16 rejections in 96 bench games (Nov 16),
+            # and after both options were refused the card stole nothing. Take from the biggest stock first.
+            left, amounts = int(lim.group(1)), [0] * len(subs)
+            for i in sorted(range(len(subs)), key=lambda i: -(subs[i].get("max") or 0)):
+                amounts[i] = min(left, subs[i].get("max") or 0)
+                left -= amounts[i]
+            return {"type": "and", "responses": [{"type": "amount", "amount": a} for a in amounts]}
         return {"type": "and", "responses": [build(o, policy, ctx) for o in node["options"]]}
     if t == "initialCards":
         return {"type": "initialCards", "responses": [build(o, policy, ctx) for o in node["options"]]}

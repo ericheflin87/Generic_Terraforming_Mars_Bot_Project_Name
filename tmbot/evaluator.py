@@ -39,6 +39,9 @@ import os as _os
 ABL = set(_os.environ.get("TMBOT_ABL", "").split(","))  # tuning only: ablate parts back to v1
 KB = float(_os.environ.get("TMBOT_KB", 2.0))   # end-timing bias strength
 KP = float(_os.environ.get("TMBOT_KP", 1.0))   # production weight (1.0 = calibrated rollout, no extra push)
+# Nov 16, knob kp=1.4: +3.9 +/- 4.9 (72 games, old bench setup) and +0.2 +/- 5.4 (72 games, Eric's
+# template). On the template it raised M€ production (21 vs 16 at gen 10, 65 vs 55 at the end) and
+# the score did not move: the bots do not turn extra late income into points. Fix that first.
 KD = float(_os.environ.get("TMBOT_KD", 0.0))   # extra card-draw value (calibrated: a card ~3.5 M€ early, ~2 late)
 ERIC_W = float(_os.environ.get("TMBOT_ERIC_W", 0.3))  # weight of the Eric-style frequency priors
 LATE_RATE = 2.0 / 23   # VP per M€ when nothing is left but greenery standard projects (1 VP + 1 TR)
@@ -86,6 +89,20 @@ TRADEFLOOR = 1  # a trade that loses value never beats passing (Nov 13: Venus tr
 TGT = 1  # attacks: aim at the projected winner, price the damage that lands, stop skipping plant removal.
 # Bench: 3p +4.4 +/- 11.7 and +12.7 +/- 7.9 (about +10 +/- 6.5 over 48 games), 1v1 +6.5 +/- 5.1.
 # Control with a dummy knob on the same bench: +2.1 +/- 7.3.
+# Nov 16 (bench knobs "hold", "latebuy"), from the buy log of 9 bench games (1,018 research phases):
+# - gens 2-5: half a card per research phase was turned down for budget alone, at a median value of
+#   +11 M€ over its price. Eric holds 7-9 cards by gen 3-5 to the bots' 4 and plays the money ones
+#   first. hold buys a card worth hold_bar over the bar even when the next generations' money is
+#   spoken for, as long as three generations of income could pay for it.
+# - gens 11+: 67 M€ in hand, 3 cards, and one offered card per phase declined at -1..-5 M€ net, i.e.
+#   worth its price but not the 3 M€ fee. The money then went to standard projects (more than half
+#   of late spending). latebuy waives the fee test when cash is plentiful and the hand is thin.
+# Bench on Eric's current template (Nov 16, 48 games each, error over deals): hold -10.2 +/- 8.0,
+# latebuy -3.4 +/- 7.3. Both bought more (43.5 and 45 cards to 42) and ended with no more income
+# or points. Off. The late shortage of cards is real; paying 3 M€ for marginal ones is not the cure.
+HOLD = 0
+HOLD_BAR = 6.0
+LATEBUY = 0
 MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
@@ -2680,6 +2697,12 @@ class Brain(v1.Brain):
         else:
             thresh = 2.0
         thresh += knob("buy_th", 0.0)
+        hold = bool(knob("hold", HOLD)) and self.level >= 4
+        cash0 = me.get("megacredits", 0) or 0
+        rich = (bool(knob("latebuy", LATEBUY)) and self.level >= 4 and st.gens_left > 1.5
+                and cash0 >= 40 and len(hand) <= 4)
+        if rich:
+            thresh = min(thresh, -3.0)
         scored = []
         free = _free_alloys(st) if self.nov6 and "alloy" not in ABL else {}
         poor = bool(knob("poor", POOR)) and self.level >= 4
@@ -2739,6 +2762,9 @@ class Brain(v1.Brain):
         if cash < 6:
             target = min(target, 1)
         target += int(knob("buy_t", 0))
+        if rich:
+            target = max(target, hi)
+        bar = thresh + float(knob("hold_bar", HOLD_BAR))
         pile = dict(free)
         # journal: why each offered card was or wasn't bought (runner writes it as "buy")
         dbg = self.last_buy = dict(target=target, thresh=round(thresh, 1), room=round(room, 1), cash=cash, cards=[])
@@ -2746,7 +2772,7 @@ class Brain(v1.Brain):
             if len(out) >= hi or (len(out) + 1) * 3 > cash:
                 dbg["cards"].append([name, round(net, 1), cost, "cash"])
                 continue
-            if len(out) >= target:
+            if len(out) >= target and not (hold and net > bar):
                 dbg["cards"].append([name, round(net, 1), cost, "target"])
                 continue
             trial = dict(pile)
@@ -2769,6 +2795,8 @@ class Brain(v1.Brain):
                     cap = min(room, max(8.0, near * 0.5))
             else:
                 cap = stretch if mcg > 0 else room
+            if hold and net > bar:
+                cap = max(cap, near)  # worth holding: any card three generations of money can pay for
             if net > thresh and cost <= max(cap, 0):
                 out.append(name)
                 room = max(0.0, room - cost)

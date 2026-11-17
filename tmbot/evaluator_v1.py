@@ -22,15 +22,18 @@ def behaviors():
     the export misses production costs, cities and whole effects written as custom code."""
     global _beh, _beh_fixed
     if _beh is None:
+        # Seats run in threads. _beh is published last: it used to be set first, and a second seat
+        # arriving mid-load got _beh_fixed = None and crashed its first draft pick (Nov 16 benches).
         with open(os.path.join(DATA_DIR, "behavior.json")) as f:
-            _beh = json.load(f)
-        fixed = {k: dict(v) for k, v in _beh.items()}
+            raw = json.load(f)
+        fixed = {k: dict(v) for k, v in raw.items()}
         path = os.path.join(DATA_DIR, "behavior_probed.json")
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 for name, b in json.load(f).items():
                     fixed[name] = dict(fixed.get(name) or {}, behavior=b)
         _beh_fixed = fixed
+        _beh = raw
     return _beh_fixed if knob("fx", 1) else _beh
 
 
