@@ -30,6 +30,11 @@ def behaviors():
             with open(path, encoding="utf-8") as f:
                 for name, b in json.load(f).items():
                     fixed[name] = dict(fixed.get(name) or {}, behavior=b)
+        # Interplanetary Trade's "1 M€ production per different tag" is custom server code the export
+        # misses (behavior null), so it scored as a 27 M€ card returning nothing
+        it = fixed.get("Interplanetary Trade") or {}
+        if not it.get("behavior"):
+            fixed["Interplanetary Trade"] = dict(it, behavior={"production": {"megacredits": {"distinctTags": True}}})
         _beh_fixed = fixed
     return _beh_fixed if knob("fx", 1) else _beh
 
@@ -51,7 +56,7 @@ SP_TABLE = [  # substring of standard-project card name -> effect
     ("Power Plant", {"production": {"energy": 1}}), ("Asteroid", {"global": {"temperature": 1}}),
     ("Aquifer", {"ocean": {}}), ("Greenery", {"greenery": {}}), ("City", {"city": {}, "production": {"megacredits": 1}}),
     ("Air Scrapping", {"global": {"venus": 1}}), ("Buffer Gas", {"tr": 1}), ("Build Colony", {"colony": 1}),
-    ("Excavate", {"stock": {"megacredits": 2}}),
+    ("Excavate", {"underworld": {"excavate": 1}}),
 ]
 
 

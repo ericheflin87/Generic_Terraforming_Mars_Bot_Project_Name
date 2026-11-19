@@ -129,6 +129,11 @@ def spend_cost(spend, st, card=None):
             if k == "plants" and st.oxy_left <= 0:
                 unit = 1.0
             cost += n * unit * mw
+        elif k == "corruption":
+            from . import underworld as uw
+            if uw.corruption(me) < n:
+                return None
+            cost -= n * uw.corruption_cost(st)  # shedding corruption is worth its end-game VP
         elif k == "resourcesHere" and card:
             cost += n * resource_value(card, st)
     return cost
