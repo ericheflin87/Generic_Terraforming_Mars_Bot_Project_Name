@@ -479,7 +479,13 @@ def behavior_value(b, st, know=1.0, name=None):
         if isinstance(sd, dict):
             # each delegate after the first lands where it matters less; capped like a lobby delegate
             d1 = min(10.0, max(0.0, _delegate_action_value(st, True)))
-            n_d = float(sd.get("count") or 1)
+            c = sd.get("count") or 1
+            if not isinstance(c, (int, float)):
+                try:
+                    c = _resolve(c, st, name) or 1  # countable count (e.g. per party leader)
+                except Exception:
+                    c = 1
+            n_d = float(c) if isinstance(c, (int, float)) else 1.0
             v += d1 + 0.6 * d1 * max(0.0, n_d - 1)
     for k, n in (b.get("production") or {}).items():
         n = _resolve(n, st, name)
@@ -1687,7 +1693,10 @@ class Brain(v1.Brain):
         if self.level >= 4 and mine_now + 0.01 < top_now:
             return -10  # currently trailing
         # Require a comfortable projected margin (not a coin-flip lead)
-        margin_need = 2.0 + (1.5 if self.st.gens_left >= 5 else 0.0) + (1.0 if self.st.np >= 4 else 0.0)
+        # Was 2.0 (+1.5 long game, +1 at 4p): with p1 already gating on confidence, a 3-step margin
+        # kept the bots off Lunar Magnate in two games running while they led it 12-9 and 10-8
+        # with nobody else close (seb4d2a9bcac3, sdb433d281eca).
+        margin_need = 1.0 + (1.0 if self.st.gens_left >= 5 else 0.0) + (0.5 if self.st.np >= 4 else 0.0)
         if self.level >= 4 and mine_proj < top_proj + margin_need:
             return -10
         exp = 5 * p1 + (2 * p2 if self.st.np > 2 else 0.0)
@@ -1829,6 +1838,12 @@ class Brain(v1.Brain):
             if st.gens_left <= 3 and cash >= 18:
                 playable_pen += 3.0
             return self._with_eric(o, -lost - playable_pen)
+        if "fund an award" in t and self.level >= 4 and "award" not in self.forgot:
+            # An award we'd profitably fund can be gone next turn (last slot): rank it above the
+            # trade-first boost (400+net). sdb433d281eca gen 13: CUm_mHORE scored Lunar Magnate at
+            # +43, traded first, and GRITH took the last slot before its next action.
+            v = self.award_value(o, ctx)
+            return 500.0 + v if v > 0 else v
         if "milestone" in t:
             if "milestone" in self.forgot:
                 return -5
