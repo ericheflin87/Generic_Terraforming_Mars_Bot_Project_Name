@@ -101,10 +101,69 @@ def _best_own_card_for(rtype, st, exclude=None):
     return best
 
 
+import threading as _threading
+_PROSPECT = _threading.local()  # .on while pricing an action we don't own yet: cost it, don't check we can pay (seats run in threads)
+
+
+def prospect_value(name, st):
+    """Net M€-now value of one use of `name`'s action, priced as if we can pay for it. For buying
+    and drafting the card; action_value answers "can I use it now"."""
+    rec = actions().get(name)
+    if not rec:
+        return None
+    _PROSPECT.on = True
+    try:
+        if "action" not in rec:
+            return action_value(name, st)
+        b = rec["action"]
+        opts = [dict(o) for o in ((b.get("or") or {}).get("behaviors") or [])] or [b]
+        best = None
+        for o in opts:
+            v = behavior_net(o, st, name)
+            if v is None:
+                continue
+            v = min(v, PROSPECT_CAP) * _use_rate(o.get("spend"), st)
+            best = v if best is None else max(best, v)
+        return best
+    finally:
+        _PROSPECT.on = False
+
+
+PROSPECT_CAP = 10.0  # one use of an action is never priced above this (AI Central's two cards are ~7)
+
+
+def _use_rate(spend, st):
+    """Share of generations we can pay an action's resource cost from production (4 energy a use
+    with 3 energy production is not one use a generation; Steelworks priced at 100 M€ that way)."""
+    r = 1.0
+    me = st.me
+    for k, n in (spend or {}).items():
+        if not isinstance(n, (int, float)) or n <= 0 or k not in ("steel", "titanium", "plants", "energy", "heat"):
+            continue
+        prod = me.get(k + "Production") or 0
+        if k == "heat":
+            prod += me.get("energyProduction") or 0
+        r = min(r, (prod + 0.25) / n)
+    return max(0.15, min(1.0, r))
+
+
 def spend_cost(spend, st, card=None):
     """M€-now cost of an action's `spend` block. None when we can't pay it."""
     if not spend:
         return 0.0
+    if getattr(_PROSPECT, "on", False):
+        mw = st.money_weight()
+        unit = {"megacredits": 1.0, "steel": st.me.get("steelValue") or 2, "titanium": st.me.get("titaniumValue") or 3,
+                "plants": 1.6, "energy": 1.0, "heat": 0.5 if st.temp_left else 0.2}
+        cost = 0.0
+        for k, n in spend.items():
+            if not isinstance(n, (int, float)):
+                continue
+            if k in unit:
+                cost += n * unit[k] * mw
+            elif k == "resourcesHere" and card:
+                cost += n * resource_value(card, st)
+        return cost
     me = st.me
     cost = 0.0
     mw = st.money_weight()

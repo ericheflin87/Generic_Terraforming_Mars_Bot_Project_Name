@@ -323,6 +323,8 @@ def build_value(st, model):
         lift = trade_gain(st, model, include_bonuses=False, position=len(owners) + 1) - \
                trade_gain(st, model, include_bonuses=False, position=len(owners))
         v += max(0.0, lift) * 0.4 * future
+    if v > 0:
+        v *= float(_ev().knob("colw", 1.0))
     return v
 
 

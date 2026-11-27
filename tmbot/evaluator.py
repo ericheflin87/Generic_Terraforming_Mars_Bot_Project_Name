@@ -28,6 +28,7 @@ from . import eric_style as eric
 from . import actions as acts
 from . import tierlist as tier
 from . import colonies as col
+from . import custom
 from . import triggers as trg
 from . import awards as awd
 from . import countable as cnt
@@ -105,6 +106,14 @@ HOLD_BAR = 6.0
 LATEBUY = 0
 MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
+CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
+ACTV = 0.0  # price a card's action by what it does instead of a flat 3 M€ a use (Nov 16); bench knob
+# Nov 16-17 benches on Eric's template (one changed bot vs two baseline bots, paired deals):
+#   cust=1     -7.3 +/- 6.0 (48), +5.9 +/- 9.0 (24), -0.2 +/- 5.1 (48): flat. Income +10 M€ at the
+#              end, card VP and TR down: the bots buy the newly priced engine cards and don't cash in.
+#   actv=0.6   -4.2 +/- 5.6 (48)
+#   etrade=3.5 +17.2 +/- 11.3 (24), -2.5 +/- 5.8 (48); estep=3 -8.7 +/- 6.4; colw=1.4 +0.4 +/- 7.6
+#   city2+cityv -11.6 +/- 6.3; msp=1 -1.2 +/- 5.4; kp=0.75 -5.8 +/- 5.9; growth=0.12 +5.2 +/- 5.9
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
 # instead of skipping them (production) or guessing flat (VP); see countable.py. Bench knob "cnt".
 # Bench (36 paired games vs the old code): +11.7 +- 8.1 VP, M€ production at gen 10 19 vs 15.
@@ -357,7 +366,7 @@ class State(v1.State):
         """M€-production equivalent of one heat production."""
         if self.temp_left <= 0:
             return 0.15
-        return 0.8 if self.temp_left >= 4 else 0.5
+        return (0.8 if self.temp_left >= 4 else 0.5) * float(knob("hrate", 1.0))
 
     def energy_demand(self):
         """Energy per generation we have real uses for: colony trades plus card actions that spend
@@ -386,7 +395,7 @@ class State(v1.State):
         elif kind == "steel":
             vp = self.stream_vp(lambda k: 1.8 * vp_per_mc(k))
         elif kind == "titanium":
-            vp = self.stream_vp(lambda k: 2.6 * vp_per_mc(k))
+            vp = self.stream_vp(lambda k: float(knob("tiw", 2.6)) * vp_per_mc(k))
         elif kind == "plants":
             # 8 plants -> greenery: 1 VP + TR (if oxygen left) + city adjacency; or just M€-ish if late
             gvp = 1.0 + (1.0 if self.oxy_left > 0 else 0.0) + 0.3
@@ -412,6 +421,14 @@ class State(v1.State):
             # energy that completes a colony trade (3 energy ~ one 8-12 M€ trade) is worth ~2.5x
             # a M€-prod; energy beyond real demand just becomes heat
             per = frac * knob("etrade", 2.5) + (1 - frac) * self.heat_rate()
+            step = float(knob("estep", 0.0))
+            if step and demand >= 3:
+                # A trade needs 3 energy at once: the unit that completes a set of 3 is what
+                # switches a trade on. Template bench: bots at 0-2 energy traded 0.3-0.5 times
+                # a generation, at 3+ 0.8-0.9, and a third were still under 3 in gens 4-6.
+                fleets = max(1, int(self.me.get("fleetSize") or 1))
+                sets = lambda e: min(fleets, max(0, e) // 3)
+                per += step * abs(sets(have + n) - sets(have)) / abs(n)
             vp = self.stream_vp(lambda k: per * vp_per_mc(k))
         else:
             vp = self.stream_vp(vp_per_mc)
@@ -849,6 +866,7 @@ def card_value(name, st, know=1.0, played=False):
     v = behavior_value(bd.get("behavior"), st, know, name)
     vp = bd.get("vp", c.get("victoryPoints"))
     use_cnt = knob("cnt", CNT)
+    use_cust = knob("cust", CUST)
     if isinstance(vp, (int, float)):
         v += st.mc(vp)
     elif isinstance(vp, dict):
@@ -879,6 +897,14 @@ def card_value(name, st, know=1.0, played=False):
                 v += (av - 3.0) * 0.5 * max(0.0, G - 0.5)
         else:
             av = behavior_value(bd.get("action"), st, know) if bd.get("action") else 3.0
+            actv = float(knob("actv", ACTV))
+            if actv:
+                # bd never has an "action" (0 of 201 action cards): the actions live in
+                # actions.json, so every action card was priced at the flat 3.0 - AI Central's
+                # two cards a generation the same as Restricted Area's one for 2 M€.
+                pv = acts.prospect_value(name, st)
+                if pv is not None:
+                    av = max(av, 3.0 + actv * (pv - 3.0))
             # used once per generation for the rest of the game
             per_use = max(1.0, av) * 0.8
             v += per_use * max(0.0, G - 0.5)
@@ -895,8 +921,10 @@ def card_value(name, st, know=1.0, played=False):
     if not is_corp and trg.triggers(name) and not (isinstance(vp, dict) and "resourcesHere" in vp):
         # "When you play a space event, gain 3 M€ and 3 heat": priced from how often we play the tag
         v += trg.own_trigger_value(name, st)
-    elif c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp:
+    elif c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp             and not (use_cust and name in custom.TABLE):
         v += 2.0 * max(0.0, G - 0.5)  # ongoing effect we do not model precisely
+    if use_cust and not is_corp:
+        v += custom.extra(name, st)
     if not is_corp and knob("msp", MSP):
         try:
             from . import milestones
