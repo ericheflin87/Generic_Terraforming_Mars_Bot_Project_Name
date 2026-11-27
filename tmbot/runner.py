@@ -43,6 +43,16 @@ class BrainPreNov6(Brain):
 from . import archive as game_archive
 
 
+def _pkg_brain():
+    """Brain class from another copy of the bot, for benching one version against another:
+    TMBOT_PKG=<folder>:<package>, e.g. a snapshot of C:/tm-bot-live/tmbot renamed tmbot_live."""
+    import importlib, os, sys
+    folder, _, name = os.environ["TMBOT_PKG"].rpartition(":")
+    if folder not in sys.path:
+        sys.path.insert(0, folder)
+    return importlib.import_module(name + ".evaluator").Brain
+
+
 def _journal_state(policy, view):
     """Snapshot logged with each decision so postmortems can check the bot's own estimates."""
     try:
@@ -154,7 +164,10 @@ class SeatRunner(threading.Thread):
         briefing = session.ensure_briefing(view)  # BLOCKING: no move before the briefing is READY
         assert briefing.status == "READY"
         policy = {"v1": BrainV1, "v2old": BrainV2Old, "v2grok": BrainV2Grok, "v2nov1": BrainV2Nov1, "v2olddraft": BrainOldDraft, "v2prenov3": BrainPreNov3,
-              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly, "v2nov3": BrainNov3All, "v2prenov6": BrainPreNov6}.get(self.engine.split("@")[0], Brain)(self.level, briefing, self.rng)
+              "v2buy": BrainNov3BuyOnly, "v2draw": BrainNov3DrawOnly, "v2del": BrainNov3DelOnly, "v2nov3": BrainNov3All, "v2prenov6": BrainPreNov6}.get(self.engine.split("@")[0])
+        if policy is None and self.engine.split("@")[0] == "pkg":
+            policy = _pkg_brain()  # bench only: another checkout's engine (TMBOT_PKG)
+        policy = (policy or Brain)(self.level, briefing, self.rng)
         if "@" in self.engine:  # bench knobs: "v2@growth=0.3;kp=1.2"
             policy.knobs = {k: float(x) for k, x in (kv.split("=") for kv in self.engine.split("@", 1)[1].split(";") if kv)}
         name = view.get("thisPlayer", {}).get("name", "?")

@@ -130,6 +130,28 @@ def _pay_alt_first(cost, opts, me, card):
     return p
 
 
+def _neutral_and_reserve(ctx, party_name):
+    """min(neutral delegates in party_name, our delegates in reserve), or None if unknown."""
+    view = ctx.get("view") or {}
+    t = ((view.get("game") or {}).get("turmoil")) or {}
+    me = (ctx.get("me") or {}).get("color")
+    def count(dels, color):
+        n = 0
+        for d in dels or []:
+            if isinstance(d, dict) and d.get("color") == color:
+                n += int(d.get("number") or 1)
+            elif d == color:
+                n += 1
+        return n
+    party = next((p for p in t.get("parties") or [] if isinstance(p, dict) and p.get("name") == party_name), None)
+    if party is None:
+        return None
+    cap = count(party.get("delegates"), "neutral")
+    if t.get("reserve") is not None and me:
+        cap = min(cap, count(t.get("reserve"), me))
+    return cap
+
+
 def build(node, policy, ctx):
     """Return an InputResponse dict for one PlayerInputModel node."""
     t = node["type"]
@@ -182,6 +204,17 @@ def build(node, policy, ctx):
                 amounts[i] = min(left, subs[i].get("max") or 0)
                 left -= amounts[i]
             return {"type": "and", "responses": [{"type": "amount", "amount": a} for a in amounts]}
+        kinds = [o.get("type") for o in subs]
+        if kinds == ["amount", "party"]:
+            # Collusion (Underworld): send 1-2 of our delegates to replace neutral ones in a party.
+            # The server only accepts as many as that party has neutral delegates (and we have in
+            # reserve). Nov 27 live: Host asked for 2 in parties with 1 and was rejected 16 times.
+            party = build(subs[1], policy, ctx)
+            n = policy.choose_amount(subs[0], ctx)
+            cap = _neutral_and_reserve(ctx, party.get("partyName"))
+            if cap is not None:
+                n = max(subs[0].get("min", 1), min(n, cap))
+            return {"type": "and", "responses": [{"type": "amount", "amount": n}, party]}
         return {"type": "and", "responses": [build(o, policy, ctx) for o in node["options"]]}
     if t == "initialCards":
         return {"type": "initialCards", "responses": [build(o, policy, ctx) for o in node["options"]]}

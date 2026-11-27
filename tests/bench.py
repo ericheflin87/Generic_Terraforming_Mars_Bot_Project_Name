@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tests.localgame import create, eric_preset  # noqa: E402
 from tmbot.runner import Supervisor  # noqa: E402
 
-ENGINE = {"o": "v1", "p": "v2old", "g": "v2grok", "n": "v2nov1", "d": "v2olddraft", "q": "v2prenov3", "u": "v2buy", "w": "v2draw", "x": "v2del", "z": "v2nov3", "r": "v2prenov6"}
+ENGINE = {"k": "pkg", "o": "v1", "p": "v2old", "g": "v2grok", "n": "v2nov1", "d": "v2olddraft", "q": "v2prenov3", "u": "v2buy", "w": "v2draw", "x": "v2del", "z": "v2nov3", "r": "v2prenov6"}
 
 
 def render(m, colors):
@@ -137,7 +137,7 @@ def main(n_games, tags):
         for link, tag in zip(links, rot):
             base, _, kn = tag.partition("@")  # "6@growth=0.3;kp=1.2": current engine with knobs
             eng = ENGINE.get(base[-1], "v2") + ("@" + kn if kn else "")
-            seats.append(sup.add_seat(link, int(base.rstrip("opgbndquwxzr")), seed=gi * 100 + len(seats), engine=eng))
+            seats.append(sup.add_seat(link, int(base.rstrip("opgbndquwxzrk")), seed=gi * 100 + len(seats), engine=eng))
     sup.wait(int(os.environ.get("TM_TIMEOUT", 7200)))
     sup.stopping = True
     by_tag, wins = collections.defaultdict(list), collections.Counter()
