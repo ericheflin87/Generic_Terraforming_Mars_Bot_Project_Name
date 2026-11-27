@@ -193,3 +193,22 @@ def delegate_bonus(st, party_name):
     if st.gens_left > 1.5:
         v += 0.4 * unit_value(st, t.get("coming"))
     return d * v
+
+
+AVG_EVENT_UNIT = 2.0  # M EUR one influence is worth at a typical global event (most pay or spare 1-3)
+
+
+def permanent_influence_value(st):
+    """M EUR-now value of +1 influence for the rest of the game (Event Analysts, Pallas's build bonus):
+    the event resolving this generation, the one coming next, and a typical event every generation
+    after that."""
+    t = st.g.get("turmoil") or {}
+    if not t or getattr(st, "final_round", False):
+        return 0.0
+    G = max(0.0, st.gens_left - 0.5)
+    v = 0.9 * unit_value(st, t.get("current"))
+    if G > 1:
+        v += 0.8 * unit_value(st, t.get("coming"))
+    if G > 2:
+        v += 0.8 * AVG_EVENT_UNIT * (G - 2)
+    return v

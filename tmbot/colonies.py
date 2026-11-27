@@ -150,7 +150,8 @@ def benefit_value(st, kind, qty, resource=None, colony=None, for_build=False):
         have = max([int(p.get(res, 0) or 0) for p in st.opps] or [0])
         return min(qty, have) * stock_unit(st, res) * 1.2  # theirs lost too
     if name == "GAIN_INFLUENCE":
-        return 4.0 if st.g.get("turmoil") else 0.0
+        from . import globalevents
+        return qty * globalevents.permanent_influence_value(st)
     if name == "PLACE_DELEGATES":
         return qty * max(0.0, ev._delegate_action_value(st, True)) if st.g.get("turmoil") else 0.0
     if name == "GIVE_MC_PER_DELEGATE":
@@ -274,17 +275,46 @@ def fee_unit_cost(st, kind, n):
     return n * stock_unit(st, kind)
 
 
+DENY_WEIGHT = 0.25   # share of an opponent's would-be trade we count as ours when we reset the track
+WAIT_DISCOUNT = 0.8  # a step-higher trade next generation, discounted for delay and someone else taking it
+
+
+def trade_timing(st, model):
+    """Tile-ranking adjustment for trading here now (not part of the trade's own value):
+    + denial: our trade resets the marker, taking the high payout away from opponents' fleets;
+    - waiting: the marker climbs a step each generation, so a low tile may pay more next time."""
+    name = model.get("name")
+    if not data().get(name):
+        return 0.0
+    pos = int(model.get("trackPosition", 1))
+    floor = len(model.get("colonies") or [])
+    adj = 0.0
+    rivals = [p for p in st.players if p.get("color") != st.my_color]
+    if rivals and pos > floor:
+        drop = trade_gain(st, model, False, pos) - trade_gain(st, model, False, floor)
+        open_fleets = sum(max(0, int(p.get("fleetSize") or 1) - int(p.get("tradesThisGeneration") or 0))
+                          for p in rivals)
+        tiles = max(1, len(tradeable(st)))
+        adj += DENY_WEIGHT * max(0.0, drop) * min(1.0, open_fleets / tiles)
+    if st.gens_left > 1.5 and pos < MAX_TRACK:
+        later = trade_gain(st, model, False, pos + 1) * WAIT_DISCOUNT - trade_gain(st, model, False, pos)
+        adj -= max(0.0, later) * 0.5  # only half: we still trade somewhere else now
+    return adj
+
+
 def best_trade(st, models=None):
-    """(net value, colony name) of the best trade available now; net = gain - cheapest fee."""
+    """(net value, colony name) of the best trade available now; net = gain - cheapest fee.
+    Tiles are ranked with trade_timing; the returned net is the trade's own value."""
     fees = fee_options(st)
     if not fees:
         return (-99.0, None)
     fee = min(f for f, _ in fees)
-    best = (-99.0, None)
+    best, best_rank = (-99.0, None), -1e9
     for m in (models if models is not None else tradeable(st)):
         v = trade_gain(st, m) - fee
-        if v > best[0]:
-            best = (v, m.get("name"))
+        r = v + trade_timing(st, m)
+        if r > best_rank:
+            best, best_rank = (v, m.get("name")), r
     return best
 
 
@@ -381,7 +411,7 @@ def choose_colony(st, names, title):
         if "trade income" in t:
             return trade_gain(st, m, include_bonuses=False)
         if "trade" in t:
-            return trade_gain(st, m)
+            return trade_gain(st, m) + trade_timing(st, m)
         if "remove" in t:
             # take a tile off the board: the one that helps us least / opponents most
             mine = (m.get("colonies") or []).count(st.my_color)

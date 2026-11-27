@@ -351,7 +351,48 @@ class State(v1.State):
 
     def tr_value(self):
         """TR: 1 VP + 1 M€ per remaining production phase, minus Reds tax."""
-        return self.mc(1.0) + self.mc(self.stream_vp(vp_per_mc)) - self.tr_tax
+        return self.mc(1.0) + self.mc(self.stream_vp(vp_per_mc)) - self.tr_tax + self.tr_race_value()
+
+    def tr_race_value(self):
+        """What one more TR adds toward TR-scored milestones and awards: Terraformer (35 TR, 26 with
+        Turmoil; 5 VP for 8 M€) and Benefactor (highest TR; 5 VP / 2 VP). TR was priced as 1 VP plus
+        income only, so cheap TR such as Bribed Committee (-2 VP, +2 TR) never looked better than fair."""
+        cached = getattr(self, "_tr_race", None)
+        if cached is not None:
+            return cached
+        v = 0.0
+        g, me = self.g, self.me
+        my_tr = me.get("terraformRating") or 20
+        opp_tr = [o.get("terraformRating") or 20 for o in self.opps] or [my_tr]
+        top_opp = max(opp_tr)
+        if self.gens_left > 1.05:
+            ms = g.get("milestones") or []
+            claimed = sum(1 for m in ms if m.get("playerName") or m.get("color"))
+            for m in ms:
+                if m.get("name") != "Terraformer" or m.get("playerName") or m.get("color") or claimed >= 3:
+                    continue
+                thr = 26 if g.get("turmoil") else 35
+                need = thr - my_tr
+                if need > 0:
+                    # each step is a share of the claim; worth less when an opponent is closer
+                    race = 1.0 if my_tr >= top_opp else max(0.25, 1.0 - 0.25 * (top_opp - my_tr))
+                    v += race * max(0.0, self.mc(5.0) - 8.0) / max(need, 1) * min(1.0, 4.0 / need)
+        aw = g.get("awards") or []
+        funded = sum(1 for a in aw if a.get("playerName") or a.get("color"))
+        for a in aw:
+            if a.get("name") != "Benefactor":
+                continue
+            is_funded = bool(a.get("playerName") or a.get("color"))
+            if not is_funded and funded >= 3:
+                continue
+            gap = top_opp - my_tr  # >0: behind
+            if gap >= 4 or gap <= -4:  # out of reach, or a lead that one step no longer changes
+                continue
+            p = 1.0 if is_funded else 0.4  # an open award may never be funded
+            # a step closes the gap to first (5 VP) or widens our lead
+            v += p * self.mc(5.0) * (0.35 if gap >= 0 else 0.2) / (1 + max(0, gap))
+        self._tr_race = v
+        return v
 
     def global_value(self, param):
         left = {"temperature": self.temp_left, "oxygen": self.oxy_left, "oceans": self.ocean_left,
@@ -360,6 +401,13 @@ class State(v1.State):
             return 0.0
         # trx: bench knob that makes a seat push the global parameters harder (a faster table)
         v = self.tr_value() * knob("trx", 1.0) + self.end_bias
+        if param == "venus":
+            # the step reaching 8% draws a card, the one reaching 16% gives an extra TR
+            nxt = int(self.g.get("venusScaleLevel") or 0) + 2
+            if nxt == 8:
+                v += card_draw_value(self)
+            elif nxt == 16:
+                v += self.tr_value()
         return v
 
     def heat_rate(self):
@@ -455,6 +503,28 @@ def behavior_value(b, st, know=1.0, name=None):
     if _fin(st):
         return fin_behavior_value(b, st, name) * know
     v = 0.0
+    if isinstance(b.get("underworld"), dict):
+        # corruption (-1 VP each at the end), excavations and identifications
+        from . import underworld as uw
+        v += uw.behavior_value(b["underworld"], st)
+    tb = b.get("turmoil")
+    if isinstance(tb, dict) and st.g.get("turmoil"):
+        # "+1 influence" for the rest of the game, and delegates the card sends (High Circles)
+        from . import globalevents
+        if tb.get("influenceBonus"):
+            v += float(tb["influenceBonus"]) * globalevents.permanent_influence_value(st)
+        sd = tb.get("sendDelegates")
+        if isinstance(sd, dict):
+            # each delegate after the first lands where it matters less; capped like a lobby delegate
+            d1 = min(10.0, max(0.0, _delegate_action_value(st, True)))
+            c = sd.get("count") or 1
+            if not isinstance(c, (int, float)):
+                try:
+                    c = _resolve(c, st, name) or 1  # countable count (e.g. per party leader)
+                except Exception:
+                    c = 1
+            n_d = float(c) if isinstance(c, (int, float)) else 1.0
+            v += d1 + 0.6 * d1 * max(0.0, n_d - 1)
     for k, n in (b.get("production") or {}).items():
         n = _resolve(n, st, name)
         if n:
@@ -811,7 +881,12 @@ def moon_value(mo, st):
         if k in _MOON_TILE_RATE:
             if moon_rate_left(st, _MOON_TILE_RATE[k]) > 0:
                 v += step
-            v += st.mc(1.0 if k == "roadTile" else 0.8) + 1.5  # tile VP + placement bonus
+            from . import moon as moon_mod
+            spot = moon_mod.best_spot(st, {"roadTile": "road", "mineTile": "mine", "habitatTile": "habitat"}[k])
+            if spot is None:
+                v += st.mc(1.0 if k == "roadTile" else 0.8) + 1.5  # tile VP + placement bonus (no board seen)
+            else:
+                v += (st.mc(1.0) if k == "roadTile" else 0.0) + max(0.0, spot)  # road VP + best open spot
         elif k in ("habitatRate", "miningRate", "logisticRate") and isinstance(n, (int, float)):
             v += min(n, moon_rate_left(st, k)) * step
         elif k == "tile":
@@ -940,6 +1015,7 @@ def card_value(name, st, know=1.0, played=False):
         if knob("hsyn", HSYN) and getattr(st, "view", None):
             # ...and from cards in hand that will count it when played (a space tag before Satellites)
             v += cnt.hand_synergy(name, st, st.prod_value)
+        v += cnt.wild_flex(name, st)
     sm = bd.get("startingMegaCredits") or c.get("startingMegaCredits")
     if sm:
         v += sm
@@ -974,6 +1050,7 @@ _SP_COSTS = {
     "Power Plant": 11, "Asteroid": 14, "Aquifer": 18, "Greenery": 23, "City": 25,
     "Air Scrapping": 15, "Build Colony": 17, "Buffer Gas": 16,
     "Lunar Habitat": 22, "Lunar Mine": 20, "Road Infrastructure": 18,
+    "Excavate": 7,  # Underworld SP (steel can pay)
 }
 
 
@@ -1311,7 +1388,54 @@ def _party_place_value(st, party_name):
             ev_bonus = globalevents.delegate_bonus(st, party_name)
         except Exception:
             ev_bonus = 0.0
-    return max(-2.0, fit + swing) + ev_bonus
+    return max(-2.0, fit + swing) + ev_bonus + _party_power_extras(st, party_name, becomes_leader)
+
+
+def _ruling_bonus(st, party_name, p=None):
+    """One-time bonus everyone gets when party_name takes power (rules/turmoil.md), for player p."""
+    p = p or st.me
+    tags = p.get("tags") or {}
+    if party_name == "Mars First":
+        return float(tags.get("building") or 0)
+    if party_name == "Scientists":
+        return float(tags.get("science") or 0)
+    if party_name == "Unity":
+        return float((tags.get("venus") or 0) + (tags.get("earth") or 0) + (tags.get("jovian") or 0))
+    if party_name == "Greens":
+        return float((tags.get("plant") or 0) + (tags.get("microbe") or 0) + (tags.get("animal") or 0))
+    if party_name == "Kelvinists":
+        return float(p.get("heatProduction") or 0)
+    if party_name == "Reds":
+        my_tr = p.get("terraformRating") or 20
+        low = min([(p.get("terraformRating") or 20) for p in st.players] or [my_tr])
+        return st.tr_value() if my_tr <= low else 0.0
+    return 0.0
+
+
+def _party_power_extras(st, party_name, becomes_leader):
+    """What the old placement value left out: the ruling bonus when our delegate makes this party
+    dominant (it rules next generation; everyone gets the bonus, so only our edge counts), and the
+    end-game VP for each party we lead (1 VP each, plus 1 for the chairman)."""
+    turmoil = st.g.get("turmoil") or {}
+    v = 0.0
+    try:
+        from . import globalevents
+        parties = globalevents._parties(st)
+        size = {n: sum(p["counts"].values()) for n, p in parties.items()}
+        dom = turmoil.get("dominant")
+        if party_name in size and party_name != dom and size[party_name] + 1 > size.get(dom, 0):
+            mine = _ruling_bonus(st, party_name)
+            if party_name != "Reds" and st.opps:
+                # everyone gets it: only our edge over the average opponent counts
+                mine -= sum(_ruling_bonus(st, party_name, o) for o in st.opps) / len(st.opps)
+            v += 0.5 * mine
+    except Exception:
+        pass
+    if becomes_leader and not getattr(st, "final_round", False):
+        # 1 VP per party led at game end; leads made late are more likely to last
+        keep = 0.7 if st.gens_left <= 2 else (0.45 if st.gens_left <= 4 else 0.25)
+        v += keep * st.mc(1.0)
+    return v
 
 
 def _delegate_finishes_lobbyist(st):
@@ -1711,7 +1835,10 @@ class Brain(v1.Brain):
         if self.level >= 4 and mine_now + 0.01 < top_now:
             return -10  # currently trailing
         # Require a comfortable projected margin (not a coin-flip lead)
-        margin_need = 2.0 + (1.5 if self.st.gens_left >= 5 else 0.0) + (1.0 if self.st.np >= 4 else 0.0)
+        # Was 2.0 (+1.5 long game, +1 at 4p): with p1 already gating on confidence, a 3-step margin
+        # kept the bots off Lunar Magnate in two games running while they led it 12-9 and 10-8
+        # with nobody else close (seb4d2a9bcac3, sdb433d281eca).
+        margin_need = 1.0 + (1.0 if self.st.gens_left >= 5 else 0.0) + (0.5 if self.st.np >= 4 else 0.0)
         if self.level >= 4 and mine_proj < top_proj + margin_need:
             return -10
         exp = 5 * p1 + (2 * p2 if self.st.np > 2 else 0.0)
@@ -1853,6 +1980,12 @@ class Brain(v1.Brain):
             if st.gens_left <= 3 and cash >= 18:
                 playable_pen += 3.0
             return self._with_eric(o, -lost - playable_pen)
+        if "fund an award" in t and self.level >= 4 and "award" not in self.forgot:
+            # An award we'd profitably fund can be gone next turn (last slot): rank it above the
+            # trade-first boost (400+net). sdb433d281eca gen 13: CUm_mHORE scored Lunar Magnate at
+            # +43, traded first, and GRITH took the last slot before its next action.
+            v = self.award_value(o, ctx)
+            return 500.0 + v if v > 0 else v
         if "milestone" in t:
             if "milestone" in self.forgot:
                 return -5
@@ -1862,6 +1995,17 @@ class Brain(v1.Brain):
                 # because card plays scored 95-347 against the milestone's 45.)
                 return 1000.0
             return self._with_eric(o, self.milestone_value(o))
+        if t.startswith("pay 10 m") and ("draw 3" in t or "energy and heat" in t):
+            # Turmoil ruling-party actions, once per generation: Scientists (draw 3 cards) and
+            # Kelvinists (+1 energy and +1 heat production). Taken 5 of 71 times when scored generically.
+            cost = 10.0 * st.money_weight()
+            if (st.me.get("megacredits") or 0) < 10:
+                return -50.0
+            if "draw 3" in t:
+                gain = 3 * card_draw_value(st)
+            else:
+                gain = st.prod_value("energy", 1) + st.prod_value("heat", 1)
+            return self._with_eric(o, gain - cost)
         m = _FEE_RE.match(t.strip())
         if m:
             # "Pay trade fee" sub-choice: the cheapest way to pay (a card's action used up costs a bit)
@@ -2909,6 +3053,15 @@ class Brain(v1.Brain):
         sp = self.st.spaces
         me = self.st.my_color
         vals = []
+        from . import moon as moon_mod
+        if "excavat" in t or "identify" in t:
+            from . import underworld as uw
+            f = uw.space_value if "excavat" in t else uw.identify_space_value
+            return node["spaces"][self.pick([f(self.st, sid) for sid in node["spaces"]])]
+        msp = moon_mod.spaces(self.st)
+        if msp and node.get("spaces") and all(sid in msp for sid in node["spaces"]):
+            kind = moon_mod.kind_from_title(t)
+            return node["spaces"][self.pick([moon_mod.space_value(self.st, sid, kind) for sid in node["spaces"]])]
         city2 = knob("city2", CITY2) and ("city" in t or "greenery" in t or "forest" in t)
         if city2:
             return node["spaces"][self.pick([self._space_value2(sid, "city" in t) for sid in node["spaces"]])]
@@ -2956,6 +3109,17 @@ class Brain(v1.Brain):
             param, left = "oceans", st.ocean_left
         elif "venus" in title_lower:
             param, left = "venus", st.venus_left
+        elif any(k in title_lower for k in ("moon", "habitat", "mining", "mine", "logistic", "road")):
+            # WGT can raise a Moon rate (an unowned tile): no TR for anyone, it only moves the end
+            # when the Moon must be completed. Was a flat half TR, so it outranked the Mars tracks.
+            if getattr(st, "moon_left", 0) <= 0:
+                return -5.0
+            if not moon_req:
+                return -3.0
+            v = st.end_bias + 1.0
+            if st.moon_left >= max(st.temp_left, st.oxy_left, st.ocean_left, 1):
+                v += 3.0  # the Moon is what holds up the end
+            return v
         else:
             return st.tr_value() * 0.5
         if left <= 0:
