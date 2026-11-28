@@ -120,7 +120,7 @@ TGT = 1  # attacks: aim at the projected winner, price the damage that lands, st
 HOLD = 0
 HOLD_BAR = 6.0
 LATEBUY = 0
-MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
+MSP = 0  # weight on milestone planning (milestones.py): cards and tiles priced by the race they move us in; msp=1 benched -18.3 Nov 28
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
 SPICK = 0  # the pick inside the SP menu gets the same early adjustments as the menu (Nov 28, geff82f618b4e); bench knob
@@ -1063,7 +1063,7 @@ def card_value(name, st, know=1.0, played=False):
     if not is_corp and knob("msp", MSP):
         try:
             from . import milestones
-            v += milestones.progress_value(st, name)
+            v += float(knob("msp", MSP)) * milestones.progress_value(st, name)
         except Exception:
             pass
     if not is_corp:
@@ -2343,7 +2343,7 @@ class Brain(v1.Brain):
             v = behavior_value(eff, st) - cost * mw
             if knob("msp", MSP):
                 from . import milestones
-                v += milestones.progress_value(st, None, eff)
+                v += float(knob("msp", MSP)) * milestones.progress_value(st, None, eff)
             if _fin(st):
                 if "Sell" not in key and cost <= (me.get("megacredits", 0) or 0):
                     best = max(best, v)
@@ -2471,7 +2471,7 @@ class Brain(v1.Brain):
             v = behavior_value(eff, self.st) if eff else 1.0
             if eff and knob("msp", MSP):
                 from . import milestones
-                v += milestones.progress_value(self.st, None, eff)
+                v += float(knob("msp", MSP)) * milestones.progress_value(self.st, None, eff)
             if knob("spick", SPICK) and not _fin(self.st):
                 v += sp_early_adjust(name, self.st)  # geff82f618b4e: the menu had it, this pick didn't
             low = name.lower()
