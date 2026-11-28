@@ -6,6 +6,57 @@ The archives show what was played and when, but not your hands, cash or the exac
 
 ---
 
+## Game gee17645ef792 (baiz.org): 4 players, 12 gens. 1 [AI+] 111, 3 [AI+] 108, 2 [AI+] 89, Girth 61
+
+No humans. Our bot Girth (Point Luna, Double Down, UNMI Contractor) played three of baiz.org's self-play-trained Rust bots on Tharsis, with Corporate Era, Promo, Venus, Colonies, Prelude, Prelude 2, Turmoil and draft. It was our first loss to another engine, and it lost by 50.
+
+### VP and M€ production by generation
+
+| Gen | Girth VP / prod | 1 [AI+] | 2 [AI+] | 3 [AI+] |
+|---|---|---|---|---|
+| 1 | 30 / 0 | 19 / 0 | 19 / 0 | 22 / 0 |
+| 4 | 28 / 1 | 17 / 6 | 19 / 7 | 26 / 5 |
+| 6 | 32 / 3 | 34 / 13 | 19 / 12 | 29 / 7 |
+| 7 | 40 / 3 | 40 / 19 | 28 / 15 | 39 / 7 |
+| 9 | 43 / 16 | 66 / 29 | 41 / 25 | 58 / 13 |
+| 11 | 56 / 22 | 95 / 40 | 63 / 35 | 79 / 14 |
+| 12 | 61 / 23 | 111 / 46 | 89 / 43 | 108 / 29 |
+
+Girth led for five generations: it took Terraformer in gen 1, which accounts for the early 30 VP. Its TR then fell from 25 to 19 by gen 7, and its income stayed at 1–3 M€ until gen 8.
+
+### Where Girth lost it
+
+- **Weak action cards instead of income, gens 1–5.** It played Cloud Tourism, Psychrophiles, Regolith Eaters, Physics Complex, Security Fleet, Space Station, Bio Printing Facility and Phobos Space Haven. Then it spent most of each generation adding one floater or microbe at a time. These are the actions the actdn knob reprices (they were valued at a flat 3 M€ a use). In the same gens the AIs played cards that pay back: Space Elevator, Development Center, Medical Lab, Meat Industry, Corporate Stronghold, Supermarkets, AI Central.
+- **Colonies.**
+
+  | | Girth | 1 [AI+] | 2 [AI+] | 3 [AI+] |
+  |---|---|---|---|---|
+  | Colonies built | 1 | 5 | 3 | 4 |
+  | Trades | 4 | 9 | 9 | 13 |
+
+  - The AIs' highest-valued move in gen 1 was often the Build Colony standard project (+6 to +13 in their rollouts), ahead of Power Plant and every card.
+  - Our bot scored the standard-project menu between -5 and +3 in gens 1–2 and never built one.
+  - Trades were offered from gen 3, but with no energy each would have cost 9 M€, so the bot priced them at about +1. The AIs had energy and titanium to trade with from gen 2.
+- **Delegates were about even** (17 vs 16–22). Turmoil wasn't where the game was lost.
+- **Card buying was even too** (20 vs 15–20). The difference was what got played, not how many were bought.
+
+### What their AI showed (aiDecision values in the public log)
+
+- 739 logged decisions: 493 actions, 99 drafts, 81 other, 33 research, 30 space, 3 opening.
+  - Only actions, openings and colony choices carry values; drafts and research are logged with no values.
+  - Each value comes from 40–64 rollouts for actions and about 3 for openings, so treat them as noisy.
+- Openings: they weighed whole corp + prelude + card packages. Their picks were Septem Tribus + Dome Farming + Orbital Construction Yard, and Recyclon + Old Mining Colony + Experimental Forest: income plus a colony.
+- Of 178 trade offers, they took 31. They traded in nearly every generation they had a fleet free and a cheap fee, and almost never paid 9 M€ to trade.
+- Endgame: they sold 10–16 cards in the last generation and kept building income into gen 12.
+
+### Lessons for the bot
+
+1. Turn on actdn if the third bench holds. This game is its exact failure case.
+2. Price the Build Colony standard project higher early in Colonies games. Their AI ranks it first in gen 1, and ours never builds one. This is a candidate knob for the next bench.
+3. Value energy production early when trade fleets are free: it turns a 9 M€ trade into a 3-energy one.
+
+---
+
 ## Game s8b15e9776bbb: 3 players, 16 gens. Eric 247, Gary 118, Schlit 82
 
 ### Eric
