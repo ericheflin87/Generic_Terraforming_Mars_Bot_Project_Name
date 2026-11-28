@@ -1559,6 +1559,97 @@ Kuiper Cooperative + PhoboLog (Merger), Oscar, Power Generation. 103 plays.
 
 ---
 
+## Game s2ade4eb8c2d5: 4 players, 14 gens. Eric 258, Host McHostface 111, Helper 72, CuM Whore 68
+
+You against three bots on 8e47a2d. gev, tradefloor and tgt were live, and the Collusion fix went in during gen 13 after Host got stuck. Amazonis, with Turmoil, Moon, Venus, Colonies and Underworld. Nobody traded all game.
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eric | 19 | 20 | 20 | 26 | 27 | 37 | 42 | 49 | 67 | 81 | 124 | 143 | 194 | 258 |
+| Host | 20 | 19 | 22 | 20 | 21 | 27 | 31 | 34 | 40 | 44 | 59 | 81 | 94 | 111 |
+| Helper | 25 | 25 | 25 | 24 | 23 | 24 | 26 | 25 | 27 | 31 | 40 | 48 | 63 | 72 |
+| CuM | 22 | 21 | 20 | 19 | 19 | 19 | 19 | 25 | 30 | 33 | 40 | 47 | 57 | 68 |
+| M€ prod Eric | 0 | 2 | 4 | 6 | 11 | 10 | 10 | 13 | 23 | 35 | 57 | 65 | 78 | 101 |
+| M€ prod Host | 0 | 6 | 6 | 7 | 13 | 18 | 18 | 18 | 19 | 19 | 20 | 22 | 23 | 24 |
+| M€ prod Helper | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 6 | 6 | 8 | 8 | 8 | 12 |
+| M€ prod CuM | 0 | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 8 | 12 | 12 | 12 | 11 | 12 |
+
+(VP at the end of each generation; M€ production at the start of it. Final M€ production: Eric 133, Host 26, Helper 13, CuM 12.)
+
+A 147-point margin over second place. At the start of gen 6, Host had more income than you (18 against 10), and the game was even on VP until gen 5. From gen 8 your income went 13 → 23 → 35 → 57 → 101, while Host's never moved past 24. You scored 191 of your 258 points in the last six generations.
+
+| VP from | Eric | Host | Helper | CuM |
+|---|---|---|---|---|
+| TR | 48 | 50 | 28 | 40 |
+| Milestones | 10 | 5 | 0 | 0 |
+| Awards | 10 | 7 | 2 | 2 |
+| Greenery | 17 | 16 | 4 | 5 |
+| City | 48 | 11 | 3 | 8 |
+| Moon tiles | 15 | 8 | 3 | 0 |
+| Cards | 110 | 14 | 32 | 13 |
+| Played / bought / sold | 139 / 34 / 21 | 60 / 33 / 12 | 38 / 22 / 26 | 32 / 25 / 17 |
+| Chairman | 6 times | 2 | 2 | 3 |
+| Card actions in gen 14 | 39 | 18 | 9 | 7 |
+
+### Eric
+
+Factorum + Tycho Magnetics (Merger), Faraday, Main Belt Asteroids. 139 plays from only 34 bought cards: Factorum, Martian Media Center, Excavate rewards, Research & Development Hub, Olympus Conference and Inventors' Guild drew the rest.
+
+**What went right**
+
+- **Card draw instead of card buying.** You bought 34 cards (2–4 a generation) but played 139. Everything past the first eight generations came from draw engines. In gen 13 alone you played 39 cards.
+- **Underworld as income.** You used Excavate from gen 3 and claimed steel, plant production, cards and TR from the tokens. The two Corruption rewards fed Racketeering, Undermoon Drug Lords and Cartel-style crime cards that the bots never touched.
+- **Two milestones, by gen 6.** Lobbyist in gen 4 (with three Unity actions the same turn) and Sponsor in gen 6. Host took Terran in gen 6.
+- **Awards, funded at the right time.** Physicist and Constructor in gen 11, when nobody could catch you. 10 VP.
+- **Cities: 48 VP, 16 cities.** Noctis City in gen 7, Field-Capped City in gen 9, then Immigrant City, Underground City, Lava Tube Settlement and Capital. In gen 14 there were 7 City SPs and Thorium Rush, followed by greeneries in the gaps.
+- **110 VP from cards**, eight times the bots' average. Penguins, Saturn Surfing, Livestock, Sub-zero Salt Fish, Regolith Eaters, Floyd Continuum and Martian Zoo all came down in gens 10–13 and were used every generation after.
+
+**What cost you points**
+
+1. **A slow first seven generations again.** M€ production was 4 at gen 3 and 10 at gen 7, below Host's 18. Gens 2–4 went to Martian Media Center, Tunneling Subcontractor, Labor Trafficking, Mining Rights, Medical Lab and a Pallas colony. Those were good engine pieces, but the income only arrived from gen 9 (Hospitals, Titanium Market Monopolists, Cartel, Research Colony). Against a table that keeps building, 10 at gen 7 is too low.
+2. **21 cards sold, 14 of them in gen 14.** That's the cost of drawing so much. It was harmless here.
+3. **Host took Terran in gen 6.** You had Earth tags from Martian Media Center, Earth Catapult and Pride of the Earth Arkship. That slot was close.
+
+**Generation by generation**
+
+| Gen | M€ prod | Bought | Played | What happened |
+|---|---|---|---|---|
+| 1 | 0 | – | 5 | Factorum + Tycho Magnetics (Merger), Faraday, Main Belt Asteroids. Colony SP on Luna |
+| 2 | 2 | 1 | 4 | Martian Media Center, Tunneling Subcontractor, Labor Trafficking, Tardigrades. Corruption claimed. Collusion |
+| 3 | 4 | 2 | 3 | Mining Rights, Medical Lab, Mercurian Alloys. First Excavate (steel production) |
+| 4 | 6 | 2 | 1 | Colony on Pallas. **Lobbyist claimed** after three Unity actions. Immigration Shuttles |
+| 5 | 11 | 2 | 3 | Carbon Nanosystems, Mining Colony (Europa), Great Escarpment Consortium |
+| 6 | 10 | 3 | 4 | Lunar Mine SP, SF Memorial, Methane From Titan, Hired Raiders, GMO Contract. **Sponsor claimed** |
+| 7 | 10 | 1 | 4 | Earth Catapult, WG Project, Great Aquifer (2 oceans), Noctis City |
+| 8 | 13 | 3 | 7 | Sky Docks, Hypersensitive Silicon Chip Factory, Space Hotels, Orbital Cleanup, Subterranean Sea, Voltaic Metallurgy. Colony on Enceladus |
+| 9 | 23 | 2 | 15 | First greenery. Cutting Edge Technology, R&D Hub, Pride of the Earth Arkship, Cartel, Research Colony, Hospitals, Field-Capped City, Stanford Torus and 7 more |
+| 10 | 35 | 3 | 11 | Immigrant City, Titanium Market Monopolists, Toll Station, Penguins, Red Ships. 2 Aquifer SPs, colony on Pluto |
+| 11 | 57 | 3 | 12 | Underground City, Lava Tube Settlement. **Physicist and Constructor funded**. Extractor Balloons, Neutrinograph, Mining Area. 4 greeneries |
+| 12 | 65 | 4 | 15 | Lunar Industry Complex, Star Vegas, 2 Lunar Habitat SPs, colony on Ganymede. Sold 6 |
+| 13 | 78 | 4 | 39 | Capital, Ecological Zone, Restricted Area, Io Sulphur Research, Saturn Surfing, Livestock, Martian Zoo, Regolith Eaters and 31 more. 31 card actions |
+| 14 | 101 | 3 | 16 | **Thorium Rush plus 7 City SPs**, 3 Greenery SPs, 7 plant greeneries, Lunar Habitat, Luna Mining Hub. Sold 14. 39 card actions |
+
+### The bots this game
+
+- **Host built income early, then stopped.** It had 18 M€ production at gen 6, ahead of you, and took Terran in gen 6. From gen 7 it played Venus Allies (30 M€), Venus Soils, Dirigibles, Nitrophilic Moss, Vermin and other action and Venus cards. Its income went 18 → 24 over the last eight generations, and it scored 14 VP from cards. Its 17–19 card actions per generation from gen 11 were mostly resource-adding with little VP behind them.
+- **Helper spent gen 1 on three Power Plant SPs** (33 M€ with Philares). Its M€ production was 0–1 for the first eight generations. Then it sold 26 cards, more than the 22 it bought, which is the clearest case yet of buying cards it could not play.
+- **CuM starved.** With Luna Trade Federation, its M€ production sat at 5 from gen 3 to gen 8. It played 0–3 cards a generation through gen 11, while it kept Psychrophiles and Search for Life Underground ticking. Its VP was flat at 19 for gens 4–7.
+- **Nobody traded.** The colonies were Luna, Ganymede, Europa, Pallas, Pluto and Enceladus. Tradefloor (no trades that pay nothing) was live, so either no trade cleared the floor or the fleet was never worth the energy. It needs checking in the journal before it's called a fix or a miss.
+- **Global events still cost them.** Host lost 29 resource units to events, CuM 22 and Helper 20, against your 9. Solarnet Shutdown took 12 M€ each from Host and CuM, and Dust Storm took 8 M€ and 9 heat from Helper. gev values influence, but a delegate never paid for itself in those spots.
+- **Host got stuck in gen 13** on a Collusion prompt that asked for 2 delegates in a party with 1 neutral. The fix (849c091) went live, and it played out the game.
+- **Cities came late again.** Host and Helper placed their only City SPs in gen 14. Host scored 11 city VP, against your 48.
+
+**What the bots should take from this game, in order**
+
+1. **Keep building income after gen 6.** Host had the best start at the table and threw it away on actions that don't pay. The fin/time-value code prices money in the last generation only, so it should also stop overpaying for action cards with gens 7–10 left.
+2. **Draw, don't buy.** Factorum, R&D Hub, Inventors' Guild, Olympus Conference and Excavate card rewards fed 105 plays. The bots buy 2–3 cards a generation and sell a third of them.
+3. **No standard-project energy in gen 1** (Helper's three Power Plants). That's 33 M€ in the generation where money is worth the most.
+4. **Use Underworld.** Excavate gave you steel, plant production, cards and TR. Host claimed tokens too, but the other two bots barely used it.
+5. **Cities from gens 7–10, not 14.** This is the same lesson as s4647908fc9f7.
+6. **Check why nobody traded** before trusting tradefloor at 4 players.
+
+---
+
 ## Your early game, recent games
 
 | Game | M€ prod at gen 3 | at gen 5 | at gen 7 | Cards played gens 2–3 | Margin |
@@ -1574,6 +1665,7 @@ Kuiper Cooperative + PhoboLog (Merger), Oscar, Power Generation. 103 plays.
 | s2c191d8ea760 | 3 | 9 | 9 | 4 | 66 |
 | s6de8b1304e35 | 5 | 20 | 25 | 5 | 70 |
 | s4647908fc9f7 | 5 | 11 | 15 | 5 | 150 |
+| s2ade4eb8c2d5 | 4 | 11 | 10 | 7 | 147 |
 
 In s6e6f70dc063a, Tharsis cities plus Immigrant City gave you +2 M€ production per city from gen 3. In the four games since, your corporations gave little or no income. You played what you had (slow engines, energy, colonies), and the bots kept pace until gen 8–9. You still won all four, but by 51, 29, 96 and 76 instead of 203. In s6cb15d9bec99 you went for plain income cards in gens 2–4 and had 22 M€ production at gen 5, your best start since s6e6f70dc063a. s6de8b1304e35 was close behind: 20 at gen 5 from Acquired Company and Interplanetary Trade in gen 4.
 
@@ -1583,9 +1675,9 @@ s4647908fc9f7 was a slow one again (5, 11, 15): Kuiper Cooperative and PhoboLog 
 
 ---
 
-## How Eric plays: 17 recorded games
+## How Eric plays: 18 recorded games
 
-You won all 17, by 28 to 203 points. The same strengths and the same leak show up in every game.
+You won all 18, by 28 to 203 points. The same strengths and the same leak show up in every game.
 
 | Game | Players, gens | You | 2nd | Milestone VP | Award VP | M€ prod at end | Played / bought / sold | Trades (first) | First greenery |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1606,6 +1698,7 @@ You won all 17, by 28 to 203 points. The same strengths and the same leak show u
 | s2c191d8ea760 | 3p, 15 | 219 | 153 | 15 (V. Electrician, V. Spacefarer, Economizer) | 10 | 86 | 103 / 39 / 37 | 26 (gen 2) | gen 9 |
 | s6de8b1304e35 | 3p, 15 | 218 | 148 | 5 (Specialist) | 9 | 88 | 93 / 51 / 5 | 20 (gen 5) | gen 10 |
 | s4647908fc9f7 | 3p, 17 | 297 | 147 | 15 (Terran, Hoverlord, Sponsor) | 15 | 80 | 103 / 60 / 12 | 20 (gen 2) | gen 11 |
+| s2ade4eb8c2d5 | 4p, 14 | 258 | 111 | 10 (Lobbyist, Sponsor) | 10 | 133 | 139 / 34 / 21 | 0 | gen 9 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
