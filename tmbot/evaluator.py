@@ -28,6 +28,7 @@ from . import eric_style as eric
 from . import actions as acts
 from . import tierlist as tier
 from . import colonies as col
+from . import custom
 from . import triggers as trg
 from . import awards as awd
 from . import countable as cnt
@@ -39,6 +40,9 @@ import os as _os
 ABL = set(_os.environ.get("TMBOT_ABL", "").split(","))  # tuning only: ablate parts back to v1
 KB = float(_os.environ.get("TMBOT_KB", 2.0))   # end-timing bias strength
 KP = float(_os.environ.get("TMBOT_KP", 1.0))   # production weight (1.0 = calibrated rollout, no extra push)
+# Nov 16, knob kp=1.4: +3.9 +/- 4.9 (72 games, old bench setup) and +0.2 +/- 5.4 (72 games, Eric's
+# template). On the template it raised M€ production (21 vs 16 at gen 10, 65 vs 55 at the end) and
+# the score did not move: the bots do not turn extra late income into points. Fix that first.
 KD = float(_os.environ.get("TMBOT_KD", 0.0))   # extra card-draw value (calibrated: a card ~3.5 M€ early, ~2 late)
 ERIC_W = float(_os.environ.get("TMBOT_ERIC_W", 0.3))  # weight of the Eric-style frequency priors
 LATE_RATE = 2.0 / 23   # VP per M€ when nothing is left but greenery standard projects (1 VP + 1 TR)
@@ -83,7 +87,33 @@ DUO = 0  # 2p pace prior (Nov 13, tfmbot games); bench knob
 FIN = 0  # exact scoring in the last generation (fin_* below); 4 benches on both sides of zero
 GEV = 1  # delegates count the global event about to resolve (globalevents.py); +12 +/- 5 VP, 48 3p games
 TRADEFLOOR = 1  # a trade that loses value never beats passing (Nov 13: Venus trade for 0 resources)
+TGT = 1  # attacks: aim at the projected winner, price the damage that lands, stop skipping plant removal.
+# Bench: 3p +4.4 +/- 11.7 and +12.7 +/- 7.9 (about +10 +/- 6.5 over 48 games), 1v1 +6.5 +/- 5.1.
+# Control with a dummy knob on the same bench: +2.1 +/- 7.3.
+# Nov 16 (bench knobs "hold", "latebuy"), from the buy log of 9 bench games (1,018 research phases):
+# - gens 2-5: half a card per research phase was turned down for budget alone, at a median value of
+#   +11 M€ over its price. Eric holds 7-9 cards by gen 3-5 to the bots' 4 and plays the money ones
+#   first. hold buys a card worth hold_bar over the bar even when the next generations' money is
+#   spoken for, as long as three generations of income could pay for it.
+# - gens 11+: 67 M€ in hand, 3 cards, and one offered card per phase declined at -1..-5 M€ net, i.e.
+#   worth its price but not the 3 M€ fee. The money then went to standard projects (more than half
+#   of late spending). latebuy waives the fee test when cash is plentiful and the hand is thin.
+# Bench on Eric's current template (Nov 16, 48 games each, error over deals): hold -10.2 +/- 8.0,
+# latebuy -3.4 +/- 7.3. Both bought more (43.5 and 45 cards to 42) and ended with no more income
+# or points. Off. The late shortage of cards is real; paying 3 M€ for marginal ones is not the cure.
+HOLD = 0
+HOLD_BAR = 6.0
+LATEBUY = 0
+MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
+CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
+ACTV = 0.0  # price a card's action by what it does instead of a flat 3 M€ a use (Nov 16); bench knob
+# Nov 16-17 benches on Eric's template (one changed bot vs two baseline bots, paired deals):
+#   cust=1     -7.3 +/- 6.0 (48), +5.9 +/- 9.0 (24), -0.2 +/- 5.1 (48): flat. Income +10 M€ at the
+#              end, card VP and TR down: the bots buy the newly priced engine cards and don't cash in.
+#   actv=0.6   -4.2 +/- 5.6 (48)
+#   etrade=3.5 +17.2 +/- 11.3 (24), -2.5 +/- 5.8 (48); estep=3 -8.7 +/- 6.4; colw=1.4 +0.4 +/- 7.6
+#   city2+cityv -11.6 +/- 6.3; msp=1 -1.2 +/- 5.4; kp=0.75 -5.8 +/- 5.9; growth=0.12 +5.2 +/- 5.9
 # Nov 8: value countables ("1 M€ production per Earth tag", "1 VP per Jovian tag") from the table
 # instead of skipping them (production) or guessing flat (VP); see countable.py. Bench knob "cnt".
 # Bench (36 paired games vs the old code): +11.7 +- 8.1 VP, M€ production at gen 10 19 vs 15.
@@ -384,7 +414,7 @@ class State(v1.State):
         """M€-production equivalent of one heat production."""
         if self.temp_left <= 0:
             return 0.15
-        return 0.8 if self.temp_left >= 4 else 0.5
+        return (0.8 if self.temp_left >= 4 else 0.5) * float(knob("hrate", 1.0))
 
     def energy_demand(self):
         """Energy per generation we have real uses for: colony trades plus card actions that spend
@@ -413,7 +443,7 @@ class State(v1.State):
         elif kind == "steel":
             vp = self.stream_vp(lambda k: 1.8 * vp_per_mc(k))
         elif kind == "titanium":
-            vp = self.stream_vp(lambda k: 2.6 * vp_per_mc(k))
+            vp = self.stream_vp(lambda k: float(knob("tiw", 2.6)) * vp_per_mc(k))
         elif kind == "plants":
             # 8 plants -> greenery: 1 VP + TR (if oxygen left) + city adjacency; or just M€-ish if late
             gvp = 1.0 + (1.0 if self.oxy_left > 0 else 0.0) + 0.3
@@ -439,6 +469,14 @@ class State(v1.State):
             # energy that completes a colony trade (3 energy ~ one 8-12 M€ trade) is worth ~2.5x
             # a M€-prod; energy beyond real demand just becomes heat
             per = frac * knob("etrade", 2.5) + (1 - frac) * self.heat_rate()
+            step = float(knob("estep", 0.0))
+            if step and demand >= 3:
+                # A trade needs 3 energy at once: the unit that completes a set of 3 is what
+                # switches a trade on. Template bench: bots at 0-2 energy traded 0.3-0.5 times
+                # a generation, at 3+ 0.8-0.9, and a third were still under 3 in gens 4-6.
+                fleets = max(1, int(self.me.get("fleetSize") or 1))
+                sets = lambda e: min(fleets, max(0, e) // 3)
+                per += step * abs(sets(have + n) - sets(have)) / abs(n)
             vp = self.stream_vp(lambda k: per * vp_per_mc(k))
         else:
             vp = self.stream_vp(vp_per_mc)
@@ -537,7 +575,10 @@ def behavior_value(b, st, know=1.0, name=None):
         else:
             v += 4 + st.mc(st.stream_vp(lambda k: 2.5 * vp_per_mc(k)))
     if "decreaseAnyProduction" in b or "removeAnyPlants" in b:
-        v += 1.5 if st.np > 1 else 0
+        if knob("tgt", TGT) and st.np > 1:
+            v += attack_value(b, st)
+        else:
+            v += 1.5 if st.np > 1 else 0
     if b.get("addResources") or b.get("addResourcesToAnyCard"):
         v += 2
     if "titaniumValue" in b or "steelValue" in b:
@@ -705,6 +746,90 @@ def fin_rho(st):
     return st._fin_rho
 
 
+_REMOVE_RE = re.compile(r"^remove (\d+) plants? from (\w+)")
+_STEAL_RE = re.compile(r"^steal (\d+) (\w+?)s? from (\w+)")
+
+
+def projected_score(p, st):
+    """Rough final score of a player: points now plus what their engine still adds.
+
+    Opponents' VP are hidden at Eric's table (victoryPointsBreakdown.total is 0), where the old
+    "leader" was simply the highest TR. The player who wins there is the one with the income and
+    the cards on the table."""
+    tab = len(p.get("tableau") or [])
+    now = (p.get("victoryPointsBreakdown") or {}).get("total") or 0
+    if not now:
+        now = (p.get("terraformRating") or 20) + 0.45 * tab + 2.0 * (p.get("citiesCount") or 0)
+    rate = 1.2 + engine_income(p) * 0.09 + 0.15 * tab
+    return now + rate * max(0.0, st.gens_left - 1.0)
+
+
+def opp_weight(st, color):
+    """What 1 VP taken from this opponent is worth to us in VP (knob tgt).
+
+    2 players: all of it. More players: most of it when it hits the player we have to beat, a
+    small share otherwise, because the rest of the table gains as much as we do."""
+    if color == st.my_color:
+        return -1.0
+    opps = [p for p in st.players if p.get("color") != st.my_color]
+    if not opps:
+        return 0.0
+    if len(opps) == 1:
+        return 1.0
+    scores = {p["color"]: projected_score(p, st) for p in opps}
+    lead = max(scores, key=scores.get)
+    mine = projected_score(st.me_p, st)
+    if color == lead:
+        # no fight to pick when we are clearly in front of everyone
+        return 0.75 if scores[lead] >= mine - 10 else 0.5
+    return 0.75 / len(opps)
+
+
+def _protected(p, key, kind):
+    return str((p.get(key) or {}).get(kind) or "off").lower() == "on"
+
+
+def plant_removal_value(st, color, n):
+    """M EUR-now value of removing n plants from `color`: the greenery they come short of."""
+    p = next((x for x in st.players if x.get("color") == color), None)
+    if p is None:
+        return 0.0
+    if color == st.my_color:
+        return -n * st.mc((2.0 if st.oxy_left else 1.0) / 8)
+    if _protected(p, "protectedResources", "plants"):
+        return 0.0
+    have = p.get("plants") or 0
+    n = min(n, have)
+    per_green = 2.0 if st.oxy_left else 1.0
+    if st.gens_left <= 1.05:
+        lost = (have // 8 - (have - n) // 8) * per_green   # only whole greeneries count now
+    else:
+        lost = n * per_green / 8
+    return st.mc(lost) * opp_weight(st, color)
+
+
+def attack_value(b, st):
+    """Value of the attack part of a behavior (knob tgt): the damage that lands on the best target.
+    Was a flat 1.5 whoever it hit, even with nobody to hit."""
+    v = 0.0
+    opps = [p for p in st.players if p.get("color") != st.my_color]
+    n = b.get("removeAnyPlants")
+    if isinstance(n, (int, float)) and n > 0:
+        v += max([plant_removal_value(st, p["color"], n) for p in opps] or [0.0])
+    d = b.get("decreaseAnyProduction")
+    if isinstance(d, dict) and isinstance(d.get("count"), (int, float)):
+        kind, cnt_ = d.get("type"), d["count"]
+        key = {"megacredits": "megacreditProduction", "plants": "plantProduction"}.get(kind, "%sProduction" % kind)
+        floor = -5 if kind == "megacredits" else 0
+        ok = [p for p in opps if (p.get(key) or 0) - cnt_ >= floor and not _protected(p, "protectedProduction", kind)]
+        unit = st.prod_value(kind, cnt_) if st.gens_left > 1.05 else 0.0
+        if ok:
+            v += 0.7 * unit * max(opp_weight(st, p["color"]) for p in ok)
+        elif (st.me.get(key) or 0) - cnt_ >= floor:
+            v -= unit   # nobody else has it: the cut lands on us
+    return v
+
+
 def greenery_city_vp(st):
     """VP a greenery adds through city adjacency at its best open spot: +1 per own city next to it,
     minus VP gifted to opponents' cities. Eric scores cities by ringing them with greeneries (37 city
@@ -816,6 +941,7 @@ def card_value(name, st, know=1.0, played=False):
     v = behavior_value(bd.get("behavior"), st, know, name)
     vp = bd.get("vp", c.get("victoryPoints"))
     use_cnt = knob("cnt", CNT)
+    use_cust = knob("cust", CUST)
     if isinstance(vp, (int, float)):
         v += st.mc(vp)
     elif isinstance(vp, dict):
@@ -846,6 +972,14 @@ def card_value(name, st, know=1.0, played=False):
                 v += (av - 3.0) * 0.5 * max(0.0, G - 0.5)
         else:
             av = behavior_value(bd.get("action"), st, know) if bd.get("action") else 3.0
+            actv = float(knob("actv", ACTV))
+            if actv:
+                # bd never has an "action" (0 of 201 action cards): the actions live in
+                # actions.json, so every action card was priced at the flat 3.0 - AI Central's
+                # two cards a generation the same as Restricted Area's one for 2 M€.
+                pv = acts.prospect_value(name, st)
+                if pv is not None:
+                    av = max(av, 3.0 + actv * (pv - 3.0))
             # used once per generation for the rest of the game
             per_use = max(1.0, av) * 0.8
             v += per_use * max(0.0, G - 0.5)
@@ -862,8 +996,16 @@ def card_value(name, st, know=1.0, played=False):
     if not is_corp and trg.triggers(name) and not (isinstance(vp, dict) and "resourcesHere" in vp):
         # "When you play a space event, gain 3 M€ and 3 heat": priced from how often we play the tag
         v += trg.own_trigger_value(name, st)
-    elif c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp:
+    elif c.get("type") == "active" and not c.get("hasAction") and not bd.get("behavior") and not vp             and not (use_cust and name in custom.TABLE):
         v += 2.0 * max(0.0, G - 0.5)  # ongoing effect we do not model precisely
+    if use_cust and not is_corp:
+        v += custom.extra(name, st)
+    if not is_corp and knob("msp", MSP):
+        try:
+            from . import milestones
+            v += milestones.progress_value(st, name)
+        except Exception:
+            pass
     if not is_corp:
         # what this card's tags earn from triggers we already own (Saturn Systems + a Jovian tag)
         v += trg.tableau_bonus(name, st)
@@ -1918,6 +2060,14 @@ class Brain(v1.Brain):
             return st.global_value("oxygen") + st.vp_value() + 1 - (3 if "convert" in self.forgot else 0)
         if "ceo" in t or "opg" in t or "once per game" in t:
             return self._with_eric(o, ceo_mod.opg_action_score(st))
+        if knob("tgt", TGT):
+            # "Remove 4 plants from red" was scored as our own loss (-3.2) and lost to "Skip
+            # removing plants" (-0.5): 12 of 13 removals in the live archives were skipped.
+            m = _REMOVE_RE.match(t.strip())
+            if m:
+                return plant_removal_value(st, m.group(2), int(m.group(1)))
+            if t.startswith("skip removing plants") or t.strip() == "skip removal":
+                return -0.05
         sub = ceo_mod.score_ceo_suboption(o, st)
         if sub is not None:
             return self._with_eric(o, sub)
@@ -2128,6 +2278,9 @@ class Brain(v1.Brain):
             if "Power Plant" in key and st.energy_demand() <= (me.get("energyProduction") or 0):
                 continue  # energy we can't use
             v = behavior_value(eff, st) - cost * mw
+            if knob("msp", MSP):
+                from . import milestones
+                v += milestones.progress_value(st, None, eff)
             if _fin(st):
                 if "Sell" not in key and cost <= (me.get("megacredits", 0) or 0):
                     best = max(best, v)
@@ -2158,6 +2311,34 @@ class Brain(v1.Brain):
         if self.level <= 2 and self.rng.random() < 0.3:
             return self.rng.choice(names)
         return col.choose_colony(self.st, names, text(node.get("title")))
+
+    def choose_player(self, node, ctx):
+        """Which player an effect hits (knob tgt): the one where the damage is worth most to us.
+        Was: the highest TR, always."""
+        seq = list(node.get("players") or [])
+        if not knob("tgt", TGT) or self.level < 3 or not seq:
+            return self.choose(seq, ctx)
+        st = self.st
+        t = text(node.get("title")).lower()
+        by = {p["color"]: p for p in st.players}
+        m = re.search(r"(remove|steal) up to (\d+) ([a-z€]+)", t)
+        res = None
+        if m:
+            res = {"m€": "megacredits", "megacredit": "megacredits"}.get(m.group(3), m.group(3))
+        helpful = "add" in t or "give" in t or "gain" in t
+        vals = []
+        for c in seq:
+            w = opp_weight(st, c)
+            if helpful:
+                w = 1.0 if c == st.my_color else -abs(w)
+            amount = 1.0
+            if m and res and c in by:
+                amount = min(int(m.group(2)), by[c].get(res) or 0)
+                if _protected(by[c], "protectedResources", res):
+                    amount = 0.0
+            # ties go to the stronger player
+            vals.append(w * amount + 1e-4 * projected_score(by[c], st) if c in by else w * amount)
+        return seq[max(range(len(seq)), key=lambda i: vals[i])]
 
     def choose(self, seq, ctx):
         seq = list(seq)
@@ -2230,6 +2411,9 @@ class Brain(v1.Brain):
         if is_sp:
             eff = next((e for k, e in SP_ALL if k in name), None)
             v = behavior_value(eff, self.st) if eff else 1.0
+            if eff and knob("msp", MSP):
+                from . import milestones
+                v += milestones.progress_value(self.st, None, eff)
             low = name.lower()
             if "power plant" in low and self.st.energy_demand() <= (self.st.me.get("energyProduction") or 0):
                 return -8.0  # 11 M€ for energy we can't use (game s8b15e9776bbb: 9 of these, 99 M€)
@@ -2688,6 +2872,12 @@ class Brain(v1.Brain):
         else:
             thresh = 2.0
         thresh += knob("buy_th", 0.0)
+        hold = bool(knob("hold", HOLD)) and self.level >= 4
+        cash0 = me.get("megacredits", 0) or 0
+        rich = (bool(knob("latebuy", LATEBUY)) and self.level >= 4 and st.gens_left > 1.5
+                and cash0 >= 40 and len(hand) <= 4)
+        if rich:
+            thresh = min(thresh, -3.0)
         scored = []
         free = _free_alloys(st) if self.nov6 and "alloy" not in ABL else {}
         poor = bool(knob("poor", POOR)) and self.level >= 4
@@ -2747,12 +2937,19 @@ class Brain(v1.Brain):
         if cash < 6:
             target = min(target, 1)
         target += int(knob("buy_t", 0))
+        if rich:
+            target = max(target, hi)
+        bar = thresh + float(knob("hold_bar", HOLD_BAR))
         pile = dict(free)
+        # journal: why each offered card was or wasn't bought (runner writes it as "buy")
+        dbg = self.last_buy = dict(target=target, thresh=round(thresh, 1), room=round(room, 1), cash=cash, cards=[])
         for net, cost, name, mcg, quick, now in scored:
             if len(out) >= hi or (len(out) + 1) * 3 > cash:
-                break
-            if len(out) >= target:
-                break
+                dbg["cards"].append([name, round(net, 1), cost, "cash"])
+                continue
+            if len(out) >= target and not (hold and net > bar):
+                dbg["cards"].append([name, round(net, 1), cost, "target"])
+                continue
             trial = dict(pile)
             cost = cost - _alloy_cover(name, cost, trial) / ALLOY_W  # M€ still needed after steel/Ti
             # Thin engine (Eric builds income before warehouses): never buy above near-term
@@ -2773,10 +2970,15 @@ class Brain(v1.Brain):
                     cap = min(room, max(8.0, near * 0.5))
             else:
                 cap = stretch if mcg > 0 else room
+            if hold and net > bar:
+                cap = max(cap, near)  # worth holding: any card three generations of money can pay for
             if net > thresh and cost <= max(cap, 0):
                 out.append(name)
                 room = max(0.0, room - cost)
                 pile = trial
+                dbg["cards"].append([name, round(net, 1), round(cost, 1), "BUY"])
+            else:
+                dbg["cards"].append([name, round(net, 1), round(cost, 1), "net" if net <= thresh else "cap %.0f" % cap])
         # Floor: long game with cash — one card if nothing else (avoid empty buys)
         moon_or_venus = bool((st.g.get("gameOptions") or {}).get("requiresMoonTrackCompletion")
                              or (st.g.get("gameOptions") or {}).get("requiresVenusTrackCompletion"))
