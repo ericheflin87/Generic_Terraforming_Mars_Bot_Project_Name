@@ -107,6 +107,7 @@ LATEBUY = 0
 MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
+ACTDN = 0  # actv's other half: weak actions priced below the flat 3 M EUR a use (Nov 27); bench knob
 ACTV = 0.0  # price a card's action by what it does instead of a flat 3 M€ a use (Nov 16); bench knob
 # Nov 16-17 benches on Eric's template (one changed bot vs two baseline bots, paired deals):
 #   cust=1     -7.3 +/- 6.0 (48), +5.9 +/- 9.0 (24), -0.2 +/- 5.1 (48): flat. Income +10 M€ at the
@@ -980,8 +981,16 @@ def card_value(name, st, know=1.0, played=False):
                 pv = acts.prospect_value(name, st)
                 if pv is not None:
                     av = max(av, 3.0 + actv * (pv - 3.0))
+            floor = 1.0
+            if knob("actdn", ACTDN) and not bd.get("action"):
+                # s2ade4eb8c2d5: from gen 7 Host bought Dirigibles, Vermin, Search For Life and
+                # friends at the flat 3 M EUR a use (~22 M EUR at gen 9, more than Acquired Company)
+                # while its income stalled at 18-24. Price weak actions by what they do, down too.
+                pv = acts.prospect_value(name, st)
+                if pv is not None and pv < av:
+                    av, floor = max(0.0, pv), 0.0
             # used once per generation for the rest of the game
-            per_use = max(1.0, av) * 0.8
+            per_use = max(floor, av) * 0.8
             v += per_use * max(0.0, G - 0.5)
     if c.get("cardDiscount"):
         disc = c["cardDiscount"]
