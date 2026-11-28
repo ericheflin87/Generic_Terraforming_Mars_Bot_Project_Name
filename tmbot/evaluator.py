@@ -123,6 +123,7 @@ LATEBUY = 0
 MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
+SPICK = 0  # the pick inside the SP menu gets the same early adjustments as the menu (Nov 28, geff82f618b4e); bench knob
 COLSP = 6  # extra M EUR for an early Build Colony SP (Nov 28, gee17645ef792); bench knob
 ACTDN = 1  # actv's other half: weak actions priced below the flat 3 M EUR a use (Nov 27); bench knob
 ACTV = 0.0  # price a card's action by what it does instead of a flat 3 M€ a use (Nov 16); bench knob
@@ -935,6 +936,23 @@ MOON_SP = [
     ("Road Infrastructure", {"moon": {"roadTile": {}}}, 18, "steel"),
 ]
 SP_ALL = list(SP_TABLE) + [(k, e) for k, e, _, _ in MOON_SP]
+
+
+def sp_early_adjust(key, st):
+    """Early long game: Build Colony / City are economy, TR standard projects can wait.
+    Used for both the standard-projects menu and the pick inside it, so they agree."""
+    gen = st.g.get("generation", 1)
+    if gen > 5 or st.gens_left < 6:
+        return 0.0
+    v = 0.0
+    if "Build Colony" in key or "City" in key:
+        v += 3.0  # Power Plant's worth now comes from energy demand in prod_value
+    if "Build Colony" in key and st.gens_left >= 8:
+        # gee17645ef792: baiz.org's AI rated Build Colony its best gen-1 move; we built 1 colony to their 3-5
+        v += float(knob("colsp", COLSP))
+    elif "Asteroid" in key or "Aquifer" in key or "Air Scrapping" in key:
+        v -= 1.5  # TR can wait while engine is thin
+    return v
 
 
 def hand_backlog(st):
@@ -2330,15 +2348,7 @@ class Brain(v1.Brain):
                 if "Sell" not in key and cost <= (me.get("megacredits", 0) or 0):
                     best = max(best, v)
                 continue
-            # Early long game: Power Plant / Colony are economy; TR SPs less so
-            if gen <= 5 and st.gens_left >= 6:
-                if "Build Colony" in key or "City" in key:
-                    v += 3.0  # Power Plant's worth now comes from energy demand in prod_value
-                if "Build Colony" in key and st.gens_left >= 8:
-                    # gee17645ef792: baiz.org's AI rated Build Colony its best gen-1 move; we built 1 colony to their 3-5
-                    v += float(knob("colsp", COLSP))
-                elif "Asteroid" in key or "Aquifer" in key or "Air Scrapping" in key:
-                    v -= 1.5  # TR can wait while engine is thin
+            v += sp_early_adjust(key, st)
             # P5: late cash-out — City / Greenery / Air Scrapping / Asteroid spike; Sell Patents dies
             if cashout:
                 if any(x in key for x in ("Greenery", "City", "Air Scrapping", "Aquifer")):
@@ -2462,6 +2472,8 @@ class Brain(v1.Brain):
             if eff and knob("msp", MSP):
                 from . import milestones
                 v += milestones.progress_value(self.st, None, eff)
+            if knob("spick", SPICK) and not _fin(self.st):
+                v += sp_early_adjust(name, self.st)  # geff82f618b4e: the menu had it, this pick didn't
             low = name.lower()
             if "power plant" in low and self.st.energy_demand() <= (self.st.me.get("energyProduction") or 0):
                 return -8.0  # 11 M€ for energy we can't use (game s8b15e9776bbb: 9 of these, 99 M€)

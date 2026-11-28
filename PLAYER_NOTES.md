@@ -6,6 +6,50 @@ The archives show what was played and when, but not your hands, cash or the exac
 
 ---
 
+## Game geff82f618b4e (baiz.org rematch): 4 players, 11 gens. 2 [AI+] 84, 3 [AI+] 80, Girth 78, 1 [AI+] 71
+
+The rematch, with actdn and colsp on. Girth (Philares, Dome Farming, Merger) came third, 6 VP behind the winner. The first game it lost by 50, in last place.
+
+### M€ production and TR by generation
+
+| Gen | Girth | 1 [AI+] | 2 [AI+] | 3 [AI+] |
+|---|---|---|---|---|
+| 2 | 2 / 21 | 5 / 19 | 8 / 19 | 2 / 23 |
+| 4 | 7 / 21 | 5 / 17 | 10 / 17 | 9 / 23 |
+| 6 | 10 / 20 | 7 / 16 | 10 / 16 | 10 / 22 |
+| 8 | 11 / 26 | 10 / 23 | 15 / 29 | 15 / 23 |
+| 9 | 13 / 28 | 13 / 22 | 29 / 28 | 23 / 23 |
+| 11 | 13 / 31 | 19 / 28 | 46 / 34 | 36 / 22 |
+
+Through gen 8 Girth matched their income: 10 M€ at gen 6, against 3 last game. No slow action engines this time; actdn worked.
+
+### VP sources
+
+| | TR | Milestones | Awards | Greenery | Cities | Cards | Total |
+|---|---|---|---|---|---|---|---|
+| Girth | 31 | 0 | 2 | 7 | 3 | 35 | 78 |
+| 2 [AI+] | 34 | 5 | 5 | 6 | 10 | 24 | 84 |
+| 3 [AI+] | 24 | 5 | 2 | 6 | 20 | 23 | 80 |
+| 1 [AI+] | 28 | 5 | 5 | 8 | 10 | 15 | 71 |
+
+### Where the last 6 VP went
+
+- **Milestones: 0 to their 5 each.** Mayor, Builder and Terraformer were all claimed by the AIs. Girth had the most card VP, so a milestone alone would have tied the game.
+- **Cities: 3 VP to their 10–20.** The AIs built cities early and surrounded them with greenery. Girth placed few cities.
+- **Income stalled after gen 8.** Girth stayed at 13 M€ while two AIs went to 36 and 46. Its gen 8–11 cards were mostly VP and terraforming (Deimos Down, Towing A Comet, City Parks, SF Memorial, Outdoor Sports). Fine for points, but it had no late income.
+- **Colonies were still slow.** Girth built 2 (Ganymede, Pluto) and 1 [AI+] built 5. In gen 1 Girth used the Power Plant standard project twice. It never used the Build Colony project, while the AIs used it five times.
+  - Cause: colsp raised the standard-projects menu's value, but the step that picks which project inside that menu didn't get the same bonus, so it took Power Plant.
+  - Fix: the shared helper `sp_early_adjust`, behind knob spick (off until benched).
+- **Trades: 8, about even** with their 5–10.
+
+### Lessons for the bot
+
+1. Bench spick: the standard-project pick should agree with the menu that chose it.
+2. Milestones are worth 5 VP each, and the AIs took every one. Check how the bot values racing for them in 4-player games.
+3. Keep some income going after gen 8 in 11-generation games. The winner more than tripled its income from gen 8 (15 to 46 M€).
+
+---
+
 ## Game gee17645ef792 (baiz.org): 4 players, 12 gens. 1 [AI+] 111, 3 [AI+] 108, 2 [AI+] 89, Girth 61
 
 No humans. Our bot Girth (Point Luna, Double Down, UNMI Contractor) played three of baiz.org's self-play-trained Rust bots on Tharsis, with Corporate Era, Promo, Venus, Colonies, Prelude, Prelude 2, Turmoil and draft. It was our first loss to another engine, and it lost by 50.
