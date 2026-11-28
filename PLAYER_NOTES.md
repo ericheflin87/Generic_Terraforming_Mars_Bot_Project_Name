@@ -1561,7 +1561,7 @@ Kuiper Cooperative + PhoboLog (Merger), Oscar, Power Generation. 103 plays.
 
 ## Game s2ade4eb8c2d5: 4 players, 14 gens. Eric 258, Host McHostface 111, Helper 72, CuM Whore 68
 
-You against three bots on 8e47a2d. gev, tradefloor and tgt were live, and the Collusion fix went in during gen 13 after Host got stuck. Amazonis, with Turmoil, Moon, Venus, Colonies and Underworld. Nobody traded all game.
+You against three bots on 8e47a2d. gev, tradefloor and tgt were live, and the Collusion fix went in during gen 13 after Host got stuck. Amazonis, with Turmoil, Moon, Venus, Colonies and Underworld.
 
 | Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1588,6 +1588,7 @@ A 147-point margin over second place. At the start of gen 6, Host had more incom
 | Moon tiles | 15 | 8 | 3 | 0 |
 | Cards | 110 | 14 | 32 | 13 |
 | Played / bought / sold | 139 / 34 / 21 | 60 / 33 / 12 | 38 / 22 / 26 | 32 / 25 / 17 |
+| Trades | 18 | 12 | 12 | 7 |
 | Chairman | 6 times | 2 | 2 | 3 |
 | Card actions in gen 14 | 39 | 18 | 9 | 7 |
 
@@ -1634,7 +1635,7 @@ Factorum + Tycho Magnetics (Merger), Faraday, Main Belt Asteroids. 139 plays fro
 - **Host built income early, then stopped.** It had 18 M€ production at gen 6, ahead of you, and took Terran in gen 6. From gen 7 it played Venus Allies (30 M€), Venus Soils, Dirigibles, Nitrophilic Moss, Vermin and other action and Venus cards. Its income went 18 → 24 over the last eight generations, and it scored 14 VP from cards. Its 17–19 card actions per generation from gen 11 were mostly resource-adding with little VP behind them.
 - **Helper spent gen 1 on three Power Plant SPs** (33 M€ with Philares). Its M€ production was 0–1 for the first eight generations. Then it sold 26 cards, more than the 22 it bought, which is the clearest case yet of buying cards it could not play.
 - **CuM starved.** With Luna Trade Federation, its M€ production sat at 5 from gen 3 to gen 8. It played 0–3 cards a generation through gen 11, while it kept Psychrophiles and Search for Life Underground ticking. Its VP was flat at 19 for gens 4–7.
-- **Nobody traded.** The colonies were Luna, Ganymede, Europa, Pallas, Pluto and Enceladus. Tradefloor (no trades that pay nothing) was live, so either no trade cleared the floor or the fleet was never worth the energy. It needs checking in the journal before it's called a fix or a miss.
+- **Trading held up.** Host and Helper traded 12 times each and CuM 7, against your 18. With tradefloor live, no empty trades showed up.
 - **Global events still cost them.** Host lost 29 resource units to events, CuM 22 and Helper 20, against your 9. Solarnet Shutdown took 12 M€ each from Host and CuM, and Dust Storm took 8 M€ and 9 heat from Helper. gev values influence, but a delegate never paid for itself in those spots.
 - **Host got stuck in gen 13** on a Collusion prompt that asked for 2 delegates in a party with 1 neutral. The fix (849c091) went live, and it played out the game.
 - **Cities came late again.** Host and Helper placed their only City SPs in gen 14. Host scored 11 city VP, against your 48.
@@ -1646,7 +1647,6 @@ Factorum + Tycho Magnetics (Merger), Faraday, Main Belt Asteroids. 139 plays fro
 3. **No standard-project energy in gen 1** (Helper's three Power Plants). That's 33 M€ in the generation where money is worth the most.
 4. **Use Underworld.** Excavate gave you steel, plant production, cards and TR. Host claimed tokens too, but the other two bots barely used it.
 5. **Cities from gens 7–10, not 14.** This is the same lesson as s4647908fc9f7.
-6. **Check why nobody traded** before trusting tradefloor at 4 players.
 
 ---
 
@@ -1698,7 +1698,7 @@ You won all 18, by 28 to 203 points. The same strengths and the same leak show u
 | s2c191d8ea760 | 3p, 15 | 219 | 153 | 15 (V. Electrician, V. Spacefarer, Economizer) | 10 | 86 | 103 / 39 / 37 | 26 (gen 2) | gen 9 |
 | s6de8b1304e35 | 3p, 15 | 218 | 148 | 5 (Specialist) | 9 | 88 | 93 / 51 / 5 | 20 (gen 5) | gen 10 |
 | s4647908fc9f7 | 3p, 17 | 297 | 147 | 15 (Terran, Hoverlord, Sponsor) | 15 | 80 | 103 / 60 / 12 | 20 (gen 2) | gen 11 |
-| s2ade4eb8c2d5 | 4p, 14 | 258 | 111 | 10 (Lobbyist, Sponsor) | 10 | 133 | 139 / 34 / 21 | 0 | gen 9 |
+| s2ade4eb8c2d5 | 4p, 14 | 258 | 111 | 10 (Lobbyist, Sponsor) | 10 | 133 | 139 / 34 / 21 | 18 (gen 1) | gen 9 |
 
 ("Played" includes corporations, preludes and CEOs.)
 
