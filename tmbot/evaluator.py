@@ -107,6 +107,7 @@ LATEBUY = 0
 MSP = 0  # milestone planning (milestones.py): cards and tiles priced by the race they move us in
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
+COLSP = 6  # extra M EUR for an early Build Colony SP (Nov 28, gee17645ef792); bench knob
 ACTDN = 1  # actv's other half: weak actions priced below the flat 3 M EUR a use (Nov 27); bench knob
 ACTV = 0.0  # price a card's action by what it does instead of a flat 3 M€ a use (Nov 16); bench knob
 # Nov 16-17 benches on Eric's template (one changed bot vs two baseline bots, paired deals):
@@ -2298,6 +2299,9 @@ class Brain(v1.Brain):
             if gen <= 5 and st.gens_left >= 6:
                 if "Build Colony" in key or "City" in key:
                     v += 3.0  # Power Plant's worth now comes from energy demand in prod_value
+                if "Build Colony" in key and st.gens_left >= 8:
+                    # gee17645ef792: baiz.org's AI rated Build Colony its best gen-1 move; we built 1 colony to their 3-5
+                    v += float(knob("colsp", COLSP))
                 elif "Asteroid" in key or "Aquifer" in key or "Air Scrapping" in key:
                     v -= 1.5  # TR can wait while engine is thin
             # P5: late cash-out — City / Greenery / Air Scrapping / Asteroid spike; Sell Patents dies
