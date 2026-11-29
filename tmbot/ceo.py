@@ -351,6 +351,10 @@ def should_use_opg_now(name, st):
     cur = current_opg_value(name, st)
     fut = max(cur, future_opg_value(name, st))
     G = st.gens_left
+    if name == "Naomi":
+        # pe8f711a6ae1 gen 4: fired after our trade, raising tracks for the opponents' trades.
+        # A high track only pays whoever trades next, so fire right before our own trade.
+        return naomi_trade_tile(st) is not None
     # force before the game ends if still positive
     if G <= 2.0 and cur >= 3.0:
         return True
@@ -476,21 +480,27 @@ def select_value(name, st, ctx=None):
     return v
 
 
+def naomi_trade_tile(st):
+    """The tile we would trade with next if its track were at the top, or None when we have no
+    fleet free this generation or no trade there would pay."""
+    from . import colonies as col
+    if (st.me.get("fleetSize") or 0) <= (st.me.get("tradesThisGeneration") or 0):
+        return None
+    fee = min([c for c, _ in col.fee_options(st)] or [99])
+    best, name = 0.0, None
+    for m in col.tradeable(st):
+        v = col.trade_gain(st, m, position=col.MAX_TRACK) - fee
+        if v > best:
+            best, name = v, m.get("name")
+    return name
+
+
 def want_highest_track(title_l, st):
-    """Naomi-style: True if we want this colony's track at HIGH (we own/use it), else False (deny)."""
-    me_colonies = set()
-    my = st.my_color
-    for col in st.g.get("colonies") or []:
-        owners = col.get("colonies") or []
-        if my in owners or st.me.get("name") in owners:
-            me_colonies.add((col.get("name") or "").lower())
-    for cname in me_colonies:
-        if cname and cname in title_l:
-            return True  # we have a colony here: maximize its track
-    # raise tracks we can still trade this generation; otherwise deny
-    if (st.me.get("fleetSize") or 0) > (st.me.get("tradesThisGeneration") or 0):
-        return True
-    return False
+    """Naomi: raise only the tile we are about to trade with; push every other track down.
+    Owning a colony there doesn't matter: the colony bonus is paid at any track position,
+    while a high track pays whoever trades next."""
+    tile = (naomi_trade_tile(st) or "").lower()
+    return bool(tile) and tile in title_l
 
 
 def score_ceo_suboption(o, st):

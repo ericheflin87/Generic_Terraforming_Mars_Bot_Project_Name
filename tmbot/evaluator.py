@@ -123,6 +123,7 @@ LATEBUY = 0
 MSP = 0  # weight on milestone planning (milestones.py): cards and tiles priced by the race they move us in; msp=1 benched -18.3 Nov 28
 CITY2 = 0  # city/greenery placement priced in end-game VP; bench before turning on
 CUST = 0  # custom.py: effects the exported card data doesn't carry (Nov 16); bench knob
+BFIRST = 1  # build our colony on a tile before trading there in the same turn (Nov 29, pe8f711a6ae1); bench knob
 SPICK = 0  # the pick inside the SP menu gets the same early adjustments as the menu (Nov 28, geff82f618b4e); bench knob
 COLSP = 6  # extra M EUR for an early Build Colony SP (Nov 28, gee17645ef792); bench knob
 ACTDN = 1  # actv's other half: weak actions priced below the flat 3 M EUR a use (Nov 27); bench knob
@@ -2091,6 +2092,10 @@ class Brain(v1.Brain):
                 # nothing, because passing scored lower (-8) than the trade's own -8.6 did.
                 return -50.0 + net
             v = self._with_eric(o, net)
+            if knob("bfirst", BFIRST) and _name and self._build_first(st, _name):
+                # geff/pe8f711a6ae1 gen 4: traded with Europa, then built on Europa the next action.
+                # Built first, our own colony there pays us its bonus on this trade.
+                return v
             if self.level >= 4 and net >= TRADE_FIRST_MIN:
                 # A fleet trades once per generation, so a good trade should go before ordinary
                 # plays. Scored one action at a time, a card play won every turn until the cash
@@ -2320,6 +2325,17 @@ class Brain(v1.Brain):
             return -10.0
         return v
 
+    def _build_first(self, st, tile):
+        """True when we would rather build our colony on `tile` before trading there this turn:
+        it's our best build, it's worth its 17 M EUR, and we can pay for it now."""
+        if st.final_round or (st.me.get("megacredits") or 0) < _SP_COSTS.get("Build Colony", 17):
+            return False
+        v, best = col.best_build(st)
+        if best != tile:
+            return False
+        mw = st.money_weight()
+        return v + sp_early_adjust("Build Colony", st) > _SP_COSTS.get("Build Colony", 17) * mw
+
     def _standard_projects_menu_value(self, o, ctx):
         """Score opening Standard projects — live API often sends a bare option with no card list."""
         if o.get("cards"):
@@ -2488,9 +2504,13 @@ class Brain(v1.Brain):
         ru = {} if is_sp else reserve_units(name)
         if any((me.get(res) or 0) < n for res, n in ru.items()):
             return -50
-        if "building" in tags or (is_sp and ("Plant" in name or "City" in name or "Colony" in name)):
+        spw = c.get("standardProjectCanPayWith")
+        spw = spw if isinstance(spw, dict) else {}
+        # the server says which alloys a standard project takes; Excavate takes steel (Nov 29)
+        if "building" in tags or spw.get("steel") or (is_sp and any(
+                x in name for x in ("Plant", "City", "Colony", "Excavate"))):
             pay += ((me.get("steel", 0) or 0) - ru.get("steel", 0)) * steel_v
-        if "space" in tags or (is_sp and ("Asteroid" in name or "Air" in name)):
+        if "space" in tags or spw.get("titanium") or (is_sp and ("Asteroid" in name or "Air" in name)):
             pay += ((me.get("titanium", 0) or 0) - ru.get("titanium", 0)) * ti_v
         if cost > pay:
             return -50

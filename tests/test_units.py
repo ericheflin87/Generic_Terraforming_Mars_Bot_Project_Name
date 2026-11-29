@@ -160,14 +160,25 @@ def test_merger_second_corp_prefers_high_starting_mc():
     pick = b.choose_cards(node, {})
     assert pick == ["Teractor"], pick
 
-def test_naomi_prefers_high_on_owned_colony():
+def test_naomi_raises_only_the_tile_we_trade_next():
+    # pe8f711a6ae1 gen 4: Naomi fired after our trade and raised tracks we owned colonies on,
+    # paying opponents. Now: raise our next trade tile, lower the rest, and fire only with a fleet free.
     from tmbot import ceo as ceo_mod
     from tmbot.evaluator import Brain
     view = _ceo_view([], gen=3, ceo="Naomi")
     b = Brain(6, {}, __import__("random").Random(1)); b.observe(view)
-    hi = {"type": "option", "title": "Move the Pluto tile track marker to its HIGHEST value"}
-    lo = {"type": "option", "title": "Move the Pluto tile track marker to its LOWEST value"}
-    assert ceo_mod.score_ceo_suboption(hi, b.st) > ceo_mod.score_ceo_suboption(lo, b.st)
+    tile = ceo_mod.naomi_trade_tile(b.st)
+    names = [c.get("name") for c in (b.st.g.get("colonies") or [])]
+    for n in names:
+        hi = {"type": "option", "title": "Move the %s tile track marker to its HIGHEST value" % n}
+        lo = {"type": "option", "title": "Move the %s tile track marker to its LOWEST value" % n}
+        if n == tile:
+            assert ceo_mod.score_ceo_suboption(hi, b.st) > ceo_mod.score_ceo_suboption(lo, b.st)
+        else:
+            assert ceo_mod.score_ceo_suboption(lo, b.st) > ceo_mod.score_ceo_suboption(hi, b.st)
+    b.st.me["tradesThisGeneration"] = b.st.me.get("fleetSize") or 1
+    assert ceo_mod.naomi_trade_tile(b.st) is None
+    assert not ceo_mod.should_use_opg_now("Naomi", b.st)
 
 def _moon_view(gen=8, moon_rates=(1, 1, 1), hand_costs=None, mc=40):
     """5p Tharsis-like view with Moon track completion still required and Venus done."""
@@ -1149,11 +1160,17 @@ if __name__ == "__main__":
 def test_good_trade_goes_before_card_plays():
     """se176fbeb9241: Katya never traded; each turn a card play outscored the trade until the cash ran out."""
     view = _turmoil_view(gen=6, mc=30, mcprod=8, colonies=GOOD_TRADE)
-    b = _brain(view)
+    from tmbot.evaluator import Brain
+    b = Brain(6, {}, random.Random(1)); b.knobs = {"bfirst": 0}; b.observe(view)
     trade = b.option_value({"type": "option", "title": "Trade with a colony tile"}, {})
     play = b.option_value({"type": "projectCard", "title": "Play project card", "cards": [
         {"name": "Sponsors", "calculatedCost": 6}, {"name": "Power Plant", "calculatedCost": 4}]}, {})
     assert trade > play, (trade, play)
+    # bfirst: with 30 M EUR and our best colony build on that same tile, build there first
+    b3 = _brain(view)
+    _, tile = __import__("tmbot.colonies", fromlist=["x"]).best_build(b3.st)
+    t3 = b3.option_value({"type": "option", "title": "Trade with a colony tile"}, {})
+    assert (t3 < 100) == b3._build_first(b3.st, tile), (t3, tile)
     # a weak trade (Pallas at 1) does not jump the queue
     b2 = _brain(_turmoil_view(gen=6, mc=30, mcprod=8))
     assert b2.option_value({"type": "option", "title": "Trade with a colony tile"}, {}) < 100
