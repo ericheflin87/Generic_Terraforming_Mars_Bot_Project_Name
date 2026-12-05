@@ -1778,7 +1778,10 @@ class Brain(v1.Brain):
         proj, fitted = {}, False
         for p in st.players:
             cur = float(sc.get(p["color"], 0))
-            fit = awd.growth(p, name, cur, gen) if aw2 else None
+            # The fitted (income-based) projection is used even with aw2 off: the fallback
+            # ignores engines, and the bots lost Innovator twice to GRITH's 100+ M€ engine
+            # after funding it on a pace lead (s4fb064002620 gen 9, s601f515ff06a gen 11).
+            fit = awd.growth(p, name, cur, gen)
             if fit is not None:
                 # Engines accelerate, so income predicts the rest of the game better than pace so
                 # far. The fit overrates bots and underrates humans (Eric grew ~30% faster than

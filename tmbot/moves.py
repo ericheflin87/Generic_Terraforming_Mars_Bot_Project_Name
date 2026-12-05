@@ -209,7 +209,13 @@ def build(node, policy, ctx):
             # Collusion (Underworld): send 1-2 of our delegates to replace neutral ones in a party.
             # The server only accepts as many as that party has neutral delegates (and we have in
             # reserve). Nov 27 live: Host asked for 2 in parties with 1 and was rejected 16 times.
-            party = build(subs[1], policy, ctx)
+            # Only parties with a neutral delegate to replace are legal (Dec 4 live: SLUTERODACTYL
+            # picked Reds with none and was refused for 77 s).
+            pnode = subs[1]
+            legal = [p for p in pnode.get("parties") or [] if (_neutral_and_reserve(ctx, p) or 0) >= 1]
+            if legal and len(legal) < len(pnode.get("parties") or []):
+                pnode = dict(pnode, parties=legal)
+            party = build(pnode, policy, ctx)
             n = policy.choose_amount(subs[0], ctx)
             cap = _neutral_and_reserve(ctx, party.get("partyName"))
             if cap is not None:
