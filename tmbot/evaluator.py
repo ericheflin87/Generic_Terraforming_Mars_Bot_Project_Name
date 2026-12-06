@@ -40,6 +40,22 @@ import os as _os
 ABL = set(_os.environ.get("TMBOT_ABL", "").split(","))  # tuning only: ablate parts back to v1
 KB = float(_os.environ.get("TMBOT_KB", 2.0))   # end-timing bias strength
 KP = float(_os.environ.get("TMBOT_KP", 1.0))   # production weight (1.0 = calibrated rollout, no extra push)
+# Dec 5: M€/steel/titanium production multiplier while 6+ gens remain. Bots' M€ production sat at
+# 0-5 until gen 7-8 in four live games (Eric's ended at 100+) and at 4 by gen 5 in local self-play.
+# Bench knob, off (1.0). Dec 5 bench, 24 paired 3p games, seeds 7600: kpm=1.5 raised M€ production
+# (gen 5: 10.1 vs 6.0, gen 10: 25.1 vs 18.2, end 53.8 vs 47.6) but LOST -9.9 ± 5.4 VP, 3 wins of 24.
+# More income alone doesn't convert to points; the extra went into production instead of VP.
+KPM = 1.0
+# Bench knob: last generation the kpm boost applies in (99 = no limit).
+# Dec 5: kpm=1.2 with kpmg=4 (boost only in gens 1-4): seeds 7600 +9.7 +/- 7.6 VP, 12/24 wins;
+# confirm on seeds 8600 +2.0 +/- 7.3, 8/24 (even). Not confirmed, stays off. Income rose both runs
+# (end 57.5/55.8 vs 51.1/50.6) but the VP gain did not repeat.
+KPMG = 99
+# Bench knob: weigh greenery gifts to an opponent's city by opp_weight (see _gift_w). Off.
+# Dec 5 bench, 24 paired 4p games, seeds 7600: -5.8 +/- 5.0 VP, 4/24 wins (even = 6); its seats
+# were already behind at gen 5 (5.7 vs 8.1 M€ prod). Bots don't ring cities like Eric, so the bench
+# can't show the gain from his games. Not proven, stays off.
+GFL = 0
 # Nov 16, knob kp=1.4: +3.9 +/- 4.9 (72 games, old bench setup) and +0.2 +/- 5.4 (72 games, Eric's
 # template). On the template it raised M€ production (21 vs 16 at gen 10, 65 vs 55 at the end) and
 # the score did not move: the bots do not turn extra late income into points. Fix that first.
@@ -530,7 +546,11 @@ def behavior_value(b, st, know=1.0, name=None):
     for k, n in (b.get("production") or {}).items():
         n = _resolve(n, st, name)
         if n:
-            v += st.prod_value(k, n) * knob("kp", KP)
+            pv = st.prod_value(k, n) * knob("kp", KP)
+            if k in ("megacredits", "steel", "titanium") and n > 0 and st.gens_left >= 6 \
+                    and (st.g.get("generation", 1) or 1) <= float(knob("kpmg", KPMG)):
+                pv *= float(knob("kpm", KPM))
+            v += pv
     for k, n in (b.get("stock") or {}).items():
         n = _resolve(n, st, name)
         if n:
@@ -832,6 +852,18 @@ def attack_value(b, st):
     return v
 
 
+def _gift_w(st, color, flat):
+    """Share of a VP gifted to `color`'s city that counts against us. Knob gfl: at least what a
+    point to that player is worth (opp_weight), so feeding the leader's city costs ~0.75, not 0.3.
+    Dec 5, 5 archived 4p games: bot greeneries put 83 VP next to Eric's cities (6-43 a game)."""
+    if knob("gfl", GFL):
+        try:
+            return max(flat, opp_weight(st, color))
+        except Exception:
+            return flat
+    return flat
+
+
 def greenery_city_vp(st):
     """VP a greenery adds through city adjacency at its best open spot: +1 per own city next to it,
     minus VP gifted to opponents' cities. Eric scores cities by ringing them with greeneries (37 city
@@ -854,8 +886,8 @@ def greenery_city_vp(st):
                     if ns.get("color") == st.my_color:
                         own += 1
                     elif ns.get("color"):
-                        opp += 1
-            best = max(best, own - gift * opp)
+                        opp += _gift_w(st, ns.get("color"), gift)
+            best = max(best, own - opp)
     except Exception:
         best = 0.0
     st._green_adj = best
@@ -3060,7 +3092,7 @@ class Brain(v1.Brain):
                 if is_c and col == me:
                     v += vp
                 elif is_c and col:
-                    v -= vp * gift
+                    v -= vp * _gift_w(st, col, gift)
                 elif tt == 0 and col == me:
                     v += 0.6
         return v

@@ -27,12 +27,13 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add"); a.add_argument("link"); a.add_argument("--level", type=int, required=True)
+    a.add_argument("--knobs", help="trial setting for this seat, e.g. gfl=1")
     sub.add_parser("serve"); sub.add_parser("status")
     r = sub.add_parser("remove"); r.add_argument("link")
     p = sub.add_parser("play"); p.add_argument("links", nargs="+"); p.add_argument("--level", type=int)
     x = ap.parse_args()
     if x.cmd == "add":
-        service.add_seat(x.link, x.level); print(f"queued at level {x.level} ({NAMES[x.level]})")
+        service.add_seat(x.link, x.level, x.knobs); print(f"queued at level {x.level} ({NAMES[x.level]})")
     elif x.cmd == "serve":
         service.serve()
     elif x.cmd == "status":

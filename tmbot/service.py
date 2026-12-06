@@ -46,7 +46,7 @@ def _locked(fn):
                 fcntl.flock(lk, fcntl.LOCK_UN)
 
 
-def add_seat(link, level):
+def add_seat(link, level, knobs=None):
     parse_link(link)  # validates it is a player link Eric gave us
     if level not in range(1, 7):
         raise ValueError("level must be 1-6 (ask Eric)")
@@ -55,9 +55,13 @@ def add_seat(link, level):
         for s in seats:
             if s["link"] == link:
                 s.update(level=level, status="active")
+                if knobs is not None:
+                    s["knobs"] = knobs
                 break
         else:
             seats.append(dict(link=link, level=level, status="active", added=time.strftime("%Y-%m-%d %H:%M")))
+            if knobs:
+                seats[-1]["knobs"] = knobs
         _save(seats)
     _locked(f)
 
@@ -115,7 +119,7 @@ def serve(poll=2.0):
                 if r is not None:
                     say(f"restarting seat after error: {r.error}")
                     time.sleep(10)
-                running[link] = sup.add_seat(link, s["level"])
+                running[link] = sup.add_seat(link, s["level"], engine=("v2@" + s["knobs"]) if s.get("knobs") else None)
                 say(f"seat {parse_link(link)[1][:8]} running at level {s['level']}")
             if r is not None and r.done and r.error is None and s["status"] == "active":
                 mark(link, "finished", f"final VP {getattr(r, 'final', None)}")
@@ -124,7 +128,7 @@ def serve(poll=2.0):
                     and time.time() - r.pending_since > 15:
                 say(f"WATCHDOG seat {parse_link(link)[1][:8]} input pending {time.time() - r.pending_since:.0f}s; replacing seat thread")
                 r.stop = True
-                running[link] = sup.add_seat(link, s["level"])
+                running[link] = sup.add_seat(link, s["level"], engine=("v2@" + s["knobs"]) if s.get("knobs") else None)
             if s["status"] != "active" and r is not None and not r.done:
                 r.stop = True
         listed = {s["link"] for s in _load()}
