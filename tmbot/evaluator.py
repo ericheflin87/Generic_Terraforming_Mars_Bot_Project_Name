@@ -967,6 +967,53 @@ def hand_backlog(st):
     return (hand + 1.5 * G) / max(1.0, capacity)
 
 
+
+ATTACK_BLOCKED = 3.0  # typical steal/remove an attack would have cost us (M EUR)
+_PAY_RE = re.compile(r"^(?:pay|spend) (\d+) (m€|mc|megacredits?|corruption|steel|titanium|energy|plants?|heat) to (.+)$")
+_UNIT_COST = {"steel": 2.0, "titanium": 3.0, "energy": 1.0, "plant": 1.6, "plants": 1.6, "heat": 0.8}
+
+
+def response_value(t, st):
+    """Yes/no prompts other players' moves put to us. The generic text scorer negated the whole
+    option whenever it said "pay" or "spend", so 'Pay 2 M€ to draw a card' (-3.5) always lost to
+    'Do not buy a card' (+3.5), and 'Block with corruption' tied 'Do not block' (Dec 9). Declining
+    scores 0; saying yes scores what it gains minus what it costs."""
+    t = t.strip().rstrip(".")
+    if t.startswith("do not "):
+        return 0.0  # scored +3.5 by the text scorer when it named a card ("do not buy a card")
+    from . import underworld as uw
+    if t == "block with corruption":
+        return ATTACK_BLOCKED + uw.corruption_cost(st)  # stops the attack and drops 1 corruption (+1 VP)
+    if t.startswith("block with"):
+        return ATTACK_BLOCKED - 1.0  # a fighter on Private Military Contractor
+    if t.startswith("spend") and "energy production and hydroelectric" in t:
+        # Neptunian Power Consultants, on any ocean: 5 M€ (steel can pay) for +1 energy prod and 1 VP.
+        # Declined 61 of 61 times before Dec 9.
+        n = int((re.findall(r"\d+", t) or ["5"])[0])
+        steel = min(st.me.get("steel") or 0, n // max(1, int(st.me.get("steelValue") or 2)))
+        pay = n - steel * (st.me.get("steelValue") or 2)
+        return st.mc(1.0) + st.prod_value("energy", 1) - pay * st.money_weight() - steel * 2.0
+    if t.startswith("select player to remove up to") and "m€" in t:
+        return 1.0  # Comet for Venus: free M€ taken from an opponent (declined 4 of 4 before Dec 9)
+    m = _PAY_RE.match(t)
+    if not m:
+        return None
+    n, unit, rest = int(m.group(1)), m.group(2), m.group(3)
+    if unit == "corruption":
+        cost = -n * uw.corruption_cost(st)  # spending corruption is a gain
+    elif unit in ("m€", "mc") or unit.startswith("megacredit"):
+        cost = n * st.money_weight()
+    else:
+        cost = n * _UNIT_COST.get(unit, 1.0)
+    dm = re.match(r"draw (a|\d+) cards?", rest)
+    if dm:
+        k = 1 if dm.group(1) == "a" else int(dm.group(1))
+        return k * card_draw_value(st) - cost
+    gm = re.match(r"gain (\d+) (?:of the same )?standard resources?", rest)
+    if gm:
+        return int(gm.group(1)) * 2.0 - cost  # we pick the resource: about steel's worth each
+    return None
+
 def card_draw_value(st):
     """A drawn card is an option: worth more with time to play it (Eric's 'hold cards' style)."""
     # Meta: card draw is the #1 engine pillar; worth more in long/2p games.
@@ -2136,6 +2183,9 @@ class Brain(v1.Brain):
                 return plant_removal_value(st, m.group(2), int(m.group(1)))
             if t.startswith("skip removing plants") or t.strip() == "skip removal":
                 return -0.05
+        r = response_value(t, st)
+        if r is not None:
+            return r
         sub = ceo_mod.score_ceo_suboption(o, st)
         if sub is not None:
             return self._with_eric(o, sub)
